@@ -1,0 +1,11 @@
+# workspace scaffold
+.env
+.env.*
+!.env.example
+.DS_Store
+*.swp
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
