@@ -1,22 +1,50 @@
-# Tasks & Project State — quishcheck
+# Tasks and project state: quishcheck
 
-_Owner: coordinator. Read this first in every session. Detail goes in linked files; keep this one short._
+_Owner: coordinator. Read this first in every session. Detail goes in linked files, so keep this one short._
 
 ## Handoff
-- **Goal right now:** Capture the requirements, then plan the architecture.
-- **Last verified state:** Scaffold created 2026-12-16.
-- **Next action:** Gather requirements from the user into docs/REQUIREMENTS.md and docs/PROJECT_BRIEF.md.
-- **Blockers:** none
+- **Goal right now:** get the user's approval for the plan (ADR 0001 and 0002 are Proposed; D1–D5 are open with defaults). Then brief Antigravity for **M0 only**.
+- **Last verified state (2026-12-16, architect):**
+  - Planning docs written: `docs/PROJECT_BRIEF.md`, `docs/REQUIREMENTS.md`, `docs/ARCHITECTURE.md`, `docs/API_CONTRACTS.md`, ADR 0001 and 0002, `docs/plans/IMPLEMENTATION_PLAN.md`, `AGENTS.md`.
+  - There is no code yet.
+  - Toolchain: `flutter --version` is 3.47.4 / Dart 3.13.3.
+  - A scratch `flutter create` plus `pub add` of the allowlist resolved on this toolchain. `sqlite3_flutter_libs` came back EOL, so it was dropped.
+  - The scratch `flutter build apk --release` did **not** complete: the Gradle daemon was killed twice, and the host has about 7 GB of RAM. So the local APK build is UNVERIFIED.
+- **Next action:**
+  1. The user approves the ADRs and the defaults D1–D5.
+  2. The coordinator decides the start time (D4, the owner's call).
+  3. Commit the docs.
+  4. Brief Antigravity for M0: "STOP after M0, do not push".
+- **Blockers:**
+  - Pending user approval (ADRs and D1–D5).
+  - Local APK build memory (see AGENTS.md §5).
 
 ## Board
+
 | ID | Task | Owner role | Owned paths | Status | Branch / result |
 |---|---|---|---|---|---|
-| T-001 | Requirements and brief | coordinator | docs/REQUIREMENTS.md, docs/PROJECT_BRIEF.md | todo | — |
-| T-002 | Research the stack options for the main technical choices | researcher → critic | docs/research/ | todo | — |
-| T-003 | Write the architecture ADR and the module ownership table | architect | docs/ARCHITECTURE.md, docs/decisions/, AGENTS.md#ownership (proposal) | todo | — |
+| T-001 | Requirements and brief | coordinator (architect draft) | docs/REQUIREMENTS.md, docs/PROJECT_BRIEF.md | review | drafted 2026-12-16 |
+| T-002 | Stack research and critique | researcher → critic | job repo docs/research/mobile-dotnet-project-ideas*.md | done | the critique is binding |
+| T-003 | Architecture, ADRs, contracts, plan | architect | docs/ARCHITECTURE.md, docs/API_CONTRACTS.md, docs/decisions/, docs/plans/, AGENTS.md | pending user approval | ADR 0001, 0002 Proposed |
+| M0 | Scaffold, workspace, tooling, CI (M0-01..04) | implementation (Antigravity) | see the plan | todo | — |
+| M1 | Engine: model, URL rules, corpus, CLI (M1-01..10) | implementation | packages/quish_engine/** | todo | — |
+| M2 | Engine: UPI and payloads (M2-01..04) | implementation | packages/quish_engine/** | todo | — |
+| M3 | App core (M3-01..06) | implementation | lib/**, test/**, drift_schemas/** | todo | — |
+| M4 | Inputs: scanner, share, hardening (M4-01..04) | implementation | android/**, lib/platform/**, lib/features/input/** | todo | — |
+| M5 | Opt-in redirect expansion (M5-01..05) | implementation | lib/net/**, lib/features/expand/** | todo | — |
+| M6 | Release, threat model, README, LEARNING (M6-01..05) | implementation | .github/**, tool/**, README.md, docs/*.md (listed) | todo | — |
+| U-1..U-4 | Keystore, secrets, push and tag, the exercise rule | **user** | — | todo | see the plan "User-only tasks" |
 
 Status values: todo · in progress · review · done · blocked · pending user approval
 
+## Open decisions (from the plan)
+- D1 licence (default MIT)
+- D2 applicationId (default `io.github.nadarallen.quishcheck`)
+- D3 keep expansion in v1 (default yes)
+- D4 start timing (the owner's call)
+- D5 the user creates the repo and pushes
+
 ## Done
+
 | ID | Task | Result |
 |---|---|---|
