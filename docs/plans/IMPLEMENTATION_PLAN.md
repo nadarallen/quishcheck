@@ -166,7 +166,7 @@ User-only tasks (never done by Antigravity):
 
 # M1: Engine (model, URL)
 
-### [ ] M1-01 Report model, catalogue, scoring
+### [x] M1-01 Report model, catalogue, scoring
 - Requirements: EN-12, EN-13, EN-15.
 - Files (owned): `packages/quish_engine/lib/src/model/*.dart`, `lib/src/rules/catalog.dart`, `lib/src/scoring.dart`, `test/model_test.dart`, `test/scoring_test.dart`.
 - Behaviour:
