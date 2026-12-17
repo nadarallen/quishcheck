@@ -209,7 +209,7 @@ User-only tasks (never done by Antigravity):
   - `UPI scheme is case-insensitive`
 - Acceptance: `A-ENG`.
 
-### [ ] M1-03 Punycode and IDNA (subset)
+### [x] M1-03 Punycode and IDNA (subset)
 - Requirements: EN-3.
 - Files (owned): `lib/src/idna/punycode.dart`, `lib/src/idna/idna.dart`, `test/idna/punycode_test.dart`, `test/idna/idna_test.dart`.
 - Behaviour:
