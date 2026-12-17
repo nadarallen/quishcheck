@@ -3,10 +3,10 @@
 _Owner: coordinator. Read this first in every session. Detail goes in linked files, so keep this one short._
 
 ## Handoff
-- **Goal right now:** M0 complete (M0-01..04); awaiting coordinator review of `.github/workflows/ci.yml` before starting M1.
-- **Last verified state:** `A-ENG` (3/3 tests, 31.58% line coverage vs min 0), `A-APP` (4/4 tests, format & `flutter analyze --fatal-infos` clean), and `A-BAN` passed locally. `A-APK` (`flutter build apk --release`) UNVERIFIED locally due to host ~7 GB RAM limit (CI is authority); `actionlint` UNVERIFIED (not installed); real CI UNVERIFIED until push (D5).
-- **Next action:** coordinator reviews `.github/workflows/ci.yml` (M0 exit gate), merges/pushes, verifies CI, then briefs M1.
-- **Blockers:** none.
+- **Goal right now:** M1 (engine: model, URL rules, corpus, CLI) delegated to Antigravity.
+- **Last verified state (2026-12-17):** M0 merged to `main` and pushed (984e43b). CI green on GitHub (first run failed on a transient Gradle plugin download; re-run passed, including the release APK). Local A-ENG, A-APP, A-BAN green. `actionlint` not installed (UNVERIFIED).
+- **Next action:** verify M1 in its worktree, QA review, merge, push, CI.
+- **Blockers:** none. Gemini quota is shared and low (weekly ~15%): on a quota failure write a HOLD here and stop.
 
 ## Board
 
@@ -14,9 +14,9 @@ _Owner: coordinator. Read this first in every session. Detail goes in linked fil
 |---|---|---|---|---|---|
 | T-001 | Requirements and brief | coordinator (architect draft) | docs/REQUIREMENTS.md, docs/PROJECT_BRIEF.md | review | drafted 2026-12-16 |
 | T-002 | Stack research and critique | researcher → critic | job repo docs/research/mobile-dotnet-project-ideas*.md | done | the critique is binding |
-| T-003 | Architecture, ADRs, contracts, plan | architect | docs/ARCHITECTURE.md, docs/API_CONTRACTS.md, docs/decisions/, docs/plans/, AGENTS.md | pending user approval | ADR 0001, 0002 Proposed |
-| M0 | Scaffold, workspace, tooling, CI (M0-01..04) | implementation (Antigravity) | see the plan | review | M0-01..04 done; A-ENG/A-APP/A-BAN green; A-APK & actionlint UNVERIFIED |
-| M1 | Engine: model, URL rules, corpus, CLI (M1-01..10) | implementation | packages/quish_engine/** | todo | — |
+| T-003 | Architecture, ADRs, contracts, plan | architect | docs/ARCHITECTURE.md, docs/API_CONTRACTS.md, docs/decisions/, docs/plans/, AGENTS.md | done | ADR 0001, 0002 Accepted |
+| M0 | Scaffold, workspace, tooling, CI (M0-01..04) | implementation (Antigravity) | see the plan | done | merged and pushed 984e43b, CI green |
+| M1 | Engine: model, URL rules, corpus, CLI (M1-01..10) | implementation | packages/quish_engine/** | in progress | — |
 | M2 | Engine: UPI and payloads (M2-01..04) | implementation | packages/quish_engine/** | todo | — |
 | M3 | App core (M3-01..06) | implementation | lib/**, test/**, drift_schemas/** | todo | — |
 | M4 | Inputs: scanner, share, hardening (M4-01..04) | implementation | android/**, lib/platform/**, lib/features/input/** | todo | — |
