@@ -103,7 +103,7 @@ User-only tasks (never done by Antigravity):
 - Acceptance: `A-APP` + `A-APK`.
 - DoD: `git status` shows no changes to docs, AGENTS.md, CLAUDE.md or t3.json, apart from the plan tick and the ARCHITECTURE minSdk line.
 
-### [ ] M0-02 Engine package and pub workspace
+### [x] M0-02 Engine package and pub workspace
 - Requirements: EN-15, NF-3.
 - Files (owned):
   - `packages/quish_engine/**` (`pubspec.yaml`, `analysis_options.yaml`, `lib/quish_engine.dart`, `lib/src/version.dart`, `test/purity_test.dart`, `test/smoke_test.dart`)

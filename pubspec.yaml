@@ -6,9 +6,14 @@ version: 1.0.0+1
 environment:
   sdk: ^3.13.3
 
+workspace:
+  - packages/quish_engine
+
 dependencies:
   flutter:
     sdk: flutter
+  quish_engine:
+    path: packages/quish_engine
 
 dev_dependencies:
   flutter_test:
