@@ -1,6 +1,6 @@
 # 0002: Opt-in, SSRF-aware redirect expansion
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-16
 - **Deciders:** the user (approval), the coordinator, the architect
 - **Requirements:** EX-1..EX-6, NF-1, SEC-4, SEC-9

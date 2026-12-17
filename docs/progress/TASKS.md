@@ -3,21 +3,10 @@
 _Owner: coordinator. Read this first in every session. Detail goes in linked files, so keep this one short._
 
 ## Handoff
-- **Goal right now:** get the user's approval for the plan (ADR 0001 and 0002 are Proposed; D1–D5 are open with defaults). Then brief Antigravity for **M0 only**.
-- **Last verified state (2026-12-16, architect):**
-  - Planning docs written: `docs/PROJECT_BRIEF.md`, `docs/REQUIREMENTS.md`, `docs/ARCHITECTURE.md`, `docs/API_CONTRACTS.md`, ADR 0001 and 0002, `docs/plans/IMPLEMENTATION_PLAN.md`, `AGENTS.md`.
-  - There is no code yet.
-  - Toolchain: `flutter --version` is 3.47.4 / Dart 3.13.3.
-  - A scratch `flutter create` plus `pub add` of the allowlist resolved on this toolchain. `sqlite3_flutter_libs` came back EOL, so it was dropped.
-  - The scratch `flutter build apk --release` did **not** complete: the Gradle daemon was killed twice, and the host has about 7 GB of RAM. So the local APK build is UNVERIFIED.
-- **Next action:**
-  1. The user approves the ADRs and the defaults D1–D5.
-  2. The coordinator decides the start time (D4, the owner's call).
-  3. Commit the docs.
-  4. Brief Antigravity for M0: "STOP after M0, do not push".
-- **Blockers:**
-  - Pending user approval (ADRs and D1–D5).
-  - Local APK build memory (see AGENTS.md §5).
+- **Goal right now:** M0 (in progress, delegated to Antigravity). ADR 0001/0002 Accepted; D1-D5 defaults approved 2026-12-16; user approved pushing `main` after each verified milestone.
+- **Last verified state:** docs only, no code. Local `flutter build apk` is UNVERIFIED (Gradle daemon OOM); CI is the authority.
+- **Next action:** verify M0 in its worktree, merge, push, check CI, then brief M1.
+- **Blockers:** none.
 
 ## Board
 

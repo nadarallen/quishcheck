@@ -1,6 +1,6 @@
 # 0001: Stack and module boundaries (pure-Dart engine package, Riverpod, Drift, hand-written share channel)
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-16
 - **Deciders:** the user (approval), the coordinator, the architect
 - **Requirements:** IN-1..IN-4, EN-1..EN-16, AP-4, NF-1..NF-6, SEC-3..SEC-5

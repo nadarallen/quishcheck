@@ -1,6 +1,6 @@
 # Implementation plan: quishcheck v1
 
-Status: **Proposed**, planned by Claude (architect) on 2026-12-16. Not yet handed to Antigravity. The user must approve ADRs 0001 and 0002 and answer, or accept the defaults for, D1–D5 first.
+Status: **Approved** 2026-12-16 with defaults D1–D5. Push of `main` after each verified milestone is approved by the user.
 Read first: `AGENTS.md`, `docs/PROJECT_BRIEF.md`, `docs/REQUIREMENTS.md`, `docs/ARCHITECTURE.md`, `docs/API_CONTRACTS.md`, `docs/decisions/0001-*.md`, `docs/decisions/0002-*.md`.
 
 Work **milestone by milestone, task by task, in the order below**. Do not start a milestone until the previous one's exit gate is ticked.
