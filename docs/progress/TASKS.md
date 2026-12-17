@@ -3,10 +3,10 @@
 _Owner: coordinator. Read this first in every session. Detail goes in linked files, so keep this one short._
 
 ## Handoff
-- **Goal right now:** M1 (engine: model, URL rules, corpus, CLI) delegated to Antigravity.
-- **Last verified state (2026-12-17):** M0 merged to `main` and pushed (984e43b). CI green on GitHub (first run failed on a transient Gradle plugin download; re-run passed, including the release APK). Local A-ENG, A-APP, A-BAN green. `actionlint` not installed (UNVERIFIED).
-- **Next action:** verify M1 in its worktree, QA review, merge, push, CI.
-- **Blockers:** none. Gemini quota is shared and low (weekly ~15%): on a quota failure write a HOLD here and stop.
+- **HOLD (2026-12-17):** Antigravity quota exhausted (five-hour 0%, weekly 8%; the pool is shared with other projects). The five-hour window resets about 4 h after the failure. No retry loop. Resume only after `~/.gemini/bin/agy usage` shows capacity; the weekly pool resets 2026-12-22.
+- **Last verified state:** M0 done, pushed, CI green. M1-01..03 (model/catalogue/scoring, sanitise/classify, punycode/IDNA) merged to `main`: engine format, analyze and 23 tests green locally. M1-04..10 not started.
+- **Next action:** re-brief Antigravity for the remainder of M1 (M1-04..10), STOP after M1; then qa-reviewer, merge, push, CI.
+- **Blockers:** Gemini quota.
 
 ## Board
 
@@ -16,7 +16,7 @@ _Owner: coordinator. Read this first in every session. Detail goes in linked fil
 | T-002 | Stack research and critique | researcher → critic | job repo docs/research/mobile-dotnet-project-ideas*.md | done | the critique is binding |
 | T-003 | Architecture, ADRs, contracts, plan | architect | docs/ARCHITECTURE.md, docs/API_CONTRACTS.md, docs/decisions/, docs/plans/, AGENTS.md | done | ADR 0001, 0002 Accepted |
 | M0 | Scaffold, workspace, tooling, CI (M0-01..04) | implementation (Antigravity) | see the plan | done | merged and pushed 984e43b, CI green |
-| M1 | Engine: model, URL rules, corpus, CLI (M1-01..10) | implementation | packages/quish_engine/** | in progress | — |
+| M1 | Engine: model, URL rules, corpus, CLI (M1-01..10) | implementation | packages/quish_engine/** | partial: M1-01..03 done, M1-04..10 todo (HOLD: quota) | — |
 | M2 | Engine: UPI and payloads (M2-01..04) | implementation | packages/quish_engine/** | todo | — |
 | M3 | App core (M3-01..06) | implementation | lib/**, test/**, drift_schemas/** | todo | — |
 | M4 | Inputs: scanner, share, hardening (M4-01..04) | implementation | android/**, lib/platform/**, lib/features/input/** | todo | — |
