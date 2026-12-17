@@ -139,7 +139,7 @@ User-only tasks (never done by Antigravity):
   - `zero lines found yields 0 not NaN`
 - Acceptance: `A-APP` + `A-BAN`.
 
-### [ ] M0-04 CI workflow
+### [x] M0-04 CI workflow
 - Requirements: DL-1, SEC-6, NF-9.
 - Files (owned): `.github/workflows/ci.yml`, `.github/dependabot.yml`.
 - Behaviour:
