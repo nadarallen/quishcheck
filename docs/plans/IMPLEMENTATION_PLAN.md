@@ -184,7 +184,7 @@ User-only tasks (never done by Antigravity):
   - `findings sorted by severity then id`
 - Acceptance: `A-ENG`.
 
-### [ ] M1-02 Sanitise and classify
+### [x] M1-02 Sanitise and classify
 - Requirements: IN-6, EN-1, EN-8.
 - Files (owned): `lib/src/pipeline/sanitize.dart`, `lib/src/pipeline/classify.dart`, `test/pipeline/sanitize_test.dart`, `test/pipeline/classify_test.dart`.
 - Behaviour:
