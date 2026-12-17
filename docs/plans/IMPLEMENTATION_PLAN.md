@@ -82,7 +82,7 @@ User-only tasks (never done by Antigravity):
 
 # M0: Scaffold, workspace, tooling, CI
 
-### [ ] M0-01 Flutter scaffold and repo hygiene
+### [x] M0-01 Flutter scaffold and repo hygiene
 - Requirements: NF-8, NF-9, SEC-1, SEC-2, DL-4.
 - Files (owned):
   - `pubspec.yaml`, `analysis_options.yaml`, `.gitignore`

@@ -9,3 +9,16 @@ build/
 .flutter-plugins
 .flutter-plugins-dependencies
 .packages
+
+# IDE and local metadata
+.idea/
+*.iml
+.metadata
+
+# Secrets, coverage, and build outputs
+key.properties
+*.jks
+*.keystore
+coverage/
+android/app/release/
+*.apk

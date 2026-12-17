@@ -117,6 +117,7 @@ Pipeline:
 
 ## 7. Android specifics
 - `applicationId`: `io.github.nadarallen.quishcheck` (D2). Permissions: `CAMERA`, `INTERNET` (SEC-4).
+- `minSdk`: `24` (Flutter 3.47.4 default).
 - `MainActivity` is `singleTop`. Intent filters are `MAIN/LAUNCHER`, `SEND text/plain` and `SEND image/*` (SEC-5). `onNewIntent` forwards to the EventChannel.
 - `allowBackup=false`, `dataExtractionRules` and `fullBackupContent` exclude everything (SEC-2).
 - Release signing: `android/app/build.gradle.kts` reads `QC_KEYSTORE_PATH`, `QC_KEYSTORE_PASSWORD`, `QC_KEY_ALIAS` and `QC_KEY_PASSWORD` from the environment. If they are absent, a local release build falls back to debug signing **and** the release workflow fails (it checks the secrets exist first).
