@@ -118,7 +118,7 @@ User-only tasks (never done by Antigravity):
   - `smoke_test.dart::versions are non-empty`
 - Acceptance: `A-ENG` + `A-APP`.
 
-### [ ] M0-03 Tooling scripts
+### [x] M0-03 Tooling scripts
 - Requirements: NF-3, NF-4, SEC-3, DL-1.
 - Files (owned): `tool/coverage_gate.dart`, `tool/banned_apis.sh`, `test/tool/coverage_gate_test.dart`.
 - Behaviour:
