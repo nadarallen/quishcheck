@@ -1,6 +1,7 @@
 import '../model/report.dart';
 import '../psl.dart';
 import '../url/ip_literal.dart';
+import 'intent.dart';
 
 final _explicitSchemeRe = RegExp(
   r'^(?:(?:https?|ftp|ftps|javascript|data|file|vbscript|intent):|[a-z][a-z0-9+.-]*://)',
@@ -60,28 +61,21 @@ PayloadKind classifyPayload(
 }
 
 bool _isPaymentIntent(String lowerIntent) {
-  final marker = lowerIntent.indexOf('#intent;');
-  if (marker != -1) {
-    final endMarker = lowerIntent.indexOf(';end', marker);
-    final body = endMarker == -1
-        ? lowerIntent.substring(marker + 8)
-        : lowerIntent.substring(marker + 8, endMarker);
-    for (final part in body.split(';')) {
-      if (part.startsWith('scheme=')) {
-        final s = part.substring(7);
-        if (s == 'upi' || s == 'tez' || s == 'phonepe' || s == 'paytmmp') {
-          return true;
-        }
-      } else if (part.startsWith('package=')) {
-        final pkg = part.substring(8);
-        if (pkg.contains('upi') ||
-            pkg.contains('pay') ||
-            pkg.contains('paisa') ||
-            pkg.contains('bhim')) {
-          return true;
-        }
-      }
-    }
+  final params = parseIntentParams(lowerIntent);
+  final scheme = params.scheme;
+  if (scheme == 'upi' ||
+      scheme == 'tez' ||
+      scheme == 'phonepe' ||
+      scheme == 'paytmmp') {
+    return true;
+  }
+  final package = params.package;
+  if (package != null &&
+      (package.contains('upi') ||
+          package.contains('pay') ||
+          package.contains('paisa') ||
+          package.contains('bhim'))) {
+    return true;
   }
   return lowerIntent.contains('upi') || lowerIntent.contains('pay');
 }

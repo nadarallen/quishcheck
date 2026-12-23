@@ -20,7 +20,12 @@ void main() {
             .map(
               (l) => (jsonDecode(l) as Map<String, Object?>)['input'] as String,
             ),
+      ..._intentSeeds,
     ];
+
+    for (final seed in _intentSeeds) {
+      expect(() => engine.analyze(seed), returnsNormally, reason: seed);
+    }
 
     for (var i = 0; i < 20000; i++) {
       final String input;
@@ -45,6 +50,19 @@ void main() {
     }
   });
 }
+
+const _intentSeeds = <String>[
+  'intent://x#Intent;end',
+  'intent:#Intent;end',
+  'INTENT://pay#INTENT;END',
+  'intent://x#Intent;ending',
+  'intent://x#Intent;end;scheme=upi',
+  'intent://x#Intent;;end',
+  'intent://x#Intent;',
+  'intent://x#Intent',
+  'intent:#Intent;scheme=;package=;end',
+  'intent://x;end#Intent;',
+];
 
 String _randomUnicode(Random rng) {
   final len = rng.nextInt(160);

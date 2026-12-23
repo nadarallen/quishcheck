@@ -162,4 +162,16 @@ void main() {
       expect(ruleIds('tel:100'), isNot(contains('TXT-PLAIN')));
     });
   });
+
+  test('empty intent block never throws', () {
+    for (final input in [
+      'intent://x#Intent;end',
+      'intent:#Intent;end',
+      'INTENT://pay#INTENT;END',
+      'intent://x#Intent;ending',
+      'intent://x#Intent;end;scheme=upi',
+    ]) {
+      expect(() => engine.analyze(input), returnsNormally, reason: input);
+    }
+  });
 }

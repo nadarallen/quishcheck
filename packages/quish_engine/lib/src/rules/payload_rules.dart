@@ -1,5 +1,6 @@
 import '../idna/idna.dart';
 import '../model/report.dart';
+import '../pipeline/intent.dart';
 import 'catalog.dart';
 import 'rule.dart';
 
@@ -11,29 +12,6 @@ final List<Rule> payloadRules = List<Rule>.unmodifiable(<Rule>[
   const _TxtEmailRule(),
   const _TxtPlainRule(),
 ]);
-
-({String? scheme, String? package}) parseIntentParams(String input) {
-  final lower = Idna.asciiLower(input);
-  final marker = lower.indexOf('#intent;');
-  if (marker == -1) return (scheme: null, package: null);
-  final endMarker = lower.indexOf(';end', marker);
-  final body = endMarker == -1
-      ? input.substring(marker + 8)
-      : input.substring(marker + 8, endMarker);
-  String? scheme;
-  String? package;
-  for (final part in body.split(';')) {
-    final lowerPart = Idna.asciiLower(part);
-    if (lowerPart.startsWith('scheme=')) {
-      final v = part.substring(7).trim();
-      if (v.isNotEmpty) scheme = v;
-    } else if (lowerPart.startsWith('package=')) {
-      final v = part.substring(8).trim();
-      if (v.isNotEmpty) package = v;
-    }
-  }
-  return (scheme: scheme, package: package);
-}
 
 final class _PayDeeplinkRule implements Rule {
   const _PayDeeplinkRule();
