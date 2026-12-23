@@ -16,6 +16,7 @@ final List<Rule> urlBrandRules = List<Rule>.unmodifiable(<Rule>[
   const _UrlShortenerRule(),
   const _UrlTldRiskyRule(),
   const _UrlTyposquatRule(),
+  const _UrlBrandOtherDomainRule(),
   const _UrlBrandInSubdomainRule(),
   const _UrlBrandInPathRule(),
 ]);
@@ -26,6 +27,7 @@ final class _BrandCatalog {
     required this.officialSkeletons,
     required this.officialLabels,
     required this.officialLabelSet,
+    required this.keywordOfficialDomains,
     required this.brandKeywordRegex,
   });
 
@@ -35,6 +37,7 @@ final class _BrandCatalog {
   final Map<String, String> officialSkeletons;
   final List<({String label, String domain})> officialLabels;
   final Set<String> officialLabelSet;
+  final Map<String, Set<String>> keywordOfficialDomains;
   final RegExp brandKeywordRegex;
 
   static _BrandCatalog _build() {
@@ -44,16 +47,19 @@ final class _BrandCatalog {
     final labelSet = <String>{};
     final seenLabelPairs = <String>{};
     final keywords = <String>{};
+    final keywordOfficials = <String, Set<String>>{};
 
     for (final line in brandsData.split('\n')) {
       final trimmed = line.trim();
       if (trimmed.isEmpty) continue;
       final parts = trimmed.split('\t');
       if (parts.length < 4) continue;
-      final domList = parts[2].split(',').where((d) => d.isNotEmpty);
+      final domList = parts[2].split(',').where((d) => d.isNotEmpty).toList();
 
       for (final kw in parts[3].split(',')) {
-        if (kw.isNotEmpty) keywords.add(kw);
+        if (kw.isEmpty) continue;
+        keywords.add(kw);
+        keywordOfficials.putIfAbsent(kw, () => <String>{}).addAll(domList);
       }
 
       for (final dom in domList) {
@@ -78,6 +84,7 @@ final class _BrandCatalog {
       officialSkeletons: skeletons,
       officialLabels: labels,
       officialLabelSet: labelSet,
+      keywordOfficialDomains: keywordOfficials,
       brandKeywordRegex: kwRegex,
     );
   }
@@ -208,7 +215,10 @@ final class _UrlTyposquatRule implements Rule {
 
     final candidateLabel = reg.split('.').first;
     if (candidateLabel.startsWith('xn--')) return const [];
-    if (catalog.officialLabelSet.contains(candidateLabel)) return const [];
+    if (catalog.officialLabelSet.contains(candidateLabel) ||
+        catalog.keywordOfficialDomains.containsKey(candidateLabel)) {
+      return const [];
+    }
 
     for (final brand in catalog.officialLabels) {
       final maxDist = (candidateLabel.length < 5 || brand.label.length < 5)
@@ -224,6 +234,28 @@ final class _UrlTyposquatRule implements Rule {
       }
     }
     return const [];
+  }
+}
+
+final class _UrlBrandOtherDomainRule implements Rule {
+  const _UrlBrandOtherDomainRule();
+
+  @override
+  String get id => 'URL-BRAND-OTHER-DOMAIN';
+
+  @override
+  Iterable<Finding> evaluate(RuleContext context) {
+    final reg = context.url?.registrableDomain;
+    if (reg == null) return const [];
+    if (_UrlShortenerRule._shorteners.contains(reg)) return const [];
+
+    final firstLabel = reg.split('.').first;
+    final officialForBrand =
+        _BrandCatalog.instance.keywordOfficialDomains[firstLabel];
+    if (officialForBrand == null || officialForBrand.contains(reg)) {
+      return const [];
+    }
+    return [ruleCatalog[id]!.toFinding(evidence: reg)];
   }
 }
 

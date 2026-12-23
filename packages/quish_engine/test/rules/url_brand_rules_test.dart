@@ -231,4 +231,65 @@ void main() {
       }
     });
   });
+
+  group('URL-BRAND-OTHER-DOMAIN', () {
+    test('flags low on brand keyword with unlisted domain ending', () {
+      for (final u in ['https://paytm.xyz/', 'https://google.co.uk/']) {
+        final report = engine.analyze(u);
+        final matches = report.findings
+            .where((f) => f.ruleId == 'URL-BRAND-OTHER-DOMAIN')
+            .toList();
+        expect(matches, hasLength(1), reason: u);
+        expect(matches.single.severity, Severity.low, reason: u);
+        expect(
+          matches.single.explanation,
+          contains('legitimate regional site'),
+          reason: u,
+        );
+        expect(
+          matches.single.explanation,
+          contains('check the full address'),
+          reason: u,
+        );
+        expect(
+          report.findings.map((f) => f.ruleId),
+          isNot(contains('URL-TYPOSQUAT')),
+          reason: u,
+        );
+      }
+    });
+
+    test('does not fire on official domains or listed shorteners', () {
+      for (final u in [
+        'https://google.com/',
+        'https://google.co.in/',
+        'https://paytm.com/',
+        'https://bit.ly/x',
+        'https://t.co/x',
+        'https://t.ly/x',
+      ]) {
+        expect(
+          ruleIds(u),
+          isNot(contains('URL-BRAND-OTHER-DOMAIN')),
+          reason: u,
+        );
+      }
+    });
+
+    test('never fires together with URL-TYPOSQUAT on the same domain', () {
+      for (final u in [
+        'https://yonosbi.example/',
+        'https://gpay.example/',
+        'https://paytmm.example/',
+      ]) {
+        final ids = ruleIds(u);
+        expect(
+          ids.contains('URL-BRAND-OTHER-DOMAIN') &&
+              ids.contains('URL-TYPOSQUAT'),
+          isFalse,
+          reason: '$u produced $ids',
+        );
+      }
+    });
+  });
 }

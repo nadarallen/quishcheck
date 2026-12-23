@@ -89,18 +89,43 @@ bool _looksLikeBareUrl(
 
   // Strip port if present.
   var host = authority;
-  final colonIdx = host.lastIndexOf(':');
-  if (colonIdx != -1) {
-    final portStr = host.substring(colonIdx + 1);
-    if (portStr.isEmpty || int.tryParse(portStr) == null) return false;
-    hasPathOrPort = true;
-    host = host.substring(0, colonIdx);
+  if (authority.startsWith('[')) {
+    final closeIdx = authority.indexOf(']');
+    if (closeIdx == -1) return false;
+    final tail = authority.substring(closeIdx + 1);
+    if (tail.isNotEmpty) {
+      if (!tail.startsWith(':')) return false;
+      final portStr = tail.substring(1);
+      if (portStr.isEmpty || int.tryParse(portStr) == null) return false;
+      hasPathOrPort = true;
+    }
+    host = authority.substring(0, closeIdx + 1);
+  } else {
+    final colonIdx = host.lastIndexOf(':');
+    if (colonIdx != -1) {
+      final portStr = host.substring(colonIdx + 1);
+      if (portStr.isEmpty || int.tryParse(portStr) == null) return false;
+      hasPathOrPort = true;
+      host = host.substring(0, colonIdx);
+    }
   }
+
+  final isBracketedIpv6 =
+      host.startsWith('[') &&
+      host.endsWith(']') &&
+      IpLiteral.parse(host) != null;
+  final isDottedQuadIp =
+      host.split('.').length == 4 && IpLiteral.parse(host) != null;
+  final isOtherIp =
+      !isBracketedIpv6 &&
+      !isDottedQuadIp &&
+      (hasPathOrPort || atIdx != -1) &&
+      IpLiteral.parse(host) != null;
+  final hostIsIp = isBracketedIpv6 || isDottedQuadIp || isOtherIp;
 
   // `local@host` reads as an email only when the local part is not a
   // password (`:`) or itself a domain name, and the host is not an IP;
   // those are the userinfo tricks EN-2 must still see as URLs.
-  final hostIsIp = host.split('.').length == 4 && IpLiteral.parse(host) != null;
   if (atIdx != -1 && !hasPathOrPort) {
     final localIsHost =
         local.contains('.') &&
@@ -108,10 +133,10 @@ bool _looksLikeBareUrl(
     if (!local.contains(':') && !localIsHost && !hostIsIp) return false;
   }
 
+  if (hostIsIp) return true;
+
   if (!host.contains('.')) return false;
   if (host.startsWith('.') || host.endsWith('.')) return false;
-
-  if (hostIsIp) return true;
 
   if (hasKnownPublicSuffix != null) {
     return hasKnownPublicSuffix(host);

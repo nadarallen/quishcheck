@@ -40,8 +40,13 @@ void main() {
     expect(classifyPayload('203.0.113.5/app.apk'), PayloadKind.url);
     expect(classifyPayload('192.168.1.1'), PayloadKind.url);
     expect(classifyPayload('192.168.1.1:8080'), PayloadKind.url);
+    expect(classifyPayload('127.1/a.apk'), PayloadKind.url);
+    expect(classifyPayload('2130706433/a.apk'), PayloadKind.url);
+    expect(classifyPayload('[::1]/a.apk'), PayloadKind.url);
+    expect(classifyPayload('[::1]:8080/a.apk'), PayloadKind.url);
     expect(classifyPayload('1.2.3'), PayloadKind.text);
     expect(classifyPayload('192.168.1.999'), PayloadKind.text);
+    expect(classifyPayload('9876543210'), PayloadKind.text);
   });
 
   test('"hello world" is text', () {

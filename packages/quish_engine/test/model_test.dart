@@ -77,6 +77,7 @@ void main() {
       'URL-TYPOSQUAT',
       'URL-BRAND-IN-SUBDOMAIN',
       'URL-BRAND-IN-PATH',
+      'URL-BRAND-OTHER-DOMAIN',
       'URL-DEEP-SUBDOMAINS',
       'URL-LONG-HOST',
       'URL-LURE-KEYWORDS',

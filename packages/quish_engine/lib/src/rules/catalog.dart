@@ -166,6 +166,14 @@ const Map<String, RuleMeta> ruleCatalog = {
     title: 'Brand name in path on unrelated domain',
     explanation: 'Mentions a known brand in the page path or query, even though the domain is not one of that brand\'s official sites.',
   ),
+  'URL-BRAND-OTHER-DOMAIN': RuleMeta(
+    id: 'URL-BRAND-OTHER-DOMAIN',
+    severity: Severity.low,
+    weight: 10,
+    suppressible: true,
+    title: 'Brand name on unlisted domain ending',
+    explanation: 'The domain starts with a known brand name on a different ending than the bundled official list. It may be a legitimate regional site, so check the full address carefully.',
+  ),
   'URL-DEEP-SUBDOMAINS': RuleMeta(
     id: 'URL-DEEP-SUBDOMAINS',
     severity: Severity.low,

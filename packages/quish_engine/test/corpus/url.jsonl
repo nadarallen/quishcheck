@@ -108,3 +108,8 @@
 {"id":"url-108","input":"https://a..b.example/x.apk","kind":"url","verdict":"caution","mustInclude":["URL-UNPARSABLE"],"mustExclude":[],"note":"Explicit-scheme URL with empty label"}
 {"id":"url-109","input":"https://evil.example:65536/a.apk","kind":"url","verdict":"caution","mustInclude":["URL-UNPARSABLE"],"mustExclude":[],"note":"Explicit-scheme URL with out-of-range port"}
 {"id":"url-110","input":"203.0.113.5/app.apk","kind":"url","verdict":"dangerous","mustInclude":["URL-HOST-IP","URL-APK-DOWNLOAD"],"mustExclude":["URL-SCHEME-HTTP","URL-UNPARSABLE"],"note":"Bare dotted IP with APK path"}
+{"id":"url-111","input":"https://paytm.xyz/","kind":"url","verdict":"noFlags","mustInclude":["URL-BRAND-OTHER-DOMAIN"],"mustExclude":["URL-TYPOSQUAT"],"note":"Brand keyword on unlisted domain ending"}
+{"id":"url-112","input":"https://google.co.uk/","kind":"url","verdict":"noFlags","mustInclude":["URL-BRAND-OTHER-DOMAIN"],"mustExclude":["URL-TYPOSQUAT"],"note":"Brand keyword on regional domain ending"}
+{"id":"url-113","input":"https://google.com/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-BRAND-OTHER-DOMAIN"],"note":"Official Google domain does not trigger brand other domain"}
+{"id":"url-114","input":"127.1/a.apk","kind":"url","verdict":"dangerous","mustInclude":["URL-HOST-IP","URL-APK-DOWNLOAD"],"mustExclude":["URL-SCHEME-HTTP"],"note":"Scheme-less short IP with APK path"}
+{"id":"url-115","input":"[::1]/a.apk","kind":"url","verdict":"dangerous","mustInclude":["URL-HOST-IP","URL-APK-DOWNLOAD"],"mustExclude":["URL-SCHEME-HTTP"],"note":"Scheme-less bracketed IPv6 with APK path"}
