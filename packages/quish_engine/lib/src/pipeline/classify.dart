@@ -8,45 +8,48 @@ final _explicitSchemeRe = RegExp(
 
 final _whitespaceRe = RegExp(r'\s');
 
+final _tabCrLfRe = RegExp(r'[\t\n\r]');
+
 PayloadKind classifyPayload(
   String sanitized, {
   bool Function(String host)? hasKnownPublicSuffix,
 }) {
   if (sanitized.isEmpty) return PayloadKind.text;
   final lower = sanitized.toLowerCase();
+  final schemeText = lower.replaceAll(_tabCrLfRe, '');
 
-  if (lower == 'upi://pay' ||
-      lower.startsWith('upi://pay?') ||
-      lower.startsWith('upi://pay/')) {
+  if (schemeText == 'upi://pay' ||
+      schemeText.startsWith('upi://pay?') ||
+      schemeText.startsWith('upi://pay/')) {
     return PayloadKind.upi;
   }
 
-  if (lower.startsWith('upi://') ||
-      lower.startsWith('tez:') ||
-      lower.startsWith('phonepe:') ||
-      lower.startsWith('paytmmp:') ||
-      (lower.startsWith('intent:') &&
-          (lower.contains('upi') || lower.contains('pay')))) {
+  if (schemeText.startsWith('upi://') ||
+      schemeText.startsWith('tez:') ||
+      schemeText.startsWith('phonepe:') ||
+      schemeText.startsWith('paytmmp:') ||
+      (schemeText.startsWith('intent:') &&
+          (schemeText.contains('upi') || schemeText.contains('pay')))) {
     return PayloadKind.paymentDeepLink;
   }
 
-  if (lower.startsWith('sms:') || lower.startsWith('smsto:')) {
+  if (schemeText.startsWith('sms:') || schemeText.startsWith('smsto:')) {
     return PayloadKind.sms;
   }
 
-  if (lower.startsWith('tel:')) {
+  if (schemeText.startsWith('tel:')) {
     return PayloadKind.tel;
   }
 
-  if (lower.startsWith('mailto:')) {
+  if (schemeText.startsWith('mailto:')) {
     return PayloadKind.email;
   }
 
-  if (lower.startsWith('wifi:')) {
+  if (schemeText.startsWith('wifi:')) {
     return PayloadKind.wifi;
   }
 
-  if (_explicitSchemeRe.hasMatch(lower)) {
+  if (_explicitSchemeRe.hasMatch(schemeText)) {
     return PayloadKind.url;
   }
 
@@ -65,15 +68,17 @@ bool _looksLikeBareUrl(
 
   // Strip path, query, fragment.
   var authority = lower;
+  var hasPathOrPort = false;
   for (final sep in const ['/', '\\', '?', '#']) {
     final idx = authority.indexOf(sep);
     if (idx != -1) {
+      hasPathOrPort = true;
       authority = authority.substring(0, idx);
     }
   }
   if (authority.isEmpty) return false;
 
-  // Strip userinfo if present.
+  // Strip userinfo if present; bare `local@domain` without path or port is an email.
   final atIdx = authority.lastIndexOf('@');
   if (atIdx != -1) {
     authority = authority.substring(atIdx + 1);
@@ -86,8 +91,11 @@ bool _looksLikeBareUrl(
   if (colonIdx != -1) {
     final portStr = host.substring(colonIdx + 1);
     if (portStr.isEmpty || int.tryParse(portStr) == null) return false;
+    hasPathOrPort = true;
     host = host.substring(0, colonIdx);
   }
+
+  if (atIdx != -1 && !hasPathOrPort) return false;
 
   if (!host.contains('.')) return false;
   if (host.startsWith('.') || host.endsWith('.')) return false;

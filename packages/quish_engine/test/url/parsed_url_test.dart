@@ -113,6 +113,22 @@ void main() {
     final parsed = ParsedUrl.tryParse('https://s\u00ADb\u200Bi\uFEFF.co.in/');
     expect(parsed, isNotNull);
     expect(parsed!.asciiHost, 'sbi.co.in');
+
+    final wordJoiner = ParsedUrl.tryParse('https://ex\u2060ample.com/');
+    expect(wordJoiner, isNotNull);
+    expect(wordJoiner!.asciiHost, 'example.com');
+  });
+
+  test('normalises U+FF0E and U+FF61 full stops before IDNA', () {
+    final fullwidthDot = ParsedUrl.tryParse('https://sbi\uFF0Eco\uFF0Ein/');
+    expect(fullwidthDot, isNotNull);
+    expect(fullwidthDot!.asciiHost, 'sbi.co.in');
+    expect(fullwidthDot.registrableDomain, 'sbi.co.in');
+
+    final halfwidthDot = ParsedUrl.tryParse('https://sbi\uFF61co\uFF61in/');
+    expect(halfwidthDot, isNotNull);
+    expect(halfwidthDot!.asciiHost, 'sbi.co.in');
+    expect(halfwidthDot.registrableDomain, 'sbi.co.in');
   });
 
   test('garbage returns null, never throws', () {

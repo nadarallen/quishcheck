@@ -34,6 +34,17 @@ void main() {
     test('edge case: uppercase JAVASCRIPT scheme fires', () {
       expect(ruleIds('JAVASCRIPT:alert(1)'), contains('URL-SCHEME-DANGEROUS'));
     });
+
+    test('edge case: tab, CR, or LF inside scheme fires', () {
+      expect(
+        ruleIds('jav\tascript:alert(1)'),
+        contains('URL-SCHEME-DANGEROUS'),
+      );
+      expect(
+        ruleIds('jav\nas\rcript:alert(1)'),
+        contains('URL-SCHEME-DANGEROUS'),
+      );
+    });
   });
 
   group('URL-SCHEME-HTTP', () {
@@ -114,6 +125,16 @@ void main() {
         contains('URL-USERINFO'),
       );
     });
+
+    test('bare email is not flagged as userinfo', () {
+      final report = engine.analyze('john.doe@gmail.example');
+      expect(report.kind, PayloadKind.text);
+      expect(report.verdict, Verdict.noFlags);
+      expect(
+        report.findings.map((f) => f.ruleId),
+        isNot(contains('URL-USERINFO')),
+      );
+    });
   });
 
   group('URL-NONSTD-PORT', () {
@@ -185,9 +206,9 @@ void main() {
   });
 
   group('URL-LONG-HOST', () {
-    test('fires on host length > 60', () {
-      final host = '${'a' * 55}.example';
-      expect(host.length, greaterThan(60));
+    test('fires on host length > 60 (boundary 61)', () {
+      final host = '${'a' * 53}.example';
+      expect(host.length, 61);
       expect(ruleIds('https://$host/'), contains('URL-LONG-HOST'));
     });
 

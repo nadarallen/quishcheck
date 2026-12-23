@@ -56,4 +56,17 @@ void main() {
       PayloadKind.paymentDeepLink,
     );
   });
+
+  test('bare email address is text, not url', () {
+    expect(classifyPayload('john.doe@gmail.example'), PayloadKind.text);
+    expect(classifyPayload('sbi.co.in@evil.example/login'), PayloadKind.url);
+    expect(classifyPayload('user@evil.example:8080'), PayloadKind.url);
+  });
+
+  test('ASCII tab, CR, and LF are stripped before scheme detection', () {
+    expect(classifyPayload('jav\tascript:alert(1)'), PayloadKind.url);
+    expect(classifyPayload('ht\nttps://example.com/'), PayloadKind.url);
+    expect(classifyPayload('da\rta:text/plain,hi'), PayloadKind.url);
+    expect(classifyPayload('hello\nexample.com'), PayloadKind.text);
+  });
 }
