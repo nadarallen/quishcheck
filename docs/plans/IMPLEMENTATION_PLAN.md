@@ -334,7 +334,7 @@ User-only tasks (never done by Antigravity):
   - `bench: p95 under budget`
 - Acceptance: `A-ENG` + `A-ENG-COV` (≥ 90).
 
-### [ ] M1-10 CLI
+### [x] M1-10 CLI
 - Requirements: EN-16.
 - Files (owned): `packages/quish_engine/bin/check.dart`, `test/cli_test.dart`, `packages/quish_engine/README.md`.
 - Behaviour: as in API_CONTRACTS §1.5. The text output shows the verdict, the score and one line per finding. `--json` prints `toJson()`.
