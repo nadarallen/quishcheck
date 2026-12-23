@@ -20,7 +20,7 @@ _Owner: coordinator. Read this first in every session. Detail goes in linked fil
 | T-003 | Architecture, ADRs, contracts, plan | architect | docs/ARCHITECTURE.md, docs/API_CONTRACTS.md, docs/decisions/, docs/plans/, AGENTS.md | done | ADR 0001, 0002 Accepted |
 | M0 | Scaffold, workspace, tooling, CI (M0-01..04) | implementation (Antigravity) | see the plan | done | merged and pushed 984e43b, CI green |
 | M1 | Engine: model, URL rules, corpus, CLI (M1-01..10) | implementation | packages/quish_engine/** | review | M1-01..10 done locally, 108 tests, 97.25% cov |
-| M2 | Engine: UPI and payloads (M2-01..04) | implementation | packages/quish_engine/** | in progress | M2-00, M2-01 done locally |
+| M2 | Engine: UPI and payloads (M2-01..04) | implementation | packages/quish_engine/** | in progress | M2-00..02 done locally |
 | M3 | App core (M3-01..06) | implementation | lib/**, test/**, drift_schemas/** | todo | — |
 | M4 | Inputs: scanner, share, hardening (M4-01..04) | implementation | android/**, lib/platform/**, lib/features/input/** | todo | — |
 | M5 | Opt-in redirect expansion (M5-01..05) | implementation | lib/net/**, lib/features/expand/** | todo | — |

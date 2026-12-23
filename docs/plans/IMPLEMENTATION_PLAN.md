@@ -365,7 +365,7 @@ User-only tasks (never done by Antigravity):
   - `missing query`
 - Acceptance: `A-ENG`.
 
-### [ ] M2-02 UPI rules
+### [x] M2-02 UPI rules
 - Requirements: EN-9.
 - Files (owned): `lib/src/rules/upi_rules.dart`, `test/rules/upi_rules_test.dart`.
 - Behaviour:

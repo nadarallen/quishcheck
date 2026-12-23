@@ -220,7 +220,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 45,
     suppressible: false,
     title: 'Malformed UPI payment link',
-    explanation: 'Missing a valid payee address (pa) or contains broken encoding, so its payment target cannot be trusted.',
+    explanation: 'The link is missing a valid UPI ID (pa) or has broken encoding. Payment apps may handle broken links unpredictably, so do not pay.',
   ),
   'UPI-DUPLICATE-PARAM': RuleMeta(
     id: 'UPI-DUPLICATE-PARAM',
@@ -228,7 +228,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 45,
     suppressible: false,
     title: 'Repeated UPI parameter',
-    explanation: 'Repeats the same UPI parameter key, which different payment apps may interpret differently.',
+    explanation: 'Repeats the same UPI parameter (such as pa or am). Different payment apps pick different copies, which attackers use to hide the real payee or amount.',
   ),
   'UPI-AMOUNT-PREFILLED': RuleMeta(
     id: 'UPI-AMOUNT-PREFILLED',
@@ -244,7 +244,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 45,
     suppressible: false,
     title: 'Lure wording in UPI note or name',
-    explanation: 'Uses words like refund, cashback, prize, or KYC in a payment request, a classic trick to get you to pay instead of receive.',
+    explanation: 'Uses words like refund, cashback, prize, or KYC in a payment request. Scammers use these promises to trick you into paying instead of receiving.',
   ),
   'UPI-BRAND-MISMATCH': RuleMeta(
     id: 'UPI-BRAND-MISMATCH',
@@ -252,7 +252,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 45,
     suppressible: true,
     title: 'Payee name claims brand not in VPA',
-    explanation: 'The display name mentions a known brand, but the underlying UPI ID does not match that brand.',
+    explanation: 'The payee name (pn) claims a known brand, but the UPI ID belongs to something else. Anyone can type any display name, so trust the UPI ID, not the name.',
   ),
   'UPI-UNKNOWN-HANDLE': RuleMeta(
     id: 'UPI-UNKNOWN-HANDLE',
@@ -260,7 +260,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 25,
     suppressible: true,
     title: 'Unrecognised UPI bank handle',
-    explanation: 'The part after @ is not in the bundled list of known Indian payment provider handles.',
+    explanation: 'The bank handle after @ is not in our incomplete bundled list of Indian UPI handles. A missing handle is not proof of fraud, as newer or smaller banks may be absent, so check who owns it.',
   ),
   'UPI-PERSONAL-VPA': RuleMeta(
     id: 'UPI-PERSONAL-VPA',
@@ -268,7 +268,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 0,
     suppressible: true,
     title: 'Payee VPA looks like a personal number',
-    explanation: 'The UPI ID starts with a 10-digit mobile number, which usually belongs to an individual rather than a business.',
+    explanation: 'The part before @ is a 10-digit number, which usually belongs to an individual rather than a registered business. Paying a personal ID for a brand is a warning sign.',
   ),
   'UPI-NON-INR': RuleMeta(
     id: 'UPI-NON-INR',
@@ -276,7 +276,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 25,
     suppressible: false,
     title: 'Non-INR currency in UPI link',
-    explanation: 'Specifies a currency other than INR, which is abnormal for domestic UPI QR payments.',
+    explanation: 'Requests payment in a currency other than Indian Rupees (INR). Domestic UPI QR codes always use INR, so another currency is abnormal.',
   ),
   'PAY-DEEPLINK': RuleMeta(
     id: 'PAY-DEEPLINK',

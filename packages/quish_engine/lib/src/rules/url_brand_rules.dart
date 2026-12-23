@@ -21,26 +21,28 @@ final List<Rule> urlBrandRules = List<Rule>.unmodifiable(<Rule>[
   const _UrlBrandInPathRule(),
 ]);
 
-final class _BrandCatalog {
-  _BrandCatalog._({
+final class BrandCatalog {
+  BrandCatalog._({
     required this.officialDomains,
     required this.officialSkeletons,
     required this.officialLabels,
     required this.officialLabelSet,
     required this.keywordOfficialDomains,
+    required this.keywordUpiTokens,
     required this.brandKeywordRegex,
   });
 
-  static final _BrandCatalog instance = _build();
+  static final BrandCatalog instance = _build();
 
   final Set<String> officialDomains;
   final Map<String, String> officialSkeletons;
   final List<({String label, String domain})> officialLabels;
   final Set<String> officialLabelSet;
   final Map<String, Set<String>> keywordOfficialDomains;
+  final Map<String, Set<String>> keywordUpiTokens;
   final RegExp brandKeywordRegex;
 
-  static _BrandCatalog _build() {
+  static BrandCatalog _build() {
     final domains = <String>{};
     final skeletons = <String, String>{};
     final labels = <({String label, String domain})>[];
@@ -48,6 +50,7 @@ final class _BrandCatalog {
     final seenLabelPairs = <String>{};
     final keywords = <String>{};
     final keywordOfficials = <String, Set<String>>{};
+    final keywordUpi = <String, Set<String>>{};
 
     for (final line in brandsData.split('\n')) {
       final trimmed = line.trim();
@@ -55,11 +58,16 @@ final class _BrandCatalog {
       final parts = trimmed.split('\t');
       if (parts.length < 4) continue;
       final domList = parts[2].split(',').where((d) => d.isNotEmpty).toList();
+      final kwList = parts[3].split(',').where((k) => k.isNotEmpty).toList();
+      final upiList = parts.length > 4
+          ? parts[4].split(',').where((t) => t.isNotEmpty).toList()
+          : const <String>[];
+      final effectiveTokens = upiList.isNotEmpty ? upiList : kwList;
 
-      for (final kw in parts[3].split(',')) {
-        if (kw.isEmpty) continue;
+      for (final kw in kwList) {
         keywords.add(kw);
         keywordOfficials.putIfAbsent(kw, () => <String>{}).addAll(domList);
+        keywordUpi.putIfAbsent(kw, () => <String>{}).addAll(effectiveTokens);
       }
 
       for (final dom in domList) {
@@ -79,12 +87,13 @@ final class _BrandCatalog {
     final pattern = sortedKeywords.map(RegExp.escape).join('|');
     final kwRegex = RegExp('(?<![a-z0-9])(?:$pattern)(?![a-z0-9])');
 
-    return _BrandCatalog._(
+    return BrandCatalog._(
       officialDomains: domains,
       officialSkeletons: skeletons,
       officialLabels: labels,
       officialLabelSet: labelSet,
       keywordOfficialDomains: keywordOfficials,
+      keywordUpiTokens: keywordUpi,
       brandKeywordRegex: kwRegex,
     );
   }
@@ -138,7 +147,7 @@ final class _UrlConfusableBrandRule implements Rule {
     final reg = url?.registrableDomain;
     if (url == null || reg == null) return const [];
 
-    final catalog = _BrandCatalog.instance;
+    final catalog = BrandCatalog.instance;
     if (catalog.officialDomains.contains(reg)) return const [];
 
     final regLabelCount = reg.split('.').length;
@@ -207,7 +216,7 @@ final class _UrlTyposquatRule implements Rule {
     final reg = context.url?.registrableDomain;
     if (reg == null) return const [];
 
-    final catalog = _BrandCatalog.instance;
+    final catalog = BrandCatalog.instance;
     if (catalog.officialDomains.contains(reg) ||
         _UrlShortenerRule._shorteners.contains(reg)) {
       return const [];
@@ -251,7 +260,7 @@ final class _UrlBrandOtherDomainRule implements Rule {
 
     final firstLabel = reg.split('.').first;
     final officialForBrand =
-        _BrandCatalog.instance.keywordOfficialDomains[firstLabel];
+        BrandCatalog.instance.keywordOfficialDomains[firstLabel];
     if (officialForBrand == null || officialForBrand.contains(reg)) {
       return const [];
     }
@@ -269,7 +278,7 @@ final class _UrlBrandInSubdomainRule implements Rule {
   Iterable<Finding> evaluate(RuleContext context) {
     final url = context.url;
     if (url == null || url.subdomainLabels.isEmpty) return const [];
-    final catalog = _BrandCatalog.instance;
+    final catalog = BrandCatalog.instance;
     if (url.registrableDomain != null &&
         catalog.officialDomains.contains(url.registrableDomain)) {
       return const [];
@@ -299,7 +308,7 @@ final class _UrlBrandInPathRule implements Rule {
         url.scheme == 'vbscript') {
       return const [];
     }
-    final catalog = _BrandCatalog.instance;
+    final catalog = BrandCatalog.instance;
     if (url.registrableDomain != null &&
         catalog.officialDomains.contains(url.registrableDomain)) {
       return const [];
