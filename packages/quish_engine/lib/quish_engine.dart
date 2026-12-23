@@ -1,3 +1,4 @@
+import 'src/lists.dart';
 import 'src/model/report.dart';
 import 'src/pipeline/classify.dart';
 import 'src/pipeline/sanitize.dart';
@@ -10,6 +11,7 @@ import 'src/url/parsed_url.dart';
 import 'src/version.dart';
 
 export 'src/model/report.dart';
+export 'src/normalize.dart' show isValidVpa, normalizeListValue;
 export 'src/version.dart';
 
 final class QuishEngine {
@@ -49,6 +51,8 @@ final class QuishEngine {
     } else if (kind == PayloadKind.text) {
       findings.add(ruleCatalog['TXT-PLAIN']!.toFinding());
     }
+
+    applyUserLists(findings, lists, registrableDomain: registrableDomain);
 
     final sorted = sortFindings(findings);
     final scored = score(sorted);

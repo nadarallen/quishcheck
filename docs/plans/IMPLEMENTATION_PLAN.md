@@ -300,7 +300,7 @@ User-only tasks (never done by Antigravity):
   - plus a positive and a negative case for each rule
 - Acceptance: `A-ENG`.
 
-### [ ] M1-08 User lists and suppression
+### [x] M1-08 User lists and suppression
 - Requirements: EN-14.
 - Files (owned): `lib/src/lists.dart`, `lib/src/normalize.dart`, `test/lists_test.dart`.
 - Behaviour:
