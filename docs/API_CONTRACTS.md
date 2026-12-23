@@ -97,6 +97,7 @@ Severity weights: `info 0`, `low 10`, `medium 25`, `high 45`, `critical 70`.
 | URL-LONG-HOST | url | low | yes | host length > 60 |
 | URL-LURE-KEYWORDS | url | medium | yes | ≥ 1 lure keyword (`kyc`, `verify`, `refund`, `reward`, `otp`, `login`, `update`, `blocked`, …) in the path or query |
 | URL-APK-DOWNLOAD | url | critical | no | path ends with `.apk`, or the query names an `.apk` file |
+| URL-UNPARSABLE | url | medium | no | explicit-scheme URL cannot be parsed into a valid host or port |
 | UPI-MALFORMED | upi | high | no | no `pa`, invalid VPA, unparsable query |
 | UPI-DUPLICATE-PARAM | upi | high | no | any key repeated |
 | UPI-AMOUNT-PREFILLED | upi | medium | no | `am` present (explains "you never scan or enter a PIN to receive money") |
