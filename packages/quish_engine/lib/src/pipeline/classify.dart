@@ -1,42 +1,11 @@
 import '../model/report.dart';
+import '../psl.dart';
 
 final _explicitSchemeRe = RegExp(
   r'^(?:(?:https?|ftp|ftps|javascript|data|file|vbscript|intent):|[a-z][a-z0-9+.-]*://)',
 );
 
 final _whitespaceRe = RegExp(r'\s');
-
-const _fallbackSuffixes = {
-  'com',
-  'org',
-  'net',
-  'edu',
-  'gov',
-  'in',
-  'co.in',
-  'org.in',
-  'net.in',
-  'gov.in',
-  'ac.in',
-  'sbi',
-  'bank.in',
-  'example',
-  'test',
-  'invalid',
-  'io',
-  'co',
-  'uk',
-  'co.uk',
-  'de',
-  'jp',
-  'xyz',
-  'top',
-  'info',
-  'biz',
-  'me',
-  'app',
-  'dev',
-};
 
 PayloadKind classifyPayload(
   String sanitized, {
@@ -126,12 +95,5 @@ bool _looksLikeBareUrl(
     return hasKnownPublicSuffix(host);
   }
 
-  // Temporary suffix check until M1-04 PSL is wired in.
-  final labels = host.split('.');
-  if (labels.any((l) => l.isEmpty)) return false;
-  if (labels.length >= 3) {
-    final two = '${labels[labels.length - 2]}.${labels.last}';
-    if (_fallbackSuffixes.contains(two)) return true;
-  }
-  return _fallbackSuffixes.contains(labels.last);
+  return Psl.hasKnownSuffix(host);
 }

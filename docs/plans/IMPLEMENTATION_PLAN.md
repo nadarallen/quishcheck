@@ -270,7 +270,7 @@ User-only tasks (never done by Antigravity):
   - `garbage returns null, never throws`
 - Acceptance: `A-ENG`.
 
-### [ ] M1-06 URL rules, group 1 (scheme, host, structure)
+### [x] M1-06 URL rules, group 1 (scheme, host, structure)
 - Requirements: EN-2, EN-7.
 - Files (owned): `lib/src/rules/url_basic_rules.dart`, `test/rules/url_basic_rules_test.dart`.
 - Behaviour: implement `URL-SCHEME-DANGEROUS`, `URL-SCHEME-HTTP`, `URL-HOST-IP`, `URL-USERINFO`, `URL-NONSTD-PORT`, `URL-ENCODED-HOST`, `URL-DEEP-SUBDOMAINS`, `URL-LONG-HOST`, `URL-LURE-KEYWORDS` and `URL-APK-DOWNLOAD`, exactly as in API_CONTRACTS §1.4. Wire them into `analyze`.

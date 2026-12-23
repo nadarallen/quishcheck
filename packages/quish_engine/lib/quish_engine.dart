@@ -2,7 +2,10 @@ import 'src/model/report.dart';
 import 'src/pipeline/classify.dart';
 import 'src/pipeline/sanitize.dart';
 import 'src/rules/catalog.dart';
+import 'src/rules/rule.dart';
+import 'src/rules/url_basic_rules.dart';
 import 'src/scoring.dart';
+import 'src/url/parsed_url.dart';
 import 'src/version.dart';
 
 export 'src/model/report.dart';
@@ -18,14 +21,38 @@ final class QuishEngine {
     final sanitized = sanitizeInput(input);
     final kind = classifyPayload(sanitized.text);
     final findings = <Finding>[...sanitized.findings];
-    if (kind == PayloadKind.text) {
+
+    ParsedUrl? parsedUrl;
+    String? displayTarget;
+    String? registrableDomain;
+
+    if (kind == PayloadKind.url) {
+      parsedUrl = ParsedUrl.tryParse(sanitized.text);
+      if (parsedUrl != null) {
+        if (parsedUrl.unicodeHost.isNotEmpty) {
+          displayTarget = parsedUrl.unicodeHost;
+        }
+        registrableDomain = parsedUrl.registrableDomain;
+        final ctx = RuleContext(
+          input: sanitized.text,
+          kind: kind,
+          url: parsedUrl,
+        );
+        for (final rule in urlBasicRules) {
+          findings.addAll(rule.evaluate(ctx));
+        }
+      }
+    } else if (kind == PayloadKind.text) {
       findings.add(ruleCatalog['TXT-PLAIN']!.toFinding());
     }
+
     final sorted = sortFindings(findings);
     final scored = score(sorted);
     return CheckReport(
       input: sanitized.text,
       kind: kind,
+      displayTarget: displayTarget,
+      registrableDomain: registrableDomain,
       findings: sorted,
       score: scored.score,
       verdict: scored.verdict,
