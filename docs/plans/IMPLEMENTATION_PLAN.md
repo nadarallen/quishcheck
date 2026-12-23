@@ -317,7 +317,7 @@ User-only tasks (never done by Antigravity):
   - `allow match is exact registrable, not suffix`: allowing `example.com` doesn't cover `example.com.evil.test`
 - Acceptance: `A-ENG`.
 
-### [ ] M1-09 Golden corpus, fuzz, benchmark, coverage gate
+### [x] M1-09 Golden corpus, fuzz, benchmark, coverage gate
 - Requirements: NF-2, NF-3, NF-5, NF-6, SEC-8.
 - Files (owned): `test/corpus/url.jsonl`, `test/corpus_test.dart`, `test/fuzz_test.dart`, `test/bench_test.dart`, `.github/workflows/ci.yml` (raise the engine gate from 0 to 90 only).
 - Behaviour:

@@ -1,0 +1,106 @@
+{"id":"url-001","input":"https://sbi.bank.in/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-TYPOSQUAT","URL-CONFUSABLE-BRAND","URL-BRAND-IN-SUBDOMAIN","URL-BRAND-IN-PATH"],"note":"Official SBI bank.in domain"}
+{"id":"url-002","input":"https://www.hdfc.bank.in/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-TYPOSQUAT","URL-BRAND-IN-SUBDOMAIN"],"note":"Official HDFC bank.in domain with www"}
+{"id":"url-003","input":"https://netbanking.hdfcbank.com/hdfc/services","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-BRAND-IN-SUBDOMAIN","URL-BRAND-IN-PATH","URL-LURE-KEYWORDS"],"note":"Official HDFC netbanking URL with brand in path"}
+{"id":"url-004","input":"https://retail.onlinesbi.sbi/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-BRAND-IN-SUBDOMAIN","URL-TYPOSQUAT"],"note":"Official SBI retail domain"}
+{"id":"url-005","input":"https://icici.bank.in/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-TYPOSQUAT","URL-CONFUSABLE-BRAND"],"note":"Official ICICI bank.in domain"}
+{"id":"url-006","input":"https://axis.bank.in/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-TYPOSQUAT"],"note":"Official Axis bank.in domain"}
+{"id":"url-007","input":"https://kotak.bank.in/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-TYPOSQUAT"],"note":"Official Kotak bank.in domain"}
+{"id":"url-008","input":"https://pnb.bank.in/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-TYPOSQUAT"],"note":"Official PNB bank.in domain"}
+{"id":"url-009","input":"https://paytm.com/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-TYPOSQUAT","URL-CONFUSABLE-BRAND"],"note":"Official Paytm domain"}
+{"id":"url-010","input":"https://www.phonepe.com/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-TYPOSQUAT"],"note":"Official PhonePe domain"}
+{"id":"url-011","input":"https://www.bhimupi.org.in/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-TYPOSQUAT"],"note":"Official BHIM domain"}
+{"id":"url-012","input":"https://www.incometax.gov.in/iec/foportal/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-BRAND-IN-PATH"],"note":"Official Income Tax portal"}
+{"id":"url-013","input":"https://www.epfo.gov.in/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-TYPOSQUAT"],"note":"Official EPFO portal"}
+{"id":"url-014","input":"https://uidai.gov.in/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-TYPOSQUAT"],"note":"Official UIDAI portal"}
+{"id":"url-015","input":"https://www.digilocker.gov.in/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-TYPOSQUAT"],"note":"Official DigiLocker portal"}
+{"id":"url-016","input":"https://www.irctc.co.in/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-TYPOSQUAT"],"note":"Official IRCTC domain"}
+{"id":"url-017","input":"https://example.com/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-SCHEME-HTTP","URL-HOST-IP","URL-USERINFO","URL-NONSTD-PORT","URL-ENCODED-HOST","URL-IDN-PUNYCODE","URL-IDN-MIXED-SCRIPT","URL-CONFUSABLE-BRAND","URL-SHORTENER","URL-TLD-RISKY","URL-TYPOSQUAT","URL-BRAND-IN-SUBDOMAIN","URL-BRAND-IN-PATH","URL-DEEP-SUBDOMAINS","URL-LONG-HOST","URL-LURE-KEYWORDS","URL-APK-DOWNLOAD","URL-SCHEME-DANGEROUS"],"note":"Clean baseline HTTPS URL"}
+{"id":"url-018","input":"https://example.com:443/docs","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-NONSTD-PORT"],"note":"Explicit standard port 443 is clean"}
+{"id":"url-019","input":"https://a.b.c.example.com/about","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-DEEP-SUBDOMAINS","URL-LURE-KEYWORDS"],"note":"Three subdomains below threshold"}
+{"id":"url-020","input":"https://example.test/freedom/reclaim","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-LURE-KEYWORDS","URL-BRAND-IN-PATH"],"note":"Substrings freedom/reclaim must not match free/claim"}
+{"id":"url-021","input":"https://example.example/guides/annual-report.pdf","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-APK-DOWNLOAD"],"note":"PDF extension is not APK"}
+{"id":"url-022","input":"https://example.com/@creator","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-USERINFO"],"note":"@ in path is not userinfo"}
+{"id":"url-023","input":"https://sbi\u3002co\u3002in/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-IDN-PUNYCODE","URL-IDN-MIXED-SCRIPT","URL-TYPOSQUAT"],"note":"Ideographic dots normalized before IDNA to official sbi.co.in"}
+{"id":"url-024","input":"https://\uFF33\uFF22\uFF29.co.in/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-IDN-PUNYCODE","URL-TYPOSQUAT"],"note":"Full-width ASCII normalized before IDNA to official sbi.co.in"}
+{"id":"url-025","input":"example.com/help/contact","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-SCHEME-HTTP"],"note":"Bare domain assumes HTTPS"}
+{"id":"url-026","input":"https://a.b.c.kawasaki.jp/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-DEEP-SUBDOMAINS"],"note":"PSL wildcard kawasaki.jp allows 1 label left"}
+{"id":"url-027","input":"https://www.city.kawasaki.jp/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-DEEP-SUBDOMAINS"],"note":"PSL exception city.kawasaki.jp"}
+{"id":"url-028","input":"javascript:alert(1)","kind":"url","verdict":"dangerous","mustInclude":["URL-SCHEME-DANGEROUS"],"mustExclude":["URL-SCHEME-HTTP"],"note":"javascript: scheme"}
+{"id":"url-029","input":"data:text/html,<script>alert(1)</script>","kind":"url","verdict":"dangerous","mustInclude":["URL-SCHEME-DANGEROUS"],"mustExclude":["URL-HOST-IP"],"note":"data: scheme"}
+{"id":"url-030","input":"file:///etc/passwd","kind":"url","verdict":"dangerous","mustInclude":["URL-SCHEME-DANGEROUS"],"mustExclude":["URL-SCHEME-HTTP"],"note":"file: scheme"}
+{"id":"url-031","input":"vbscript:msgbox(1)","kind":"url","verdict":"dangerous","mustInclude":["URL-SCHEME-DANGEROUS"],"mustExclude":[],"note":"vbscript: scheme"}
+{"id":"url-032","input":"intent://scan/#Intent;scheme=zxing;end","kind":"url","verdict":"dangerous","mustInclude":["URL-SCHEME-DANGEROUS"],"mustExclude":[],"note":"Non-payment intent: scheme"}
+{"id":"url-033","input":"http://example.com/","kind":"url","verdict":"noFlags","mustInclude":["URL-SCHEME-HTTP"],"mustExclude":["URL-SCHEME-DANGEROUS"],"note":"Plain HTTP alone is low (10 -> noFlags)"}
+{"id":"url-034","input":"http://example.com:80/status","kind":"url","verdict":"noFlags","mustInclude":["URL-SCHEME-HTTP"],"mustExclude":["URL-NONSTD-PORT"],"note":"Plain HTTP with explicit port 80"}
+{"id":"url-035","input":"http://portal.example.test/about","kind":"url","verdict":"noFlags","mustInclude":["URL-SCHEME-HTTP"],"mustExclude":["URL-LURE-KEYWORDS"],"note":"Plain HTTP on .test"}
+{"id":"url-036","input":"https://198.51.100.1/","kind":"url","verdict":"caution","mustInclude":["URL-HOST-IP"],"mustExclude":["URL-SCHEME-HTTP"],"note":"IPv4 TEST-NET-2 host"}
+{"id":"url-037","input":"https://2130706433/","kind":"url","verdict":"caution","mustInclude":["URL-HOST-IP"],"mustExclude":[],"note":"Single-integer decimal IP"}
+{"id":"url-038","input":"https://0177.0.0.1/","kind":"url","verdict":"caution","mustInclude":["URL-HOST-IP"],"mustExclude":[],"note":"Octal IPv4"}
+{"id":"url-039","input":"https://0x7f.1/","kind":"url","verdict":"caution","mustInclude":["URL-HOST-IP"],"mustExclude":[],"note":"Hex short IPv4"}
+{"id":"url-040","input":"https://[::1]/","kind":"url","verdict":"caution","mustInclude":["URL-HOST-IP"],"mustExclude":[],"note":"Bracketed IPv6 loopback"}
+{"id":"url-041","input":"http://203.0.113.5/login","kind":"url","verdict":"dangerous","mustInclude":["URL-HOST-IP","URL-SCHEME-HTTP","URL-LURE-KEYWORDS"],"mustExclude":["URL-APK-DOWNLOAD"],"note":"HTTP + IP + lure keyword"}
+{"id":"url-042","input":"https://sbi.co.in@evil.example/","kind":"url","verdict":"dangerous","mustInclude":["URL-USERINFO"],"mustExclude":["URL-ENCODED-HOST"],"note":"Classic @ userinfo trick"}
+{"id":"url-043","input":"https://a:b@c@evil.example/","kind":"url","verdict":"dangerous","mustInclude":["URL-USERINFO"],"mustExclude":[],"note":"Multiple @ userinfo"}
+{"id":"url-044","input":"https://sbi.co.in\\@evil.example/","kind":"url","verdict":"dangerous","mustInclude":["URL-USERINFO"],"mustExclude":["URL-TYPOSQUAT"],"note":"Backslash-@ userinfo trick with real host sbi.co.in"}
+{"id":"url-045","input":"https://sbi.co.in%40evil.example/","kind":"url","verdict":"dangerous","mustInclude":["URL-USERINFO","URL-ENCODED-HOST"],"mustExclude":[],"note":"Percent-40 userinfo trick"}
+{"id":"url-046","input":"https://example.com:8443/","kind":"url","verdict":"caution","mustInclude":["URL-NONSTD-PORT"],"mustExclude":["URL-HOST-IP"],"note":"Non-standard port 8443"}
+{"id":"url-047","input":"https://example.test:8080/portal","kind":"url","verdict":"caution","mustInclude":["URL-NONSTD-PORT"],"mustExclude":[],"note":"Non-standard port 8080"}
+{"id":"url-048","input":"http://example.test:9000/","kind":"url","verdict":"caution","mustInclude":["URL-NONSTD-PORT","URL-SCHEME-HTTP"],"mustExclude":[],"note":"HTTP + non-standard port 9000"}
+{"id":"url-049","input":"https://evil%2eexample/","kind":"url","verdict":"caution","mustInclude":["URL-ENCODED-HOST"],"mustExclude":["URL-USERINFO"],"note":"Percent-encoded dot in host"}
+{"id":"url-050","input":"https://sub%2dcheck.example.test/","kind":"url","verdict":"caution","mustInclude":["URL-ENCODED-HOST"],"mustExclude":[],"note":"Percent-encoded hyphen in host"}
+{"id":"url-051","input":"https://example.com/a%20b","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-ENCODED-HOST"],"note":"Percent-encoded path must not trigger encoded host"}
+{"id":"url-052","input":"https://a.b.c.d.example.com/","kind":"url","verdict":"noFlags","mustInclude":["URL-DEEP-SUBDOMAINS"],"mustExclude":["URL-LONG-HOST"],"note":"4 subdomain labels alone (10 -> noFlags)"}
+{"id":"url-053","input":"https://a.b.c.d.e.example.co.in/","kind":"url","verdict":"noFlags","mustInclude":["URL-DEEP-SUBDOMAINS"],"mustExclude":[],"note":"5 subdomain labels on co.in"}
+{"id":"url-054","input":"https://login-portal-verification-gateway-portal-node.portal-check.example/","kind":"url","verdict":"noFlags","mustInclude":["URL-LONG-HOST"],"mustExclude":["URL-DEEP-SUBDOMAINS"],"note":"Host > 60 chars alone (10 -> noFlags)"}
+{"id":"url-055","input":"https://account-security-update-portal-gateway-verification-node.example.test/","kind":"url","verdict":"noFlags","mustInclude":["URL-LONG-HOST"],"mustExclude":[],"note":"74-char host"}
+{"id":"url-056","input":"https://example.com/kyc/update","kind":"url","verdict":"caution","mustInclude":["URL-LURE-KEYWORDS"],"mustExclude":["URL-BRAND-IN-PATH"],"note":"Lure words kyc and update"}
+{"id":"url-057","input":"https://example.test/verify?step=otp","kind":"url","verdict":"caution","mustInclude":["URL-LURE-KEYWORDS"],"mustExclude":[],"note":"Lure words verify and otp"}
+{"id":"url-058","input":"https://example.invalid/bijli/yojana","kind":"url","verdict":"caution","mustInclude":["URL-LURE-KEYWORDS"],"mustExclude":[],"note":"Hinglish lure words"}
+{"id":"url-059","input":"https://example.test/electricity-bill/pay","kind":"url","verdict":"caution","mustInclude":["URL-LURE-KEYWORDS"],"mustExclude":[],"note":"Hyphenated lure phrase"}
+{"id":"url-060","input":"https://example.com/downloads/update.apk","kind":"url","verdict":"dangerous","mustInclude":["URL-APK-DOWNLOAD","URL-LURE-KEYWORDS"],"mustExclude":[],"note":"Direct APK path + update lure"}
+{"id":"url-061","input":"https://example.com/APP.APK","kind":"url","verdict":"dangerous","mustInclude":["URL-APK-DOWNLOAD"],"mustExclude":[],"note":"Uppercase .APK path"}
+{"id":"url-062","input":"https://example.com/installer.apk?v=1","kind":"url","verdict":"dangerous","mustInclude":["URL-APK-DOWNLOAD"],"mustExclude":[],"note":"APK path with query"}
+{"id":"url-063","input":"https://example.com/dl?file=portal.apk","kind":"url","verdict":"dangerous","mustInclude":["URL-APK-DOWNLOAD"],"mustExclude":[],"note":"APK filename in query parameter"}
+{"id":"url-064","input":"https://xn--bcher-kva.example/","kind":"url","verdict":"noFlags","mustInclude":["URL-IDN-PUNYCODE"],"mustExclude":["URL-IDN-MIXED-SCRIPT"],"note":"Valid Latin punycode domain"}
+{"id":"url-065","input":"https://xn--999999999999.example/","kind":"url","verdict":"noFlags","mustInclude":["URL-IDN-PUNYCODE"],"mustExclude":["URL-IDN-MIXED-SCRIPT"],"note":"Undecodable punycode label"}
+{"id":"url-066","input":"https://XN--BCHER-KVA.EXAMPLE/","kind":"url","verdict":"noFlags","mustInclude":["URL-IDN-PUNYCODE"],"mustExclude":[],"note":"Uppercase XN-- prefix"}
+{"id":"url-067","input":"https://sb\u0430.example/","kind":"url","verdict":"dangerous","mustInclude":["URL-IDN-MIXED-SCRIPT","URL-IDN-PUNYCODE"],"mustExclude":[],"note":"Latin sb + Cyrillic a in same label"}
+{"id":"url-068","input":"https://xn--sb-xkc.example/","kind":"url","verdict":"dangerous","mustInclude":["URL-IDN-MIXED-SCRIPT","URL-IDN-PUNYCODE"],"mustExclude":[],"note":"Punycoded mixed-script label"}
+{"id":"url-069","input":"https://pay\u03BFm.example/","kind":"url","verdict":"dangerous","mustInclude":["URL-IDN-MIXED-SCRIPT","URL-IDN-PUNYCODE"],"mustExclude":[],"note":"Latin + Greek omicron mixed script"}
+{"id":"url-070","input":"https://\u0456\u0441\u0456\u0441\u0456.bank.in/","kind":"url","verdict":"dangerous","mustInclude":["URL-CONFUSABLE-BRAND","URL-IDN-PUNYCODE"],"mustExclude":["URL-IDN-MIXED-SCRIPT"],"note":"All-Cyrillic icici look-alike misses mixed-script, caught by confusable"}
+{"id":"url-071","input":"https://\u0430\u0445\u0456\u0455.bank.in/","kind":"url","verdict":"dangerous","mustInclude":["URL-CONFUSABLE-BRAND","URL-IDN-PUNYCODE"],"mustExclude":["URL-IDN-MIXED-SCRIPT"],"note":"All-Cyrillic axis look-alike"}
+{"id":"url-072","input":"https://paytrn.com/","kind":"url","verdict":"dangerous","mustInclude":["URL-CONFUSABLE-BRAND","URL-TYPOSQUAT"],"mustExclude":["URL-IDN-PUNYCODE"],"note":"rn-for-m confusable and typosquat of paytm.com"}
+{"id":"url-073","input":"https://g00gle.com/","kind":"url","verdict":"dangerous","mustInclude":["URL-CONFUSABLE-BRAND","URL-TYPOSQUAT"],"mustExclude":[],"note":"0-for-o confusable of google.com"}
+{"id":"url-074","input":"https://bit.ly/example-path","kind":"url","verdict":"caution","mustInclude":["URL-SHORTENER"],"mustExclude":["URL-TLD-RISKY"],"note":"Bundled shortener bit.ly"}
+{"id":"url-075","input":"https://tinyurl.com/example-id","kind":"url","verdict":"caution","mustInclude":["URL-SHORTENER"],"mustExclude":[],"note":"Bundled shortener tinyurl.com"}
+{"id":"url-076","input":"https://cutt.ly/example-link","kind":"url","verdict":"caution","mustInclude":["URL-SHORTENER"],"mustExclude":[],"note":"Bundled shortener cutt.ly"}
+{"id":"url-077","input":"https://portal-check.icu/","kind":"url","verdict":"caution","mustInclude":["URL-TLD-RISKY"],"mustExclude":["URL-SHORTENER"],"note":"Risky TLD .icu"}
+{"id":"url-078","input":"https://portal-check.cfd/","kind":"url","verdict":"caution","mustInclude":["URL-TLD-RISKY"],"mustExclude":[],"note":"Risky TLD .cfd"}
+{"id":"url-079","input":"https://portal-check.top/","kind":"url","verdict":"caution","mustInclude":["URL-TLD-RISKY"],"mustExclude":[],"note":"Risky TLD .top"}
+{"id":"url-080","input":"https://paytmm.example/","kind":"url","verdict":"caution","mustInclude":["URL-TYPOSQUAT"],"mustExclude":["URL-CONFUSABLE-BRAND"],"note":"Typosquat distance 1 of paytm"}
+{"id":"url-081","input":"https://flpkart.example/","kind":"url","verdict":"caution","mustInclude":["URL-TYPOSQUAT"],"mustExclude":[],"note":"Typosquat distance 1 of flipkart"}
+{"id":"url-082","input":"https://amazn.example/","kind":"url","verdict":"caution","mustInclude":["URL-TYPOSQUAT"],"mustExclude":[],"note":"Typosquat distance 1 of amazon"}
+{"id":"url-083","input":"https://party.example/","kind":"url","verdict":"caution","mustInclude":["URL-TYPOSQUAT"],"mustExclude":[],"note":"Known EN-5 false positive (labelled): distance 2 from paytm"}
+{"id":"url-084","input":"https://fbi.example/","kind":"url","verdict":"caution","mustInclude":["URL-TYPOSQUAT"],"mustExclude":[],"note":"Known EN-5 false positive (labelled): distance 1 from sbi"}
+{"id":"url-085","input":"https://kodak.example/","kind":"url","verdict":"caution","mustInclude":["URL-TYPOSQUAT"],"mustExclude":[],"note":"Known EN-5 false positive (labelled): distance 1 from kotak"}
+{"id":"url-086","input":"https://sbi.co.in.kyc-update.example/","kind":"url","verdict":"caution","mustInclude":["URL-BRAND-IN-SUBDOMAIN"],"mustExclude":["URL-BRAND-IN-PATH"],"note":"SBI brand in subdomain on unrelated domain"}
+{"id":"url-087","input":"https://hdfc-verify.evil.example/","kind":"url","verdict":"caution","mustInclude":["URL-BRAND-IN-SUBDOMAIN"],"mustExclude":[],"note":"HDFC brand in subdomain"}
+{"id":"url-088","input":"https://paytm.login-check.example/","kind":"url","verdict":"caution","mustInclude":["URL-BRAND-IN-SUBDOMAIN"],"mustExclude":[],"note":"Paytm brand in subdomain"}
+{"id":"url-089","input":"https://example.com/hdfc/about","kind":"url","verdict":"caution","mustInclude":["URL-BRAND-IN-PATH"],"mustExclude":["URL-BRAND-IN-SUBDOMAIN"],"note":"HDFC brand in path on unrelated domain"}
+{"id":"url-090","input":"https://example.test/portal?bank=icici","kind":"url","verdict":"caution","mustInclude":["URL-BRAND-IN-PATH"],"mustExclude":[],"note":"ICICI brand in query"}
+{"id":"url-091","input":"https://example.example/flipkart/about","kind":"url","verdict":"caution","mustInclude":["URL-BRAND-IN-PATH"],"mustExclude":["URL-LURE-KEYWORDS"],"note":"Flipkart brand in path"}
+{"id":"url-092","input":"http://sbi.co.in.kyc-update.example/kyc/app.apk","kind":"url","verdict":"dangerous","mustInclude":["URL-SCHEME-HTTP","URL-BRAND-IN-SUBDOMAIN","URL-LURE-KEYWORDS","URL-APK-DOWNLOAD"],"mustExclude":[],"note":"Combined Indian banking APK phishing pattern"}
+{"id":"url-093","input":"https://a.b.c.d.paytm.evil-check.icu/verify/reward","kind":"url","verdict":"dangerous","mustInclude":["URL-DEEP-SUBDOMAINS","URL-BRAND-IN-SUBDOMAIN","URL-TLD-RISKY","URL-LURE-KEYWORDS"],"mustExclude":[],"note":"Deep subdomain + brand + risky TLD + lures"}
+{"id":"url-094","input":"https://hdfcbank-online-kyc-verification-support-portal-desk-node.example/","kind":"url","verdict":"noFlags","mustInclude":["URL-LONG-HOST"],"mustExclude":["URL-BRAND-IN-SUBDOMAIN"],"note":"Long registrable label alone"}
+{"id":"url-095","input":"http://198.51.100.10:8080/paytm/update.apk","kind":"url","verdict":"dangerous","mustInclude":["URL-SCHEME-HTTP","URL-HOST-IP","URL-NONSTD-PORT","URL-BRAND-IN-PATH","URL-LURE-KEYWORDS","URL-APK-DOWNLOAD"],"mustExclude":[],"note":"IP + nonstd port + brand path + lure + APK"}
+{"id":"url-096","input":"https://sbi-kyc.example","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-SCHEME-HTTP","URL-BRAND-IN-SUBDOMAIN"],"note":"Bare domain with hyphenated label"}
+{"id":"url-097","input":"https:evil.example","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-SCHEME-HTTP","URL-USERINFO"],"note":"Special scheme without slashes parsed by raw parser"}
+{"id":"url-098","input":"https:/evil.example/login","kind":"url","verdict":"caution","mustInclude":["URL-LURE-KEYWORDS"],"mustExclude":["URL-SCHEME-HTTP"],"note":"Special scheme with single slash"}
+{"id":"url-099","input":"https://ex\tample.com/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-ENCODED-HOST"],"note":"Tab inside host stripped like browsers"}
+{"id":"url-100","input":"https://s\u00ADb\u200Bi\uFEFF.co.in/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-TYPOSQUAT"],"note":"Default-ignorables stripped to official sbi.co.in"}
+{"id":"url-101","input":"sbi.co.in:443/x","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-NONSTD-PORT","URL-SCHEME-HTTP"],"note":"Bare host with explicit 443"}
+{"id":"url-102","input":"https://example.com\\kyc\\verify","kind":"url","verdict":"caution","mustInclude":["URL-LURE-KEYWORDS"],"mustExclude":["URL-USERINFO"],"note":"Backslash in path normalized"}
+{"id":"url-103","input":"https://example.test/advisory/credit","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-BRAND-IN-PATH"],"note":"Substring advisory/credit must not match visa/cred"}
+{"id":"url-104","input":"https://pay.example/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-TYPOSQUAT"],"note":"Short 3-char label must not match 5-char paytm at distance 2"}
+{"id":"url-105","input":"https://go.example/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-TYPOSQUAT"],"note":"2-char label must not match g.co or x.com"}
+{"id":"url-106","input":"https://example.co.in/phonepe/cashback","kind":"url","verdict":"dangerous","mustInclude":["URL-BRAND-IN-PATH","URL-LURE-KEYWORDS"],"mustExclude":["URL-TYPOSQUAT"],"note":"Brand in path + cashback lure = 50 -> dangerous"}

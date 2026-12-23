@@ -419,6 +419,8 @@ final class ParsedUrl {
       return Uri.decodeComponent(s);
     } on ArgumentError {
       return null;
+    } on FormatException {
+      return null;
     }
   }
 

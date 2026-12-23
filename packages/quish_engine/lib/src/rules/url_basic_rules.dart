@@ -233,6 +233,8 @@ final class _UrlApkDownloadRule implements Rule {
       return Uri.decodeComponent(s);
     } on ArgumentError {
       return s;
+    } on FormatException {
+      return s;
     }
   }
 }
