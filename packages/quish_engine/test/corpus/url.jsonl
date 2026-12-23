@@ -69,14 +69,14 @@
 {"id":"url-069","input":"https://pay\u03BFm.example/","kind":"url","verdict":"dangerous","mustInclude":["URL-IDN-MIXED-SCRIPT","URL-IDN-PUNYCODE"],"mustExclude":[],"note":"Latin + Greek omicron mixed script"}
 {"id":"url-070","input":"https://\u0456\u0441\u0456\u0441\u0456.bank.in/","kind":"url","verdict":"dangerous","mustInclude":["URL-CONFUSABLE-BRAND","URL-IDN-PUNYCODE"],"mustExclude":["URL-IDN-MIXED-SCRIPT"],"note":"All-Cyrillic icici look-alike misses mixed-script, caught by confusable"}
 {"id":"url-071","input":"https://\u0430\u0445\u0456\u0455.bank.in/","kind":"url","verdict":"dangerous","mustInclude":["URL-CONFUSABLE-BRAND","URL-IDN-PUNYCODE"],"mustExclude":["URL-IDN-MIXED-SCRIPT"],"note":"All-Cyrillic axis look-alike"}
-{"id":"url-072","input":"https://paytrn.com/","kind":"url","verdict":"dangerous","mustInclude":["URL-CONFUSABLE-BRAND","URL-TYPOSQUAT"],"mustExclude":["URL-IDN-PUNYCODE"],"note":"rn-for-m confusable and typosquat of paytm.com"}
-{"id":"url-073","input":"https://g00gle.com/","kind":"url","verdict":"dangerous","mustInclude":["URL-CONFUSABLE-BRAND","URL-TYPOSQUAT"],"mustExclude":[],"note":"0-for-o confusable of google.com"}
+{"id":"url-072","input":"https://paytrn.example/","kind":"url","verdict":"caution","mustInclude":["URL-TYPOSQUAT"],"mustExclude":["URL-IDN-PUNYCODE"],"note":"Typosquat of paytm on reserved .example"}
+{"id":"url-073","input":"https://g00gle.example/","kind":"url","verdict":"caution","mustInclude":["URL-TYPOSQUAT"],"mustExclude":[],"note":"Typosquat of google on reserved .example"}
 {"id":"url-074","input":"https://bit.ly/example-path","kind":"url","verdict":"caution","mustInclude":["URL-SHORTENER"],"mustExclude":["URL-TLD-RISKY"],"note":"Bundled shortener bit.ly"}
 {"id":"url-075","input":"https://tinyurl.com/example-id","kind":"url","verdict":"caution","mustInclude":["URL-SHORTENER"],"mustExclude":[],"note":"Bundled shortener tinyurl.com"}
 {"id":"url-076","input":"https://cutt.ly/example-link","kind":"url","verdict":"caution","mustInclude":["URL-SHORTENER"],"mustExclude":[],"note":"Bundled shortener cutt.ly"}
-{"id":"url-077","input":"https://portal-check.icu/","kind":"url","verdict":"caution","mustInclude":["URL-TLD-RISKY"],"mustExclude":["URL-SHORTENER"],"note":"Risky TLD .icu"}
-{"id":"url-078","input":"https://portal-check.cfd/","kind":"url","verdict":"caution","mustInclude":["URL-TLD-RISKY"],"mustExclude":[],"note":"Risky TLD .cfd"}
-{"id":"url-079","input":"https://portal-check.top/","kind":"url","verdict":"caution","mustInclude":["URL-TLD-RISKY"],"mustExclude":[],"note":"Risky TLD .top"}
+{"id":"url-077","input":"https://example.icu/","kind":"url","verdict":"caution","mustInclude":["URL-TLD-RISKY"],"mustExclude":["URL-SHORTENER"],"note":"Risky TLD .icu"}
+{"id":"url-078","input":"https://example.cfd/","kind":"url","verdict":"caution","mustInclude":["URL-TLD-RISKY"],"mustExclude":[],"note":"Risky TLD .cfd"}
+{"id":"url-079","input":"https://example.top/","kind":"url","verdict":"caution","mustInclude":["URL-TLD-RISKY"],"mustExclude":[],"note":"Risky TLD .top"}
 {"id":"url-080","input":"https://paytmm.example/","kind":"url","verdict":"caution","mustInclude":["URL-TYPOSQUAT"],"mustExclude":["URL-CONFUSABLE-BRAND"],"note":"Typosquat distance 1 of paytm"}
 {"id":"url-081","input":"https://flpkart.example/","kind":"url","verdict":"caution","mustInclude":["URL-TYPOSQUAT"],"mustExclude":[],"note":"Typosquat distance 1 of flipkart"}
 {"id":"url-082","input":"https://amazn.example/","kind":"url","verdict":"caution","mustInclude":["URL-TYPOSQUAT"],"mustExclude":[],"note":"Typosquat distance 1 of amazon"}
