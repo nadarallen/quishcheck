@@ -72,6 +72,21 @@ void main() {
         expect(ruleIds(input), contains('URL-HOST-IP'), reason: input);
       }
     });
+
+    test('bare dotted IP with apk path is a dangerous url', () {
+      final r = engine.analyze('203.0.113.5/app.apk');
+      expect(r.kind, PayloadKind.url);
+      expect(r.verdict, Verdict.dangerous);
+      expect(
+        r.findings.map((f) => f.ruleId),
+        containsAll(['URL-HOST-IP', 'URL-APK-DOWNLOAD']),
+      );
+
+      final bareIp = engine.analyze('192.168.1.1');
+      expect(bareIp.kind, PayloadKind.url);
+      expect(bareIp.verdict, Verdict.caution);
+      expect(bareIp.findings.map((f) => f.ruleId), contains('URL-HOST-IP'));
+    });
   });
 
   group('URL-USERINFO', () {
@@ -248,6 +263,34 @@ void main() {
       expect(
         ruleIds('https://example.com/dl?file=kyc-update.apk&v=2'),
         contains('URL-APK-DOWNLOAD'),
+      );
+    });
+  });
+
+  group('URL-UNPARSABLE', () {
+    test('fires on unparsable explicit-scheme URLs', () {
+      for (final input in [
+        'https://a..b.example/x.apk',
+        'https://sbi-kyc..evil.example/login.apk',
+        'http://evil.example../a.apk',
+        'https://evil.example:65536/a.apk',
+        'https://sbi.co.in%00.evil.example/a.apk',
+      ]) {
+        final report = engine.analyze(input);
+        expect(report.kind, PayloadKind.url, reason: input);
+        expect(report.verdict, isNot(Verdict.noFlags), reason: input);
+        expect(
+          report.findings.map((f) => f.ruleId),
+          contains('URL-UNPARSABLE'),
+          reason: input,
+        );
+      }
+    });
+
+    test('does not fire on valid URL', () {
+      expect(
+        ruleIds('https://example.com/'),
+        isNot(contains('URL-UNPARSABLE')),
       );
     });
   });

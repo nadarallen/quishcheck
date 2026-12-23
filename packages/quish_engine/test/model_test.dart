@@ -81,6 +81,7 @@ void main() {
       'URL-LONG-HOST',
       'URL-LURE-KEYWORDS',
       'URL-APK-DOWNLOAD',
+      'URL-UNPARSABLE',
       'UPI-MALFORMED',
       'UPI-DUPLICATE-PARAM',
       'UPI-AMOUNT-PREFILLED',

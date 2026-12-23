@@ -198,6 +198,14 @@ const Map<String, RuleMeta> ruleCatalog = {
     title: 'Direct Android APK download link',
     explanation: 'Points directly to an Android installer (.apk) file. Installing apps from QR links bypasses store checks and often installs malware.',
   ),
+  'URL-UNPARSABLE': RuleMeta(
+    id: 'URL-UNPARSABLE',
+    severity: Severity.medium,
+    weight: 25,
+    suppressible: false,
+    title: 'Malformed or unparsable URL',
+    explanation: 'Starts with a URL scheme, but the host or port could not be parsed cleanly. Browsers and apps may handle malformed URLs unpredictably.',
+  ),
   'UPI-MALFORMED': RuleMeta(
     id: 'UPI-MALFORMED',
     severity: Severity.high,

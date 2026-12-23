@@ -1,5 +1,6 @@
 import '../model/report.dart';
 import '../psl.dart';
+import '../url/ip_literal.dart';
 
 final _explicitSchemeRe = RegExp(
   r'^(?:(?:https?|ftp|ftps|javascript|data|file|vbscript|intent):|[a-z][a-z0-9+.-]*://)',
@@ -90,6 +91,10 @@ bool _looksLikeBareUrl(
 
   if (!host.contains('.')) return false;
   if (host.startsWith('.') || host.endsWith('.')) return false;
+
+  if (host.split('.').length == 4 && IpLiteral.parse(host) != null) {
+    return true;
+  }
 
   if (hasKnownPublicSuffix != null) {
     return hasKnownPublicSuffix(host);

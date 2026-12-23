@@ -47,6 +47,8 @@ final class QuishEngine {
         for (final rule in urlBrandRules) {
           findings.addAll(rule.evaluate(ctx));
         }
+      } else {
+        findings.add(ruleCatalog['URL-UNPARSABLE']!.toFinding());
       }
     } else if (kind == PayloadKind.text) {
       findings.add(ruleCatalog['TXT-PLAIN']!.toFinding());

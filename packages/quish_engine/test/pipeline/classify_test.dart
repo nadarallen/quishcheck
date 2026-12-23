@@ -36,6 +36,14 @@ void main() {
     expect(classifyPayload('sbi-kyc.example/login'), PayloadKind.url);
   });
 
+  test('bare dotted IP is url', () {
+    expect(classifyPayload('203.0.113.5/app.apk'), PayloadKind.url);
+    expect(classifyPayload('192.168.1.1'), PayloadKind.url);
+    expect(classifyPayload('192.168.1.1:8080'), PayloadKind.url);
+    expect(classifyPayload('1.2.3'), PayloadKind.text);
+    expect(classifyPayload('192.168.1.999'), PayloadKind.text);
+  });
+
   test('"hello world" is text', () {
     expect(classifyPayload('hello world'), PayloadKind.text);
   });
