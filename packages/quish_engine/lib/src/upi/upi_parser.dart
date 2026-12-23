@@ -92,9 +92,17 @@ abstract final class UpiParser {
     return UpiParseResult(payment: payment, isMalformed: isMalformed);
   }
 
+  static final _nonAsciiRe = RegExp(r'[^\x00-\x7F]+');
+
   static String? _tryDecodeQueryComponent(String s) {
+    // decodeQueryComponent throws on raw non-ASCII, which is valid in names
+    // and notes, so encode those runs first.
+    final ascii = s.replaceAllMapped(
+      _nonAsciiRe,
+      (m) => Uri.encodeComponent(m[0]!),
+    );
     try {
-      return Uri.decodeQueryComponent(s);
+      return Uri.decodeQueryComponent(ascii);
     } on ArgumentError {
       return null;
     } on FormatException {

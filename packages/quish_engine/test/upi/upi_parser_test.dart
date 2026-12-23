@@ -70,4 +70,29 @@ void main() {
     expect(emptyQuery.isMalformed, isTrue);
     expect(emptyQuery.payment.payeeVpa, isNull);
   });
+
+  test('raw non-ASCII values are kept and valid', () {
+    for (final value in ['Café', 'शर्मा स्टोर', 'Refund ₹500']) {
+      final result = UpiParser.parse(
+        'upi://pay?pa=shop@okaxis&pn=$value&tn=$value',
+      );
+      expect(result.isMalformed, isFalse, reason: value);
+      expect(result.payment.payeeName, value);
+      expect(result.payment.note, value);
+    }
+  });
+
+  test('invalid percent-encoding next to raw non-ASCII is malformed', () {
+    for (final value in ['Café%ZZ', 'Café%FF']) {
+      final result = UpiParser.parse('upi://pay?pa=shop@okaxis&pn=$value');
+      expect(result.isMalformed, isTrue, reason: value);
+    }
+  });
+
+  test('lone surrogate does not throw', () {
+    expect(
+      () => UpiParser.parse('upi://pay?pa=shop@okaxis&pn=a\uD800'),
+      returnsNormally,
+    );
+  });
 }

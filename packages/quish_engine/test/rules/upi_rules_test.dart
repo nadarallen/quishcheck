@@ -211,4 +211,10 @@ void main() {
     expect(denied.verdict, Verdict.dangerous);
     expect(denied.findings.map((f) => f.ruleId), contains('LIST-DENY'));
   });
+
+  test('raw non-ASCII does not hide lure or brand rules', () {
+    final ids = ruleIds('upi://pay?pa=shop@okaxis&pn=Amazon+Refund+é');
+    expect(ids, containsAll(['UPI-LURE-NOTE', 'UPI-BRAND-MISMATCH']));
+    expect(ids, isNot(contains('UPI-MALFORMED')));
+  });
 }
