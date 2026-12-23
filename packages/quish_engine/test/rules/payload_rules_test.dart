@@ -183,6 +183,7 @@ void main() {
           'S.browser_fallback_url=https://pay.example;end',
       'intent://shop.example/#Intent;scheme=https;package=a.pay;end',
       'intent://paypal.example/',
+      'intent://evil.example/#Intent;scheme=upi;end#Intent;scheme=https;end',
     ]) {
       final report = engine.analyze(input);
       expect(report.kind, PayloadKind.url, reason: input);

@@ -71,6 +71,8 @@ bool _isPaymentIntent(String lowerIntent) {
   final params = parseIntentParams(lowerIntent);
   // No block, or an http(s) target: never let a package name downgrade it.
   if (!params.hasBlock) return false;
+  // Several blocks are ambiguous (apps may read a later one): never a payment.
+  if ('#intent;'.allMatches(lowerIntent).length > 1) return false;
   final scheme = params.scheme;
   if (scheme == 'http' || scheme == 'https') return false;
   final package = params.package ?? '';

@@ -8,6 +8,8 @@ _Owner: coordinator. Read this first in every session. Detail goes in linked fil
 - **Deferred:** `gpay://`, `paytm://`, `bhim://`, `credpay://` deep links (m5) need a sourced contract entry first. A Cyrillic look-alike brand name in `pn` (second half of m2) is not detected. M1 carry-overs: circled-letter NFKC mapping, sourcing `upiTokens`.
 - **Blockers:** none. The Flutter move to 3.47.9 happens before M3/M4 app work.
 
+- **M2 re-review follow-ups (2026-12-23, coordinator):** short brand tokens must stand alone in a VPA, so `sbicard@sbi` or `jiomart@ybl` can still raise UPI-BRAND-MISMATCH. That false alarm is accepted (a prefix match would also accept `licence` for LIC). The fix is sourced `upiTokens`. The Cyrillic look-alike in `pn`, `10/month`-style URLs and `gpay://`/`paytm://` schemes are deferred.
+
 ## Board
 
 | ID | Task | Owner role | Owned paths | Status | Branch / result |
