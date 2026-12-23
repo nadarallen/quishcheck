@@ -349,7 +349,7 @@ User-only tasks (never done by Antigravity):
 
 # M2: Engine (UPI and other payloads)
 
-### [ ] M2-01 UPI parser
+### [x] M2-01 UPI parser
 - Requirements: EN-9.
 - Files (owned): `lib/src/upi/upi_parser.dart`, `test/upi/upi_parser_test.dart`.
 - Behaviour:
