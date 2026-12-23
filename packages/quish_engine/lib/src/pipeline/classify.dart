@@ -65,13 +65,14 @@ PayloadKind classifyPayload(
 }
 
 /// A payment intent has a UPI or payment-app scheme or package (contract 1.4).
-/// Anything else, including `scheme=http(s)`, is analysed as a URL.
+/// `scheme=http(s)` and blockless intents are never payment intents, whatever
+/// the package says; they are analysed as URLs or dangerous schemes.
 bool _isPaymentIntent(String lowerIntent) {
   final params = parseIntentParams(lowerIntent);
-  if (!params.hasBlock) {
-    return lowerIntent.contains('upi') || lowerIntent.contains('pay');
-  }
+  // No block, or an http(s) target: never let a package name downgrade it.
+  if (!params.hasBlock) return false;
   final scheme = params.scheme;
+  if (scheme == 'http' || scheme == 'https') return false;
   final package = params.package ?? '';
   return const {'upi', 'tez', 'phonepe', 'paytmmp'}.contains(scheme) ||
       const ['upi', 'pay', 'paisa', 'bhim', 'phonepe'].any(package.contains);
