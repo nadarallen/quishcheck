@@ -64,24 +64,17 @@ PayloadKind classifyPayload(
   return PayloadKind.text;
 }
 
+/// A payment intent has a UPI or payment-app scheme or package (contract 1.4).
+/// Anything else, including `scheme=http(s)`, is analysed as a URL.
 bool _isPaymentIntent(String lowerIntent) {
   final params = parseIntentParams(lowerIntent);
+  if (!params.hasBlock) {
+    return lowerIntent.contains('upi') || lowerIntent.contains('pay');
+  }
   final scheme = params.scheme;
-  if (scheme == 'upi' ||
-      scheme == 'tez' ||
-      scheme == 'phonepe' ||
-      scheme == 'paytmmp') {
-    return true;
-  }
-  final package = params.package;
-  if (package != null &&
-      (package.contains('upi') ||
-          package.contains('pay') ||
-          package.contains('paisa') ||
-          package.contains('bhim'))) {
-    return true;
-  }
-  return lowerIntent.contains('upi') || lowerIntent.contains('pay');
+  final package = params.package ?? '';
+  return const {'upi', 'tez', 'phonepe', 'paytmmp'}.contains(scheme) ||
+      const ['upi', 'pay', 'paisa', 'bhim', 'phonepe'].any(package.contains);
 }
 
 bool _looksLikeBareUrl(

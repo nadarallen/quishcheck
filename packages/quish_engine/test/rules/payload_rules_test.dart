@@ -174,4 +174,32 @@ void main() {
       expect(() => engine.analyze(input), returnsNormally, reason: input);
     }
   });
+
+  test('https intent mentioning pay stays dangerous', () {
+    for (final input in [
+      'intent://paypal.example/#Intent;scheme=https;end',
+      'intent://pay.example/#Intent;scheme=http;end',
+      'intent://x.example/#Intent;scheme=https;'
+          'S.browser_fallback_url=https://pay.example;end',
+    ]) {
+      final report = engine.analyze(input);
+      expect(report.kind, PayloadKind.url, reason: input);
+      expect(report.verdict, Verdict.dangerous, reason: input);
+      expect(
+        report.findings.map((f) => f.ruleId),
+        contains('URL-SCHEME-DANGEROUS'),
+        reason: input,
+      );
+    }
+  });
+
+  test('intent with a payment-app package is a payment link', () {
+    for (final package in ['net.one97.paytm', 'com.phonepe.app']) {
+      expect(
+        ruleIds('intent://x#Intent;package=$package;end'),
+        contains('PAY-DEEPLINK'),
+        reason: package,
+      );
+    }
+  });
 }
