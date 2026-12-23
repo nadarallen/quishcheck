@@ -3,9 +3,13 @@
 _Owner: coordinator. Read this first in every session. Detail goes in linked files, so keep this one short._
 
 ## Handoff
-- **Last verified state:** M1 review fixes (decisions A–F) complete on `t3/quishcheck-m1`. `A-ENG` (122/122 tests, 110 URL corpus cases, 20k fuzz, 4 KB bench p95 1.069 ms), `A-ENG-COV` (97.26%, min 90%), and `A-BAN` pass locally.
-- **Next action:** coordinator/qa-reviewer verification of M1 review fixes before M2.
-- **Blockers:** None for M1 (circled-letter NFKC mapping remains outside the UTS #46 preflight subset; CI push awaits coordinator/user).
+- **Last verified state (2026-12-23, coordinator):** M1 done at fa3e96b. Re-review found one regression (the bare-email fix hid `sbi.co.in@evil.example` and `user:pass@evil.example`); the coordinator fixed it with tests. `dart analyze`, `dart format`, `dart test` (124 pass), `A-BAN` and gitleaks are clean. Coverage was 97.26% before the fix.
+- **Next action:** M2. Pick these up contract-first:
+  - Exact brand label on an unlisted suffix (`paytm.xyz`, `google.co.uk`) gets no brand finding under decision C. Add a separate caution-level rule for it, with its own contract entry, rather than reusing typosquat.
+  - Scheme-less `127.1/a.apk` and `[::1]/a.apk` still classify as text.
+  - Circled-letter NFKC mapping is still open.
+  - Fill `upiTokens` from sourced data only.
+- **Blockers:** none. The Flutter move to 3.47.9 happens before M3 app work.
 
 ## Board
 
