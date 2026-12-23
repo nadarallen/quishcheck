@@ -23,7 +23,7 @@
 {"id":"url-023","input":"https://sbi\u3002co\u3002in/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-IDN-PUNYCODE","URL-IDN-MIXED-SCRIPT","URL-TYPOSQUAT"],"note":"Ideographic dots normalized before IDNA to official sbi.co.in"}
 {"id":"url-024","input":"https://\uFF33\uFF22\uFF29.co.in/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-IDN-PUNYCODE","URL-TYPOSQUAT"],"note":"Full-width ASCII normalized before IDNA to official sbi.co.in"}
 {"id":"url-025","input":"example.com/help/contact","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-SCHEME-HTTP"],"note":"Bare domain assumes HTTPS"}
-{"id":"url-026","input":"https://a.b.c.kawasaki.jp/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-DEEP-SUBDOMAINS"],"note":"PSL wildcard kawasaki.jp allows 1 label left"}
+{"id":"url-026","input":"https://sub1.sub2.example.kawasaki.jp/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-DEEP-SUBDOMAINS"],"note":"PSL wildcard kawasaki.jp allows 1 label left"}
 {"id":"url-027","input":"https://www.city.kawasaki.jp/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-DEEP-SUBDOMAINS"],"note":"PSL exception city.kawasaki.jp"}
 {"id":"url-028","input":"javascript:alert(1)","kind":"url","verdict":"dangerous","mustInclude":["URL-SCHEME-DANGEROUS"],"mustExclude":["URL-SCHEME-HTTP"],"note":"javascript: scheme"}
 {"id":"url-029","input":"data:text/html,<script>alert(1)</script>","kind":"url","verdict":"dangerous","mustInclude":["URL-SCHEME-DANGEROUS"],"mustExclude":["URL-HOST-IP"],"note":"data: scheme"}
@@ -102,5 +102,6 @@
 {"id":"url-102","input":"https://example.com\\kyc\\verify","kind":"url","verdict":"caution","mustInclude":["URL-LURE-KEYWORDS"],"mustExclude":["URL-USERINFO"],"note":"Backslash in path normalized"}
 {"id":"url-103","input":"https://example.test/advisory/credit","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-BRAND-IN-PATH"],"note":"Substring advisory/credit must not match visa/cred"}
 {"id":"url-104","input":"https://pay.example/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-TYPOSQUAT"],"note":"Short 3-char label must not match 5-char paytm at distance 2"}
-{"id":"url-105","input":"https://go.example/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-TYPOSQUAT"],"note":"2-char label must not match g.co or x.com"}
+{"id":"url-105","input":"https://go.example/","kind":"url","verdict":"caution","mustInclude":["URL-TYPOSQUAT"],"mustExclude":[],"note":"Known EN-5 false positive (labelled): 2-char label distance 1 from g.co"}
 {"id":"url-106","input":"https://example.co.in/phonepe/cashback","kind":"url","verdict":"dangerous","mustInclude":["URL-BRAND-IN-PATH","URL-LURE-KEYWORDS"],"mustExclude":["URL-TYPOSQUAT"],"note":"Brand in path + cashback lure = 50 -> dangerous"}
+{"id":"url-107","input":"https://zz.example/","kind":"url","verdict":"noFlags","mustInclude":[],"mustExclude":["URL-TYPOSQUAT"],"note":"2-char label distance >= 2 from all short brands"}

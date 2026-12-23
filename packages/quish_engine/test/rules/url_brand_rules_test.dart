@@ -131,6 +131,32 @@ void main() {
       // 'pay' vs 'paytm' has length 3 (< 5) and distance 2 -> does not fire
       expect(ruleIds('https://pay.example/'), isNot(contains('URL-TYPOSQUAT')));
     });
+
+    test('listed shortener is not a typosquat', () {
+      for (final u in ['https://t.co/x', 'https://t.ly/x', 'https://x.gd/x']) {
+        expect(ruleIds(u), isNot(contains('URL-TYPOSQUAT')), reason: u);
+      }
+    });
+
+    test('equal brand label on another public suffix is not a typosquat', () {
+      for (final u in [
+        'https://google.co.uk/',
+        'https://amazon.co.uk/',
+        'https://sbi.co.uk/',
+        'https://fb.co/',
+        'https://wa.link/',
+      ]) {
+        expect(ruleIds(u), isNot(contains('URL-TYPOSQUAT')), reason: u);
+      }
+    });
+
+    test('short 1-2 char brand one edit away is flagged', () {
+      // 'fc' is distance 1 from 'fb' (fb.com); 'go' is distance 1 from 'g' (g.co)
+      expect(ruleIds('https://fc.example/'), contains('URL-TYPOSQUAT'));
+      expect(ruleIds('https://go.example/'), contains('URL-TYPOSQUAT'));
+      // 'zz' is distance 2 from all 1-2 char brands -> does not fire
+      expect(ruleIds('https://zz.example/'), isNot(contains('URL-TYPOSQUAT')));
+    });
   });
 
   group('URL-BRAND-IN-SUBDOMAIN', () {

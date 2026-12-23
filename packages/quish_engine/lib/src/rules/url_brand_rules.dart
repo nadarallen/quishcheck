@@ -25,6 +25,7 @@ final class _BrandCatalog {
     required this.officialDomains,
     required this.officialSkeletons,
     required this.officialLabels,
+    required this.officialLabelSet,
     required this.brandKeywordRegex,
   });
 
@@ -33,12 +34,14 @@ final class _BrandCatalog {
   final Set<String> officialDomains;
   final Map<String, String> officialSkeletons;
   final List<({String label, String domain})> officialLabels;
+  final Set<String> officialLabelSet;
   final RegExp brandKeywordRegex;
 
   static _BrandCatalog _build() {
     final domains = <String>{};
     final skeletons = <String, String>{};
     final labels = <({String label, String domain})>[];
+    final labelSet = <String>{};
     final seenLabelPairs = <String>{};
     final keywords = <String>{};
 
@@ -58,6 +61,7 @@ final class _BrandCatalog {
         skeletons.putIfAbsent(Confusables.skeleton(dom), () => dom);
 
         final regLabel = dom.split('.').first;
+        labelSet.add(regLabel);
         if (seenLabelPairs.add('$regLabel\t$dom')) {
           labels.add((label: regLabel, domain: dom));
         }
@@ -73,6 +77,7 @@ final class _BrandCatalog {
       officialDomains: domains,
       officialSkeletons: skeletons,
       officialLabels: labels,
+      officialLabelSet: labelSet,
       brandKeywordRegex: kwRegex,
     );
   }
@@ -196,20 +201,16 @@ final class _UrlTyposquatRule implements Rule {
     if (reg == null) return const [];
 
     final catalog = _BrandCatalog.instance;
-    if (catalog.officialDomains.contains(reg)) return const [];
+    if (catalog.officialDomains.contains(reg) ||
+        _UrlShortenerRule._shorteners.contains(reg)) {
+      return const [];
+    }
 
     final candidateLabel = reg.split('.').first;
     if (candidateLabel.startsWith('xn--')) return const [];
+    if (catalog.officialLabelSet.contains(candidateLabel)) return const [];
 
     for (final brand in catalog.officialLabels) {
-      if (candidateLabel == brand.label) {
-        return [ruleCatalog[id]!.toFinding(evidence: '$reg ~ ${brand.domain}')];
-      }
-
-      // Skip distance-1 fuzzy matching on 1-2 character short domains such as
-      // `x.com`, `t.me`, or `g.co` to avoid matching arbitrary 1-2 char labels.
-      if (candidateLabel.length < 3 || brand.label.length < 3) continue;
-
       final maxDist = (candidateLabel.length < 5 || brand.label.length < 5)
           ? 1
           : 2;
