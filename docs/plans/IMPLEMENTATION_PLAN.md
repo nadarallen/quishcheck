@@ -223,7 +223,7 @@ User-only tasks (never done by Antigravity):
   - `uppercase XN-- prefix handled`
 - Acceptance: `A-ENG`.
 
-### [ ] M1-04 Bundled data pipeline and PSL lookup
+### [x] M1-04 Bundled data pipeline and PSL lookup
 - Requirements: EN-4, EN-5, DL-4.
 - Files (owned):
   - `packages/quish_engine/data/*`, including `data/SOURCES.md`
@@ -248,7 +248,7 @@ User-only tasks (never done by Antigravity):
   - `every official domain is a registrable domain per PSL`
 - Acceptance: `A-ENG`.
 
-### [ ] M1-05 URL parser
+### [x] M1-05 URL parser
 - Requirements: EN-2, EN-3.
 - Files (owned): `lib/src/url/parsed_url.dart`, `lib/src/url/ip_literal.dart`, `test/url/parsed_url_test.dart`, `test/url/ip_literal_test.dart`.
 - Behaviour:
@@ -270,7 +270,7 @@ User-only tasks (never done by Antigravity):
   - `garbage returns null, never throws`
 - Acceptance: `A-ENG`.
 
-### [ ] M1-06 URL rules, group 1 (scheme, host, structure)
+### [x] M1-06 URL rules, group 1 (scheme, host, structure)
 - Requirements: EN-2, EN-7.
 - Files (owned): `lib/src/rules/url_basic_rules.dart`, `test/rules/url_basic_rules_test.dart`.
 - Behaviour: implement `URL-SCHEME-DANGEROUS`, `URL-SCHEME-HTTP`, `URL-HOST-IP`, `URL-USERINFO`, `URL-NONSTD-PORT`, `URL-ENCODED-HOST`, `URL-DEEP-SUBDOMAINS`, `URL-LONG-HOST`, `URL-LURE-KEYWORDS` and `URL-APK-DOWNLOAD`, exactly as in API_CONTRACTS §1.4. Wire them into `analyze`.
@@ -281,7 +281,7 @@ User-only tasks (never done by Antigravity):
   - `%2e` in the host
 - Acceptance: `A-ENG`.
 
-### [ ] M1-07 URL rules, group 2 (IDN, lists, typosquat, brand)
+### [x] M1-07 URL rules, group 2 (IDN, lists, typosquat, brand)
 - Requirements: EN-3..EN-6.
 - Files (owned): `lib/src/rules/url_brand_rules.dart`, `lib/src/text/damerau.dart`, `lib/src/text/scripts.dart`, `test/rules/url_brand_rules_test.dart`, `test/text/damerau_test.dart`.
 - Behaviour:
@@ -300,7 +300,7 @@ User-only tasks (never done by Antigravity):
   - plus a positive and a negative case for each rule
 - Acceptance: `A-ENG`.
 
-### [ ] M1-08 User lists and suppression
+### [x] M1-08 User lists and suppression
 - Requirements: EN-14.
 - Files (owned): `lib/src/lists.dart`, `lib/src/normalize.dart`, `test/lists_test.dart`.
 - Behaviour:
@@ -317,7 +317,7 @@ User-only tasks (never done by Antigravity):
   - `allow match is exact registrable, not suffix`: allowing `example.com` doesn't cover `example.com.evil.test`
 - Acceptance: `A-ENG`.
 
-### [ ] M1-09 Golden corpus, fuzz, benchmark, coverage gate
+### [x] M1-09 Golden corpus, fuzz, benchmark, coverage gate
 - Requirements: NF-2, NF-3, NF-5, NF-6, SEC-8.
 - Files (owned): `test/corpus/url.jsonl`, `test/corpus_test.dart`, `test/fuzz_test.dart`, `test/bench_test.dart`, `.github/workflows/ci.yml` (raise the engine gate from 0 to 90 only).
 - Behaviour:
@@ -334,7 +334,7 @@ User-only tasks (never done by Antigravity):
   - `bench: p95 under budget`
 - Acceptance: `A-ENG` + `A-ENG-COV` (≥ 90).
 
-### [ ] M1-10 CLI
+### [x] M1-10 CLI
 - Requirements: EN-16.
 - Files (owned): `packages/quish_engine/bin/check.dart`, `test/cli_test.dart`, `packages/quish_engine/README.md`.
 - Behaviour: as in API_CONTRACTS §1.5. The text output shows the verdict, the score and one line per finding. `--json` prints `toJson()`.
@@ -349,7 +349,7 @@ User-only tasks (never done by Antigravity):
 
 # M2: Engine (UPI and other payloads)
 
-### [ ] M2-01 UPI parser
+### [x] M2-01 UPI parser
 - Requirements: EN-9.
 - Files (owned): `lib/src/upi/upi_parser.dart`, `test/upi/upi_parser_test.dart`.
 - Behaviour:
@@ -365,7 +365,7 @@ User-only tasks (never done by Antigravity):
   - `missing query`
 - Acceptance: `A-ENG`.
 
-### [ ] M2-02 UPI rules
+### [x] M2-02 UPI rules
 - Requirements: EN-9.
 - Files (owned): `lib/src/rules/upi_rules.dart`, `test/rules/upi_rules_test.dart`.
 - Behaviour:
@@ -378,7 +378,7 @@ User-only tasks (never done by Antigravity):
   - `am=0 still counts as prefilled`
 - Acceptance: `A-ENG`.
 
-### [ ] M2-03 Payment deep links and other payloads
+### [x] M2-03 Payment deep links and other payloads
 - Requirements: EN-10, EN-11.
 - Files (owned): `lib/src/rules/payload_rules.dart`, `test/rules/payload_rules_test.dart`.
 - Behaviour:
@@ -392,7 +392,7 @@ User-only tasks (never done by Antigravity):
   - `smsto without body`
 - Acceptance: `A-ENG`.
 
-### [ ] M2-04 Corpus extension and engine 1.0.0
+### [x] M2-04 Corpus extension and engine 1.0.0
 - Requirements: NF-5, EN-16.
 - Files (owned): `test/corpus/upi.jsonl`, `test/corpus/payloads.jsonl`, `packages/quish_engine/pubspec.yaml` (version), `lib/src/version.dart`, `packages/quish_engine/README.md`, `packages/quish_engine/CHANGELOG.md`.
 - Behaviour:

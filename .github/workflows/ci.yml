@@ -51,7 +51,7 @@ jobs:
         run: |
           cd packages/quish_engine
           dart run coverage:test_with_coverage
-          dart run ../../tool/coverage_gate.dart coverage/lcov.info 0
+          dart run ../../tool/coverage_gate.dart coverage/lcov.info 90
 
       - name: App tests
         run: flutter test

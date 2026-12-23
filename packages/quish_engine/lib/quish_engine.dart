@@ -1,11 +1,22 @@
+import 'src/idna/idna.dart';
+import 'src/lists.dart';
 import 'src/model/report.dart';
+import 'src/normalize.dart' show isValidVpa;
 import 'src/pipeline/classify.dart';
 import 'src/pipeline/sanitize.dart';
 import 'src/rules/catalog.dart';
+import 'src/rules/payload_rules.dart';
+import 'src/rules/rule.dart';
+import 'src/rules/upi_rules.dart';
+import 'src/rules/url_basic_rules.dart';
+import 'src/rules/url_brand_rules.dart';
 import 'src/scoring.dart';
+import 'src/upi/upi_parser.dart';
+import 'src/url/parsed_url.dart';
 import 'src/version.dart';
 
 export 'src/model/report.dart';
+export 'src/normalize.dart' show isValidVpa, normalizeListValue;
 export 'src/version.dart';
 
 final class QuishEngine {
@@ -18,14 +29,75 @@ final class QuishEngine {
     final sanitized = sanitizeInput(input);
     final kind = classifyPayload(sanitized.text);
     final findings = <Finding>[...sanitized.findings];
-    if (kind == PayloadKind.text) {
-      findings.add(ruleCatalog['TXT-PLAIN']!.toFinding());
+
+    ParsedUrl? parsedUrl;
+    UpiPayment? upiPayment;
+    String? displayTarget;
+    String? registrableDomain;
+    String? normalizedVpa;
+
+    if (kind == PayloadKind.url) {
+      parsedUrl = ParsedUrl.tryParse(sanitized.text);
+      if (parsedUrl != null) {
+        if (parsedUrl.unicodeHost.isNotEmpty) {
+          displayTarget = parsedUrl.unicodeHost;
+        }
+        registrableDomain = parsedUrl.registrableDomain;
+        final ctx = RuleContext(
+          input: sanitized.text,
+          kind: kind,
+          url: parsedUrl,
+        );
+        for (final rule in urlBasicRules) {
+          findings.addAll(rule.evaluate(ctx));
+        }
+        for (final rule in urlBrandRules) {
+          findings.addAll(rule.evaluate(ctx));
+        }
+      } else {
+        findings.add(ruleCatalog['URL-UNPARSABLE']!.toFinding());
+      }
+    } else if (kind == PayloadKind.upi) {
+      final upiResult = UpiParser.parse(sanitized.text);
+      upiPayment = upiResult.payment;
+      final pa = upiPayment.payeeVpa;
+      if (pa != null) {
+        final lowerPa = Idna.asciiLower(pa);
+        displayTarget = lowerPa;
+        if (isValidVpa(pa)) {
+          normalizedVpa = lowerPa;
+        }
+      }
+      final ctx = RuleContext(
+        input: sanitized.text,
+        kind: kind,
+        upi: upiResult,
+      );
+      for (final rule in upiRules) {
+        findings.addAll(rule.evaluate(ctx));
+      }
+    } else {
+      final ctx = RuleContext(input: sanitized.text, kind: kind);
+      for (final rule in payloadRules) {
+        findings.addAll(rule.evaluate(ctx));
+      }
     }
+
+    applyUserLists(
+      findings,
+      lists,
+      registrableDomain: registrableDomain,
+      vpa: normalizedVpa,
+    );
+
     final sorted = sortFindings(findings);
     final scored = score(sorted);
     return CheckReport(
       input: sanitized.text,
       kind: kind,
+      displayTarget: displayTarget,
+      registrableDomain: registrableDomain,
+      upi: upiPayment,
       findings: sorted,
       score: scored.score,
       verdict: scored.verdict,

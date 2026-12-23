@@ -1,6 +1,6 @@
 name: quish_engine
 description: Pure-Dart QR and link risk analysis engine for quishcheck.
-version: 0.1.0
+version: 1.0.0
 publish_to: none
 resolution: workspace
 

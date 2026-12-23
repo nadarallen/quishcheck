@@ -166,6 +166,14 @@ const Map<String, RuleMeta> ruleCatalog = {
     title: 'Brand name in path on unrelated domain',
     explanation: 'Mentions a known brand in the page path or query, even though the domain is not one of that brand\'s official sites.',
   ),
+  'URL-BRAND-OTHER-DOMAIN': RuleMeta(
+    id: 'URL-BRAND-OTHER-DOMAIN',
+    severity: Severity.low,
+    weight: 10,
+    suppressible: true,
+    title: 'Brand name on unlisted domain ending',
+    explanation: 'The address uses a known brand\'s name, but this domain is not on our list of that brand\'s official domains. It may be a legitimate regional site or an imitation, so check the full address before you sign in or pay.',
+  ),
   'URL-DEEP-SUBDOMAINS': RuleMeta(
     id: 'URL-DEEP-SUBDOMAINS',
     severity: Severity.low,
@@ -198,13 +206,21 @@ const Map<String, RuleMeta> ruleCatalog = {
     title: 'Direct Android APK download link',
     explanation: 'Points directly to an Android installer (.apk) file. Installing apps from QR links bypasses store checks and often installs malware.',
   ),
+  'URL-UNPARSABLE': RuleMeta(
+    id: 'URL-UNPARSABLE',
+    severity: Severity.medium,
+    weight: 25,
+    suppressible: false,
+    title: 'Malformed or unparsable URL',
+    explanation: 'Starts with a URL scheme, but the host or port could not be parsed cleanly. Browsers and apps may handle malformed URLs unpredictably.',
+  ),
   'UPI-MALFORMED': RuleMeta(
     id: 'UPI-MALFORMED',
     severity: Severity.high,
     weight: 45,
     suppressible: false,
     title: 'Malformed UPI payment link',
-    explanation: 'Missing a valid payee address (pa) or contains broken encoding, so its payment target cannot be trusted.',
+    explanation: 'The link is missing a valid UPI ID (pa), has broken encoding, or hides settings after a # sign. Payment apps may handle broken links unpredictably, so do not pay.',
   ),
   'UPI-DUPLICATE-PARAM': RuleMeta(
     id: 'UPI-DUPLICATE-PARAM',
@@ -212,7 +228,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 45,
     suppressible: false,
     title: 'Repeated UPI parameter',
-    explanation: 'Repeats the same UPI parameter key, which different payment apps may interpret differently.',
+    explanation: 'Repeats the same UPI parameter (such as pa or am). Different payment apps pick different copies, which attackers use to hide the real payee or amount.',
   ),
   'UPI-AMOUNT-PREFILLED': RuleMeta(
     id: 'UPI-AMOUNT-PREFILLED',
@@ -220,7 +236,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 25,
     suppressible: false,
     title: 'Pre-filled payment amount',
-    explanation: 'UPI never needs you to scan a code or enter your PIN to receive money. A pre-filled amount means this code takes money from you.',
+    explanation: 'UPI never needs you to scan a code or enter your PIN to receive money. A pre-filled amount means this code takes money from you. That is normal for a shop bill you meant to pay, but not for a refund, prize or payment someone promised you.',
   ),
   'UPI-LURE-NOTE': RuleMeta(
     id: 'UPI-LURE-NOTE',
@@ -228,7 +244,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 45,
     suppressible: false,
     title: 'Lure wording in UPI note or name',
-    explanation: 'Uses words like refund, cashback, prize, or KYC in a payment request, a classic trick to get you to pay instead of receive.',
+    explanation: 'Uses words like refund, cashback, prize, or KYC in a payment request. Scammers use these promises to trick you into paying instead of receiving.',
   ),
   'UPI-BRAND-MISMATCH': RuleMeta(
     id: 'UPI-BRAND-MISMATCH',
@@ -236,7 +252,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 45,
     suppressible: true,
     title: 'Payee name claims brand not in VPA',
-    explanation: 'The display name mentions a known brand, but the underlying UPI ID does not match that brand.',
+    explanation: 'The payee name (pn) claims a known brand, but the UPI ID does not contain that brand\'s name. Anyone can type any display name, so check the UPI ID and the name your payment app shows before you pay.',
   ),
   'UPI-UNKNOWN-HANDLE': RuleMeta(
     id: 'UPI-UNKNOWN-HANDLE',
@@ -244,7 +260,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 25,
     suppressible: true,
     title: 'Unrecognised UPI bank handle',
-    explanation: 'The part after @ is not in the bundled list of known Indian payment provider handles.',
+    explanation: 'The bank handle after @ is not in our incomplete bundled list of Indian UPI handles. A missing handle is not proof of fraud, as newer or smaller banks may be absent, so check who owns it.',
   ),
   'UPI-PERSONAL-VPA': RuleMeta(
     id: 'UPI-PERSONAL-VPA',
@@ -252,7 +268,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 0,
     suppressible: true,
     title: 'Payee VPA looks like a personal number',
-    explanation: 'The UPI ID starts with a 10-digit mobile number, which usually belongs to an individual rather than a business.',
+    explanation: 'The part before @ is a 10-digit number, which usually belongs to an individual rather than a registered business. Paying a personal ID for a brand is a warning sign.',
   ),
   'UPI-NON-INR': RuleMeta(
     id: 'UPI-NON-INR',
@@ -260,7 +276,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 25,
     suppressible: false,
     title: 'Non-INR currency in UPI link',
-    explanation: 'Specifies a currency other than INR, which is abnormal for domestic UPI QR payments.',
+    explanation: 'Requests payment in a currency other than Indian Rupees (INR). UPI payment codes in India use INR, so another currency is unusual and worth checking.',
   ),
   'PAY-DEEPLINK': RuleMeta(
     id: 'PAY-DEEPLINK',
@@ -268,7 +284,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 45,
     suppressible: false,
     title: 'Payment app deep link',
-    explanation: 'Directly invokes a payment app or UPI collect flow. Never approve a payment or PIN prompt to receive money.',
+    explanation: 'Opens a payment app directly or triggers a collect request. You never approve a payment or enter your PIN to receive money.',
   ),
   'TXT-SMS-PREFILLED': RuleMeta(
     id: 'TXT-SMS-PREFILLED',
@@ -276,7 +292,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 25,
     suppressible: true,
     title: 'Pre-filled SMS message',
-    explanation: 'Opens an SMS draft with a pre-filled recipient and message, which can be abused for premium-rate SMS or social engineering.',
+    explanation: 'Opens an SMS draft with a pre-filled recipient and message. Sending it could sign you up for a paid service or send a message from your number, so read it before you send.',
   ),
   'TXT-TEL': RuleMeta(
     id: 'TXT-TEL',
@@ -284,8 +300,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 0,
     suppressible: true,
     title: 'Phone call link',
-    explanation:
-        'Contains a telephone number link. Verify the caller before dialling.',
+    explanation: 'Contains a telephone number link. quishcheck never dials automatically; verify the number before calling.',
   ),
   'TXT-WIFI-OPEN': RuleMeta(
     id: 'TXT-WIFI-OPEN',
@@ -293,7 +308,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 0,
     suppressible: true,
     title: 'Open (unencrypted) Wi-Fi network',
-    explanation: 'Configures an open Wi-Fi connection with no password encryption, exposing traffic on the network.',
+    explanation: 'Configures an open Wi-Fi network without a password (T:nopass). Traffic on open Wi-Fi can be seen or altered by others nearby.',
   ),
   'TXT-EMAIL': RuleMeta(
     id: 'TXT-EMAIL',
@@ -301,7 +316,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 0,
     suppressible: true,
     title: 'Email address link',
-    explanation: 'Opens a mailto link. Verify the recipient before sending sensitive information.',
+    explanation: 'Opens a mailto email link. Verify the recipient address before replying with personal or payment details.',
   ),
   'TXT-PLAIN': RuleMeta(
     id: 'TXT-PLAIN',
@@ -309,7 +324,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 0,
     suppressible: true,
     title: 'Plain text',
-    explanation: 'Input was classified as plain text.',
+    explanation: 'Input was classified as plain text with no link or payment instruction.',
   ),
   'LIST-DENY': RuleMeta(
     id: 'LIST-DENY',

@@ -93,10 +93,12 @@ Severity weights: `info 0`, `low 10`, `medium 25`, `high 45`, `critical 70`.
 | URL-TYPOSQUAT | url | high | yes | EN-5 distance rule against brand domains |
 | URL-BRAND-IN-SUBDOMAIN | url | high | yes | brand keyword in a label left of the registrable domain, and the domain is not official |
 | URL-BRAND-IN-PATH | url | medium | yes | brand keyword in the path or query, and the domain is not official |
+| URL-BRAND-OTHER-DOMAIN | url | low | yes | the registrable domain's first label exactly equals a brand keyword, but the domain is not one of that brand's official domains |
 | URL-DEEP-SUBDOMAINS | url | low | yes | ≥ 4 labels left of the registrable domain |
 | URL-LONG-HOST | url | low | yes | host length > 60 |
 | URL-LURE-KEYWORDS | url | medium | yes | ≥ 1 lure keyword (`kyc`, `verify`, `refund`, `reward`, `otp`, `login`, `update`, `blocked`, …) in the path or query |
 | URL-APK-DOWNLOAD | url | critical | no | path ends with `.apk`, or the query names an `.apk` file |
+| URL-UNPARSABLE | url | medium | no | explicit-scheme URL cannot be parsed into a valid host or port |
 | UPI-MALFORMED | upi | high | no | no `pa`, invalid VPA, unparsable query |
 | UPI-DUPLICATE-PARAM | upi | high | no | any key repeated |
 | UPI-AMOUNT-PREFILLED | upi | medium | no | `am` present (explains "you never scan or enter a PIN to receive money") |
@@ -105,7 +107,7 @@ Severity weights: `info 0`, `low 10`, `medium 25`, `high 45`, `critical 70`.
 | UPI-UNKNOWN-HANDLE | upi | medium | yes | handle not in the bundled PSP handle list |
 | UPI-PERSONAL-VPA | upi | info | yes | VPA local part is a 10-digit mobile number (context for the mismatch rule) |
 | UPI-NON-INR | upi | medium | no | `cu` present and not `INR` |
-| PAY-DEEPLINK | paymentDeepLink | high | no | `upi://collect`, `tez:`, `phonepe:`, `paytmmp:`, `intent://…` with a UPI or payment-app package |
+| PAY-DEEPLINK | paymentDeepLink | high | no | `upi://collect`, `tez:`, `phonepe:`, `paytmmp:`, `intent://…` with a UPI or payment-app scheme or package; an intent with `scheme=http`/`https`, or with no `#Intent;…;end` block, is never a payment deep link |
 | TXT-SMS-PREFILLED | sms | medium | yes | `sms:`/`smsto:` with a body |
 | TXT-TEL | tel | info | yes | `tel:` |
 | TXT-WIFI-OPEN | wifi | info | yes | `WIFI:` with `T:nopass` |
