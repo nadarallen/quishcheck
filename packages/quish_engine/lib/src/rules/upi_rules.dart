@@ -113,6 +113,27 @@ final class _UpiLureNoteRule implements Rule {
 final class _UpiBrandMismatchRule implements Rule {
   const _UpiBrandMismatchRule();
 
+  static final RegExp _letterRe = RegExp('[a-z]');
+
+  /// [token] must stand as a word in the VPA local part. Tokens of five or
+  /// more characters may also start a longer word (`amazonpay`); shorter ones
+  /// may not, so `lic` does not match `republic` or `licence`.
+  static bool _hasToken(String local, String token) {
+    bool isLetter(int i) =>
+        i >= 0 && i < local.length && _letterRe.hasMatch(local[i]);
+    for (
+      var i = local.indexOf(token);
+      i != -1;
+      i = local.indexOf(token, i + 1)
+    ) {
+      if (!isLetter(i - 1) &&
+          (token.length >= 5 || !isLetter(i + token.length))) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   @override
   String get id => 'UPI-BRAND-MISMATCH';
 
@@ -135,7 +156,7 @@ final class _UpiBrandMismatchRule implements Rule {
       final term = match.group(0)!;
       final tokens = catalog.payeeTermTokens[term];
       if (tokens == null || tokens.isEmpty) continue;
-      final hasMatch = tokens.any(localLower.contains);
+      final hasMatch = tokens.any((t) => _hasToken(localLower, t));
       if (!hasMatch) {
         return [
           ruleCatalog[id]!.toFinding(

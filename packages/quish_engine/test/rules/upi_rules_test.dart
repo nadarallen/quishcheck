@@ -252,4 +252,30 @@ void main() {
       isNot(contains('UPI-BRAND-MISMATCH')),
     );
   });
+
+  test('brand token in the VPA must stand as a word', () {
+    for (final (name, vpa) in [
+      ('LIC', 'republic@okicici'),
+      ('LIC', 'licence@okicici'),
+      ('SBI', 'asbik@ybl'),
+      ('Amazon', 'notamazon@ybl'),
+    ]) {
+      expect(
+        ruleIds('upi://pay?pa=$vpa&pn=$name'),
+        contains('UPI-BRAND-MISMATCH'),
+        reason: vpa,
+      );
+    }
+    for (final (name, vpa) in [
+      ('LIC', 'lic.premium@okicici'),
+      ('SBI', 'sbi123@sbi'),
+      ('Amazon', 'amazonpay@okaxis'),
+    ]) {
+      expect(
+        ruleIds('upi://pay?pa=$vpa&pn=$name'),
+        isNot(contains('UPI-BRAND-MISMATCH')),
+        reason: vpa,
+      );
+    }
+  });
 }
