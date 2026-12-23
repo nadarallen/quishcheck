@@ -172,7 +172,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 10,
     suppressible: true,
     title: 'Brand name on unlisted domain ending',
-    explanation: 'The domain starts with a known brand name on a different ending than the bundled official list. It may be a legitimate regional site, so check the full address carefully.',
+    explanation: 'The address uses a known brand\'s name, but this domain is not on our list of that brand\'s official domains. It may be a legitimate regional site or an imitation, so check the full address before you sign in or pay.',
   ),
   'URL-DEEP-SUBDOMAINS': RuleMeta(
     id: 'URL-DEEP-SUBDOMAINS',
@@ -236,7 +236,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 25,
     suppressible: false,
     title: 'Pre-filled payment amount',
-    explanation: 'UPI never needs you to scan a code or enter your PIN to receive money. A pre-filled amount means this code takes money from you.',
+    explanation: 'UPI never needs you to scan a code or enter your PIN to receive money. A pre-filled amount means this code takes money from you. That is normal for a shop bill you meant to pay, but not for a refund, prize or payment someone promised you.',
   ),
   'UPI-LURE-NOTE': RuleMeta(
     id: 'UPI-LURE-NOTE',
@@ -252,7 +252,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 45,
     suppressible: true,
     title: 'Payee name claims brand not in VPA',
-    explanation: 'The payee name (pn) claims a known brand, but the UPI ID belongs to something else. Anyone can type any display name, so trust the UPI ID, not the name.',
+    explanation: 'The payee name (pn) claims a known brand, but the UPI ID does not contain that brand\'s name. Anyone can type any display name, so check the UPI ID and the name your payment app shows before you pay.',
   ),
   'UPI-UNKNOWN-HANDLE': RuleMeta(
     id: 'UPI-UNKNOWN-HANDLE',
@@ -276,7 +276,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 25,
     suppressible: false,
     title: 'Non-INR currency in UPI link',
-    explanation: 'Requests payment in a currency other than Indian Rupees (INR). Domestic UPI QR codes always use INR, so another currency is abnormal.',
+    explanation: 'Requests payment in a currency other than Indian Rupees (INR). UPI payment codes in India use INR, so another currency is unusual and worth checking.',
   ),
   'PAY-DEEPLINK': RuleMeta(
     id: 'PAY-DEEPLINK',
@@ -292,7 +292,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 25,
     suppressible: true,
     title: 'Pre-filled SMS message',
-    explanation: 'Opens an SMS draft with a pre-filled recipient and message. Scammers use pre-filled texts to register services or send phishing replies.',
+    explanation: 'Opens an SMS draft with a pre-filled recipient and message. Sending it could sign you up for a paid service or send a message from your number, so read it before you send.',
   ),
   'TXT-TEL': RuleMeta(
     id: 'TXT-TEL',
