@@ -49,6 +49,12 @@ void main() {
       expect(domains, isNotNull);
       expect(domains, isNotEmpty, reason: 'Empty officialDomains for $id');
       expect(upiTokens, isNotNull, reason: 'Missing upiTokens for $id');
+      final names = (brand['names'] as List<Object?>?)?.cast<String>() ?? [];
+      for (final n in names) {
+        expect(n.trim(), n, reason: 'Untrimmed name for $id');
+        expect(n, isNotEmpty);
+        expect(n, isNot(matches(RegExp(r'[,\t\n]'))), reason: id);
+      }
     }
   });
 

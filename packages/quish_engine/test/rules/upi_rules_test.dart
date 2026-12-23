@@ -217,4 +217,39 @@ void main() {
     expect(ids, containsAll(['UPI-LURE-NOTE', 'UPI-BRAND-MISMATCH']));
     expect(ids, isNot(contains('UPI-MALFORMED')));
   });
+
+  test('multi-word official brand names trigger the mismatch', () {
+    for (final name in [
+      'State+Bank+of+India',
+      'Axis+Bank',
+      'Union+Bank+of+India',
+      'Union+Bank',
+      'YES+Bank',
+      'Bank+of+Baroda',
+      'Punjab++National+Bank',
+      'India+Post',
+      'Blue+Dart',
+      'Income+Tax+Department',
+    ]) {
+      expect(
+        ruleIds('upi://pay?pa=abc@ybl&pn=$name'),
+        contains('UPI-BRAND-MISMATCH'),
+        reason: name,
+      );
+    }
+  });
+
+  test('brand names match whole words only', () {
+    for (final name in ['Indiana+Poster', 'Blue+Dartboard', 'Taxis+Banking']) {
+      expect(
+        ruleIds('upi://pay?pa=abc@ybl&pn=$name'),
+        isNot(contains('UPI-BRAND-MISMATCH')),
+        reason: name,
+      );
+    }
+    expect(
+      ruleIds('upi://pay?pa=sbi.fees@sbi&pn=State+Bank+of+India'),
+      isNot(contains('UPI-BRAND-MISMATCH')),
+    );
+  });
 }

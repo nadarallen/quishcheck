@@ -109,7 +109,11 @@ String _generateBrands(String path) {
         .cast<String>()
         .map(Idna.asciiLower)
         .join(',');
-    rows.add('$id\t$name\t$domains\t$keywords\t$upiTokens');
+    final names = ((map['names'] as List<Object?>?) ?? const [])
+        .cast<String>()
+        .map(Idna.asciiLower)
+        .join(',');
+    rows.add('$id\t$name\t$domains\t$keywords\t$upiTokens\t$names');
   }
   return '$_generatedHeader\n${_multiLineConst('brandsData', rows)}';
 }

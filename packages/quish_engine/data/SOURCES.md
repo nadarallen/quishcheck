@@ -32,6 +32,8 @@ All sources were accessed on **2026-12-23**. No file contains personal data.
 - Targets are case-sensitive and include `m` to `rn`, `0` to `O`, `1` to `l` and `I` to `l`. Apply the skeleton to both the host and the brand domain, then lower-case.
 
 ## brands.json
+Some entries also carry `names`: the brand's own official name (and, for Union Bank of India, its short form "Union Bank"), used only to match a UPI payee name as whole words. They are factual names of brands already in the file, confirmed by the same sources as their domains below, and add no domains, handles or tokens. Entries with `names`: `sbi`, `pnb`, `axis-bank`, `bank-of-baroda`, `union-bank`, `yes-bank`, `income-tax`, `india-post`, `blue-dart`.
+
 Each entry carries hand-chosen `keywords` (distinctive brand name tokens only; generic words such as `post`, `pay`, `live`, `office`, `yes`, `federal`, `bank` are omitted) and `upiTokens` (empty until M2). Every domain is a registrable domain under the bundled list. How each one was confirmed:
 - **live**: the address was fetched and served the brand's own page, or redirected to it.
 - **RBI list**: the Reserve Bank of India's [list of banks](https://www.rbi.org.in/commonman/english/scripts/banksinindia.aspx) links to it.

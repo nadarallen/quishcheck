@@ -28,21 +28,27 @@ final class BrandCatalog {
     required this.officialLabels,
     required this.officialLabelSet,
     required this.keywordOfficialDomains,
-    required this.keywordUpiTokens,
+    required this.payeeTermTokens,
     required this.brandKeywordRegex,
+    required this.payeeTermRegex,
   });
 
-  static final BrandCatalog instance = _build();
+  static final BrandCatalog instance = fromData(brandsData);
 
   final Set<String> officialDomains;
   final Map<String, String> officialSkeletons;
   final List<({String label, String domain})> officialLabels;
   final Set<String> officialLabelSet;
   final Map<String, Set<String>> keywordOfficialDomains;
-  final Map<String, Set<String>> keywordUpiTokens;
   final RegExp brandKeywordRegex;
 
-  static BrandCatalog _build() {
+  /// Brand keywords and official names, each with the tokens that a payee VPA
+  /// of that brand may contain.
+  final Map<String, Set<String>> payeeTermTokens;
+  final RegExp payeeTermRegex;
+
+  /// Builds a catalog from generated brand rows (tab-separated).
+  static BrandCatalog fromData(String data) {
     final domains = <String>{};
     final skeletons = <String, String>{};
     final labels = <({String label, String domain})>[];
@@ -50,9 +56,9 @@ final class BrandCatalog {
     final seenLabelPairs = <String>{};
     final keywords = <String>{};
     final keywordOfficials = <String, Set<String>>{};
-    final keywordUpi = <String, Set<String>>{};
+    final termTokens = <String, Set<String>>{};
 
-    for (final line in brandsData.split('\n')) {
+    for (final line in data.split('\n')) {
       final trimmed = line.trim();
       if (trimmed.isEmpty) continue;
       final parts = trimmed.split('\t');
@@ -63,11 +69,16 @@ final class BrandCatalog {
           ? parts[4].split(',').where((t) => t.isNotEmpty).toList()
           : const <String>[];
       final effectiveTokens = upiList.isNotEmpty ? upiList : kwList;
+      final nameList = parts.length > 5
+          ? parts[5].split(',').where((n) => n.isNotEmpty)
+          : const <String>[];
+      for (final term in [...kwList, ...nameList]) {
+        termTokens.putIfAbsent(term, () => <String>{}).addAll(effectiveTokens);
+      }
 
       for (final kw in kwList) {
         keywords.add(kw);
         keywordOfficials.putIfAbsent(kw, () => <String>{}).addAll(domList);
-        keywordUpi.putIfAbsent(kw, () => <String>{}).addAll(effectiveTokens);
       }
 
       for (final dom in domList) {
@@ -82,10 +93,20 @@ final class BrandCatalog {
       }
     }
 
-    final sortedKeywords = keywords.toList()
-      ..sort((a, b) => b.length.compareTo(a.length));
-    final pattern = sortedKeywords.map(RegExp.escape).join('|');
-    final kwRegex = RegExp('(?<![a-z0-9])(?:$pattern)(?![a-z0-9])');
+    String alternation(Iterable<String> words) {
+      final sorted = words.toList()
+        ..sort((a, b) => b.length.compareTo(a.length));
+      return sorted.map(RegExp.escape).join('|');
+    }
+
+    final kwRegex = RegExp(
+      '(?<![a-z0-9])(?:${alternation(keywords)})(?![a-z0-9])',
+    );
+    // Payee names may hold accented letters, which are part of a word.
+    const wordChar = r'[a-z0-9\u00C0-\u024F]';
+    final termRegex = RegExp(
+      '(?<!$wordChar)(?:${alternation(termTokens.keys)})(?!$wordChar)',
+    );
 
     return BrandCatalog._(
       officialDomains: domains,
@@ -93,8 +114,9 @@ final class BrandCatalog {
       officialLabels: labels,
       officialLabelSet: labelSet,
       keywordOfficialDomains: keywordOfficials,
-      keywordUpiTokens: keywordUpi,
+      payeeTermTokens: termTokens,
       brandKeywordRegex: kwRegex,
+      payeeTermRegex: termRegex,
     );
   }
 }

@@ -130,16 +130,16 @@ final class _UpiBrandMismatchRule implements Rule {
     final localLower = Idna.asciiLower(pa.substring(0, atIdx));
 
     final catalog = BrandCatalog.instance;
-    final matches = catalog.brandKeywordRegex.allMatches(Idna.asciiLower(pn));
-    for (final match in matches) {
-      final keyword = match.group(0)!;
-      final tokens = catalog.keywordUpiTokens[keyword];
+    final name = Idna.asciiLower(pn).replaceAll(RegExp(r'\s+'), ' ');
+    for (final match in catalog.payeeTermRegex.allMatches(name)) {
+      final term = match.group(0)!;
+      final tokens = catalog.payeeTermTokens[term];
       if (tokens == null || tokens.isEmpty) continue;
       final hasMatch = tokens.any(localLower.contains);
       if (!hasMatch) {
         return [
           ruleCatalog[id]!.toFinding(
-            evidence: '$keyword vs ${Idna.asciiLower(pa)}',
+            evidence: '$term vs ${Idna.asciiLower(pa)}',
           ),
         ];
       }
