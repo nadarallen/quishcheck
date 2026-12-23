@@ -81,4 +81,20 @@ void main() {
     expect(classifyPayload('da\rta:text/plain,hi'), PayloadKind.url);
     expect(classifyPayload('hello\nexample.com'), PayloadKind.text);
   });
+
+  test('short and integer IP forms need a letter in the path', () {
+    for (final input in ['127.1/a.apk', '2130706433/login']) {
+      expect(classifyPayload(input), PayloadKind.url, reason: input);
+    }
+    for (final input in [
+      '24/7',
+      '1/2',
+      '2024/01',
+      '1.5/2',
+      '10.30/-',
+      '2130706433?q=abc',
+    ]) {
+      expect(classifyPayload(input), PayloadKind.text, reason: input);
+    }
+  });
 }

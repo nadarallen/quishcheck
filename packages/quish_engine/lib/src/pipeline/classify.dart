@@ -9,6 +9,10 @@ final _explicitSchemeRe = RegExp(
 
 final _whitespaceRe = RegExp(r'\s');
 
+final _queryOrFragmentRe = RegExp(r'[?#]');
+
+final _letterRe = RegExp(r'\p{L}', unicode: true);
+
 final _tabCrLfRe = RegExp(r'[\t\n\r]');
 
 PayloadKind classifyPayload(
@@ -97,6 +101,10 @@ bool _looksLikeBareUrl(
     }
   }
   if (authority.isEmpty) return false;
+  final path = lower
+      .substring(authority.length)
+      .split(_queryOrFragmentRe)
+      .first;
 
   // Strip userinfo if present; bare `local@domain` without path or port is an email.
   final atIdx = authority.lastIndexOf('@');
@@ -139,7 +147,9 @@ bool _looksLikeBareUrl(
   final isOtherIp =
       !isBracketedIpv6 &&
       !isDottedQuadIp &&
-      (hasPathOrPort || atIdx != -1) &&
+      // `24/7` or `2024/01` is not an address: a short or integer IP form
+      // needs a letter in its path, unless it sits behind a userinfo `@`.
+      (atIdx != -1 || _letterRe.hasMatch(path)) &&
       IpLiteral.parse(host) != null;
   final hostIsIp = isBracketedIpv6 || isDottedQuadIp || isOtherIp;
 
