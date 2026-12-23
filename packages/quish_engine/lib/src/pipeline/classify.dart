@@ -28,8 +28,7 @@ PayloadKind classifyPayload(
       schemeText.startsWith('tez:') ||
       schemeText.startsWith('phonepe:') ||
       schemeText.startsWith('paytmmp:') ||
-      (schemeText.startsWith('intent:') &&
-          (schemeText.contains('upi') || schemeText.contains('pay')))) {
+      (schemeText.startsWith('intent:') && _isPaymentIntent(schemeText))) {
     return PayloadKind.paymentDeepLink;
   }
 
@@ -58,6 +57,33 @@ PayloadKind classifyPayload(
   }
 
   return PayloadKind.text;
+}
+
+bool _isPaymentIntent(String lowerIntent) {
+  final marker = lowerIntent.indexOf('#intent;');
+  if (marker != -1) {
+    final endMarker = lowerIntent.indexOf(';end', marker);
+    final body = endMarker == -1
+        ? lowerIntent.substring(marker + 8)
+        : lowerIntent.substring(marker + 8, endMarker);
+    for (final part in body.split(';')) {
+      if (part.startsWith('scheme=')) {
+        final s = part.substring(7);
+        if (s == 'upi' || s == 'tez' || s == 'phonepe' || s == 'paytmmp') {
+          return true;
+        }
+      } else if (part.startsWith('package=')) {
+        final pkg = part.substring(8);
+        if (pkg.contains('upi') ||
+            pkg.contains('pay') ||
+            pkg.contains('paisa') ||
+            pkg.contains('bhim')) {
+          return true;
+        }
+      }
+    }
+  }
+  return lowerIntent.contains('upi') || lowerIntent.contains('pay');
 }
 
 bool _looksLikeBareUrl(

@@ -5,6 +5,7 @@ import 'src/normalize.dart' show isValidVpa;
 import 'src/pipeline/classify.dart';
 import 'src/pipeline/sanitize.dart';
 import 'src/rules/catalog.dart';
+import 'src/rules/payload_rules.dart';
 import 'src/rules/rule.dart';
 import 'src/rules/upi_rules.dart';
 import 'src/rules/url_basic_rules.dart';
@@ -75,8 +76,11 @@ final class QuishEngine {
       for (final rule in upiRules) {
         findings.addAll(rule.evaluate(ctx));
       }
-    } else if (kind == PayloadKind.text) {
-      findings.add(ruleCatalog['TXT-PLAIN']!.toFinding());
+    } else {
+      final ctx = RuleContext(input: sanitized.text, kind: kind);
+      for (final rule in payloadRules) {
+        findings.addAll(rule.evaluate(ctx));
+      }
     }
 
     applyUserLists(

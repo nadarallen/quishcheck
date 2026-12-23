@@ -284,7 +284,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 45,
     suppressible: false,
     title: 'Payment app deep link',
-    explanation: 'Directly invokes a payment app or UPI collect flow. Never approve a payment or PIN prompt to receive money.',
+    explanation: 'Opens a payment app directly or triggers a collect request. You never approve a payment or enter your PIN to receive money.',
   ),
   'TXT-SMS-PREFILLED': RuleMeta(
     id: 'TXT-SMS-PREFILLED',
@@ -292,7 +292,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 25,
     suppressible: true,
     title: 'Pre-filled SMS message',
-    explanation: 'Opens an SMS draft with a pre-filled recipient and message, which can be abused for premium-rate SMS or social engineering.',
+    explanation: 'Opens an SMS draft with a pre-filled recipient and message. Scammers use pre-filled texts to register services or send phishing replies.',
   ),
   'TXT-TEL': RuleMeta(
     id: 'TXT-TEL',
@@ -300,8 +300,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 0,
     suppressible: true,
     title: 'Phone call link',
-    explanation:
-        'Contains a telephone number link. Verify the caller before dialling.',
+    explanation: 'Contains a telephone number link. quishcheck never dials automatically; verify the number before calling.',
   ),
   'TXT-WIFI-OPEN': RuleMeta(
     id: 'TXT-WIFI-OPEN',
@@ -309,7 +308,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 0,
     suppressible: true,
     title: 'Open (unencrypted) Wi-Fi network',
-    explanation: 'Configures an open Wi-Fi connection with no password encryption, exposing traffic on the network.',
+    explanation: 'Configures an open Wi-Fi network without a password (T:nopass). Traffic on open Wi-Fi can be seen or altered by others nearby.',
   ),
   'TXT-EMAIL': RuleMeta(
     id: 'TXT-EMAIL',
@@ -317,7 +316,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 0,
     suppressible: true,
     title: 'Email address link',
-    explanation: 'Opens a mailto link. Verify the recipient before sending sensitive information.',
+    explanation: 'Opens a mailto email link. Verify the recipient address before replying with personal or payment details.',
   ),
   'TXT-PLAIN': RuleMeta(
     id: 'TXT-PLAIN',
@@ -325,7 +324,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 0,
     suppressible: true,
     title: 'Plain text',
-    explanation: 'Input was classified as plain text.',
+    explanation: 'Input was classified as plain text with no link or payment instruction.',
   ),
   'LIST-DENY': RuleMeta(
     id: 'LIST-DENY',

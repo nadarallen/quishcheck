@@ -378,7 +378,7 @@ User-only tasks (never done by Antigravity):
   - `am=0 still counts as prefilled`
 - Acceptance: `A-ENG`.
 
-### [ ] M2-03 Payment deep links and other payloads
+### [x] M2-03 Payment deep links and other payloads
 - Requirements: EN-10, EN-11.
 - Files (owned): `lib/src/rules/payload_rules.dart`, `test/rules/payload_rules_test.dart`.
 - Behaviour:
