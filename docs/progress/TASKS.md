@@ -3,8 +3,9 @@
 _Owner: coordinator. Read this first in every session. Detail goes in linked files, so keep this one short._
 
 ## Handoff
-- **Last verified state (2026-12-23, implementation):** M2-00..04 done on `t3/quishcheck-m1` (`quish_engine` v1.0.0). `dart format`, `dart analyze --fatal-infos`, `dart test` (168/168 pass; 168 golden corpus cases: 115 URL, 32 UPI, 21 payloads; 20k fuzz; bench p95 1.052 ms), `A-ENG-COV` (97.65%, min 90), and `A-BAN` (`banned_apis.sh`) all pass.
-- **Next action:** M2 exit gate: coordinator review of the UPI explanations (tone, accuracy). Open M1 carry-overs still unaddressed in M2: circled-letter NFKC mapping, and sourcing `upiTokens` if desired.
+- **Last verified state (2026-12-23, implementation):** M2 review fixes (`reviews/m2.md`: B1, M1-M5, m1-m4) are committed on `t3/quishcheck-m1`. `dart format` check, `dart analyze --fatal-infos`, `dart test` (186/186), `A-ENG-COV` (97.88%, min 90) and `A-BAN` pass. `quality.sh .` fails only on the semgrep finding in `.github/dependabot.yml` (no `cooldown`).
+- **Next action:** re-review of the M2 fixes. M3 is not started.
+- **Deferred:** `gpay://`, `paytm://`, `bhim://`, `credpay://` deep links (m5) need a sourced contract entry first. A Cyrillic look-alike brand name in `pn` (second half of m2) is not detected. M1 carry-overs: circled-letter NFKC mapping, sourcing `upiTokens`.
 - **Blockers:** none. The Flutter move to 3.47.9 happens before M3/M4 app work.
 
 ## Board
@@ -16,7 +17,7 @@ _Owner: coordinator. Read this first in every session. Detail goes in linked fil
 | T-003 | Architecture, ADRs, contracts, plan | architect | docs/ARCHITECTURE.md, docs/API_CONTRACTS.md, docs/decisions/, docs/plans/, AGENTS.md | done | ADR 0001, 0002 Accepted |
 | M0 | Scaffold, workspace, tooling, CI (M0-01..04) | implementation (Antigravity) | see the plan | done | merged and pushed 984e43b, CI green |
 | M1 | Engine: model, URL rules, corpus, CLI (M1-01..10) | implementation | packages/quish_engine/** | review | M1-01..10 done locally, 108 tests, 97.25% cov |
-| M2 | Engine: UPI and payloads (M2-01..04) | implementation | packages/quish_engine/** | review | M2-00..04 done locally, 168 tests, 97.65% cov, v1.0.0 |
+| M2 | Engine: UPI and payloads (M2-01..04) | implementation | packages/quish_engine/** | review | M2-00..04 and review fixes done locally, 186 tests, 97.88% cov, v1.0.0 |
 | M3 | App core (M3-01..06) | implementation | lib/**, test/**, drift_schemas/** | todo | — |
 | M4 | Inputs: scanner, share, hardening (M4-01..04) | implementation | android/**, lib/platform/**, lib/features/input/** | todo | — |
 | M5 | Opt-in redirect expansion (M5-01..05) | implementation | lib/net/**, lib/features/expand/** | todo | — |

@@ -14,6 +14,11 @@
   classification.
 - Extended golden corpus to 168+ synthetic cases across URL, UPI, and payload
   types, covering every non-list rule.
+- Review fixes: empty intent blocks no longer throw; raw non-ASCII UPI values
+  are kept; fractions and dates are text; `http(s)` intents stay URLs; SMS
+  bodies may contain `?`; official brand names match in payee names;
+  parameters hidden after `#` are flagged; brand tokens and lure words match
+  as words.
 
 ## 0.1.0
 
