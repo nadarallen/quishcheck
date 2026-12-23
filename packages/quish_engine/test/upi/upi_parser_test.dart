@@ -95,4 +95,17 @@ void main() {
       returnsNormally,
     );
   });
+
+  test('plain fragment is stripped', () {
+    final result = UpiParser.parse('upi://pay?pa=shop@okaxis#ref');
+    expect(result.isMalformed, isFalse);
+    expect(result.payment.payeeVpa, 'shop@okaxis');
+  });
+
+  test('parameters after # are flagged, not silently dropped', () {
+    for (final tail in ['tn=Order#12&am=5000', 'tn=x#x&am=500', 'x=1#am=5']) {
+      final result = UpiParser.parse('upi://pay?pa=shop@okaxis&$tail');
+      expect(result.isMalformed, isTrue, reason: tail);
+    }
+  });
 }

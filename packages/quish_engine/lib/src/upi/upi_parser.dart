@@ -25,7 +25,11 @@ abstract final class UpiParser {
 
     var query = trimmed.substring(qIdx + 1);
     final hashIdx = query.indexOf('#');
+    var hidesParams = false;
     if (hashIdx != -1) {
+      // An app that reads past `#` would see settings we do not show.
+      final fragment = query.substring(hashIdx + 1);
+      hidesParams = fragment.contains('&') || fragment.contains('=');
       query = query.substring(0, hashIdx);
     }
     if (query.isEmpty) {
@@ -35,7 +39,7 @@ abstract final class UpiParser {
     final values = <String, String>{};
     final seenKeys = <String>{};
     final duplicateKeys = <String>[];
-    var isMalformed = false;
+    var isMalformed = hidesParams;
 
     for (final part in query.split('&')) {
       if (part.isEmpty) continue;

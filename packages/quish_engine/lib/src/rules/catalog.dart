@@ -220,7 +220,7 @@ const Map<String, RuleMeta> ruleCatalog = {
     weight: 45,
     suppressible: false,
     title: 'Malformed UPI payment link',
-    explanation: 'The link is missing a valid UPI ID (pa) or has broken encoding. Payment apps may handle broken links unpredictably, so do not pay.',
+    explanation: 'The link is missing a valid UPI ID (pa), has broken encoding, or hides settings after a # sign. Payment apps may handle broken links unpredictably, so do not pay.',
   ),
   'UPI-DUPLICATE-PARAM': RuleMeta(
     id: 'UPI-DUPLICATE-PARAM',
