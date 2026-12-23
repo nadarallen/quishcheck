@@ -107,7 +107,7 @@ Severity weights: `info 0`, `low 10`, `medium 25`, `high 45`, `critical 70`.
 | UPI-UNKNOWN-HANDLE | upi | medium | yes | handle not in the bundled PSP handle list |
 | UPI-PERSONAL-VPA | upi | info | yes | VPA local part is a 10-digit mobile number (context for the mismatch rule) |
 | UPI-NON-INR | upi | medium | no | `cu` present and not `INR` |
-| PAY-DEEPLINK | paymentDeepLink | high | no | `upi://collect`, `tez:`, `phonepe:`, `paytmmp:`, `intent://…` with a UPI or payment-app package |
+| PAY-DEEPLINK | paymentDeepLink | high | no | `upi://collect`, `tez:`, `phonepe:`, `paytmmp:`, `intent://…` with a UPI or payment-app scheme or package; an intent with `scheme=http`/`https`, or with no `#Intent;…;end` block, is never a payment deep link |
 | TXT-SMS-PREFILLED | sms | medium | yes | `sms:`/`smsto:` with a body |
 | TXT-TEL | tel | info | yes | `tel:` |
 | TXT-WIFI-OPEN | wifi | info | yes | `WIFI:` with `T:nopass` |
