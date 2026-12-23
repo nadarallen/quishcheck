@@ -84,8 +84,12 @@ final class _UpiLureNoteRule implements Rule {
             .where((e) => e.isNotEmpty)
             .toList()
           ..sort((a, b) => b.length.compareTo(a.length));
-    final pattern = words.map(RegExp.escape).join('|');
-    return RegExp('(?<![a-z0-9])(?:$pattern)(?![a-z0-9])');
+    // Digits and punctuation end a word (`cashback2000`), and a phrase may be
+    // joined by `_`, `-` or `.` (`electricity_bill`).
+    final pattern = words
+        .map((w) => w.split(' ').map(RegExp.escape).join(r'[\s._-]+'))
+        .join('|');
+    return RegExp('(?<![a-z])(?:$pattern)(?![a-z])');
   }
 
   @override

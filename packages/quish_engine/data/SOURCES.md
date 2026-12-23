@@ -10,7 +10,7 @@ All sources were accessed on **2026-12-23**. No file contains personal data.
 | `brands.json` | 85 brands, 127 domains | Hand-curated, sources below | Facts, project licence |
 | `shorteners.txt` | 40 | Hand-curated, sources below | Facts, project licence |
 | `risky_tlds.txt` | 27 | Cybercrime Information Center | Facts, cited below |
-| `lure_keywords.json` | 52 `url`, 39 `upi` | Hand-curated | Project licence |
+| `lure_keywords.json` | 52 `url`, 45 `upi` | Hand-curated | Project licence |
 | `upi_handles.txt` | 40 | BHIM, Google, PhonePe and Paytm pages | Facts, **UNVERIFIED list** |
 
 ## public_suffix_list.dat
@@ -260,7 +260,7 @@ The sources below describe the lure themes. The exact word list, including every
 - The Tribune, 2025-08-12: verify, login, account blocked or suspended, prize. <https://www.tribuneindia.com/news/exam-mentor/dont-take-the-bait-phishing-vishing-and-smishing-scams-on-the-rise/amp>
 - PhonePe, 2020-08-21: cashback, rewards, claim. <https://www.phonepe.com/blog/trust-and-safety/stay-alert-from-cashback-frauds/>
 
-Short words such as `free`, `offer`, `claim` and `otp` are common in honest links. Match whole words, not substrings.
+Short words such as `free`, `offer`, `claim` and `otp` are common in honest links. Match whole words, not substrings. In the `upi` list, digits and punctuation end a word, and a space in a phrase also matches `_`, `-` or `.`. Bare `credit` and `loan` are left out of `upi` because they are common in honest payee names and notes (credit societies, loan EMIs).
 
 ## upi_handles.txt
 **UNVERIFIED list.** NPCI's own list of apps and handles could not be read: <https://www.npci.org.in/what-we-do/upi/3rd-party-apps> redirects to <https://www.npci.org.in/product/upi/all-members>, which returned no table. The entries come from these pages instead, so the list is incomplete and a missing handle is not evidence of fraud:

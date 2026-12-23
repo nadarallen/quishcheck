@@ -57,10 +57,13 @@ satyapan
 
 const String upiLureKeywordsData = r'''
 refund
+refunds
 cashback
+cashbacks
 reward
 rewards
 prize
+prizes
 winner
 lottery
 lucky draw
@@ -68,7 +71,8 @@ gift
 bonus
 claim
 receive money
-credit
+will be credited
+to be credited
 kyc
 verify
 verification
@@ -79,7 +83,9 @@ challan
 customs
 parcel
 subsidy
-loan
+instant loan
+loan approved
+loan approval
 processing fee
 registration fee
 security deposit

@@ -278,4 +278,28 @@ void main() {
       );
     }
   });
+
+  test('lure words with plurals, digits and separators', () {
+    for (final note in [
+      'Refunds',
+      'CashBack2000',
+      'electricity_bill',
+      'electricity-bill',
+      'Instant+Loan',
+      'amount+will+be+credited',
+    ]) {
+      expect(
+        ruleIds('upi://pay?pa=shop@okaxis&tn=$note'),
+        contains('UPI-LURE-NOTE'),
+        reason: note,
+      );
+    }
+  });
+
+  test('ordinary credit and loan wording is not a lure', () {
+    expect(
+      ruleIds('upi://pay?pa=shop@okaxis&pn=Credit+Society&tn=loan+EMI'),
+      isNot(contains('UPI-LURE-NOTE')),
+    );
+  });
 }
