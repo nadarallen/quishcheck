@@ -223,7 +223,7 @@ User-only tasks (never done by Antigravity):
   - `uppercase XN-- prefix handled`
 - Acceptance: `A-ENG`.
 
-### [ ] M1-04 Bundled data pipeline and PSL lookup
+### [x] M1-04 Bundled data pipeline and PSL lookup
 - Requirements: EN-4, EN-5, DL-4.
 - Files (owned):
   - `packages/quish_engine/data/*`, including `data/SOURCES.md`

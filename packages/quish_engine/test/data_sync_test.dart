@@ -1,0 +1,67 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:quish_engine/src/psl.dart';
+import 'package:test/test.dart';
+
+import '../tool/gen_data.dart';
+
+void main() {
+  final packageRoot = Directory('data').existsSync()
+      ? '.'
+      : 'packages/quish_engine';
+
+  test('generated data is in sync with data/', () {
+    final expected = generateDataFiles(packageRoot);
+    for (final entry in expected.entries) {
+      final file = File('$packageRoot/lib/src/data/${entry.key}');
+      expect(file.existsSync(), isTrue, reason: 'Missing ${file.path}');
+      expect(
+        file.readAsStringSync(),
+        entry.value,
+        reason: 'Out of sync: ${file.path}. Run `dart run tool/gen_data.dart`.',
+      );
+    }
+  });
+
+  test('brands have unique ids and non-empty officialDomains', () {
+    final raw = File('$packageRoot/data/brands.json').readAsStringSync();
+    final brands = (jsonDecode(raw) as List<Object?>)
+        .cast<Map<String, Object?>>();
+    expect(brands.length, greaterThanOrEqualTo(60));
+
+    final seenIds = <String>{};
+    for (final brand in brands) {
+      final id = brand['id'] as String?;
+      final name = brand['name'] as String?;
+      final domains = (brand['officialDomains'] as List<Object?>?)
+          ?.cast<String>();
+      expect(id, isNotNull);
+      expect(id, isNotEmpty);
+      expect(seenIds.add(id!), isTrue, reason: 'Duplicate brand id: $id');
+      expect(name, isNotNull);
+      expect(name, isNotEmpty);
+      expect(domains, isNotNull);
+      expect(domains, isNotEmpty, reason: 'Empty officialDomains for $id');
+    }
+  });
+
+  test('every official domain is a registrable domain per PSL', () {
+    final raw = File('$packageRoot/data/brands.json').readAsStringSync();
+    final brands = (jsonDecode(raw) as List<Object?>)
+        .cast<Map<String, Object?>>();
+
+    for (final brand in brands) {
+      final id = brand['id'] as String;
+      final domains = (brand['officialDomains'] as List<Object?>)
+          .cast<String>();
+      for (final domain in domains) {
+        expect(
+          Psl.registrableDomain(domain),
+          domain,
+          reason: '$domain (for brand $id) is not a registrable domain',
+        );
+      }
+    }
+  });
+}
