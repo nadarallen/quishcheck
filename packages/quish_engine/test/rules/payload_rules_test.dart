@@ -217,4 +217,13 @@ void main() {
       expect(finding.evidence, body, reason: input);
     }
   });
+
+  test('escaped ; in a wifi field does not start a new field', () {
+    for (final input in [
+      r'WIFI:T:WPA;S:x\;T:nopass;;',
+      r'WIFI:S:x\;T:nopass;T:WPA;;',
+    ]) {
+      expect(ruleIds(input), isNot(contains('TXT-WIFI-OPEN')), reason: input);
+    }
+  });
 }

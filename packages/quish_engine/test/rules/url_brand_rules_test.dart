@@ -1,4 +1,5 @@
 import 'package:quish_engine/quish_engine.dart';
+import 'package:quish_engine/src/rules/url_brand_rules.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -291,5 +292,14 @@ void main() {
         );
       }
     });
+  });
+
+  test('upiTokens replace keywords as VPA tokens when present', () {
+    final catalog = BrandCatalog.fromData(
+      'a\tA\ta.example\tkwa\ttoka\ta bank\nb\tB\tb.example\tkwb\t\t',
+    );
+    expect(catalog.payeeTermTokens['kwa'], {'toka'});
+    expect(catalog.payeeTermTokens['a bank'], {'toka'});
+    expect(catalog.payeeTermTokens['kwb'], {'kwb'});
   });
 }
