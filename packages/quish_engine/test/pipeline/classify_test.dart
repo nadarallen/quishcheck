@@ -63,6 +63,13 @@ void main() {
     expect(classifyPayload('user@evil.example:8080'), PayloadKind.url);
   });
 
+  test('userinfo tricks without path or port stay urls', () {
+    expect(classifyPayload('sbi.co.in@evil.example'), PayloadKind.url);
+    expect(classifyPayload('user:pass@evil.example'), PayloadKind.url);
+    expect(classifyPayload('sbi.co.in@203.0.113.5'), PayloadKind.url);
+    expect(classifyPayload('jane@203.0.113.5'), PayloadKind.url);
+  });
+
   test('ASCII tab, CR, and LF are stripped before scheme detection', () {
     expect(classifyPayload('jav\tascript:alert(1)'), PayloadKind.url);
     expect(classifyPayload('ht\nttps://example.com/'), PayloadKind.url);

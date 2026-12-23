@@ -126,6 +126,21 @@ void main() {
       );
     });
 
+    test('domain-shaped local part without path is still userinfo', () {
+      for (final input in [
+        'sbi.co.in@evil.example',
+        'user:pass@evil.example',
+      ]) {
+        final report = engine.analyze(input);
+        expect(report.kind, PayloadKind.url, reason: input);
+        expect(
+          report.findings.map((f) => f.ruleId),
+          contains('URL-USERINFO'),
+          reason: input,
+        );
+      }
+    });
+
     test('bare email is not flagged as userinfo', () {
       final report = engine.analyze('john.doe@gmail.example');
       expect(report.kind, PayloadKind.text);

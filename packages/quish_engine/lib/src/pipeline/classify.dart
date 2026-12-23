@@ -80,7 +80,9 @@ bool _looksLikeBareUrl(
 
   // Strip userinfo if present; bare `local@domain` without path or port is an email.
   final atIdx = authority.lastIndexOf('@');
+  var local = '';
   if (atIdx != -1) {
+    local = authority.substring(0, atIdx);
     authority = authority.substring(atIdx + 1);
   }
   if (authority.isEmpty) return false;
@@ -95,14 +97,21 @@ bool _looksLikeBareUrl(
     host = host.substring(0, colonIdx);
   }
 
-  if (atIdx != -1 && !hasPathOrPort) return false;
+  // `local@host` reads as an email only when the local part is not a
+  // password (`:`) or itself a domain name, and the host is not an IP;
+  // those are the userinfo tricks EN-2 must still see as URLs.
+  final hostIsIp = host.split('.').length == 4 && IpLiteral.parse(host) != null;
+  if (atIdx != -1 && !hasPathOrPort) {
+    final localIsHost =
+        local.contains('.') &&
+        (hasKnownPublicSuffix?.call(local) ?? Psl.hasKnownSuffix(local));
+    if (!local.contains(':') && !localIsHost && !hostIsIp) return false;
+  }
 
   if (!host.contains('.')) return false;
   if (host.startsWith('.') || host.endsWith('.')) return false;
 
-  if (host.split('.').length == 4 && IpLiteral.parse(host) != null) {
-    return true;
-  }
+  if (hostIsIp) return true;
 
   if (hasKnownPublicSuffix != null) {
     return hasKnownPublicSuffix(host);
