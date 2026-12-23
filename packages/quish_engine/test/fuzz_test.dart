@@ -12,11 +12,15 @@ void main() {
     final packageRoot = Directory('test/corpus').existsSync()
         ? '.'
         : 'packages/quish_engine';
-    final corpusLines = File('$packageRoot/test/corpus/url.jsonl')
-        .readAsLinesSync()
-        .where((l) => l.trim().isNotEmpty)
-        .map((l) => (jsonDecode(l) as Map<String, Object?>)['input'] as String)
-        .toList();
+    final corpusLines = <String>[
+      for (final name in const ['url.jsonl', 'upi.jsonl', 'payloads.jsonl'])
+        ...File('$packageRoot/test/corpus/$name')
+            .readAsLinesSync()
+            .where((l) => l.trim().isNotEmpty)
+            .map(
+              (l) => (jsonDecode(l) as Map<String, Object?>)['input'] as String,
+            ),
+    ];
 
     for (var i = 0; i < 20000; i++) {
       final String input;

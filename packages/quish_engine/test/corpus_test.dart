@@ -11,8 +11,8 @@ void main() {
       ? '.'
       : 'packages/quish_engine';
 
-  List<Map<String, Object?>> loadCorpus() {
-    final file = File('$packageRoot/test/corpus/url.jsonl');
+  List<Map<String, Object?>> loadCorpusFile(String name) {
+    final file = File('$packageRoot/test/corpus/$name');
     final lines = file
         .readAsLinesSync()
         .map((l) => l.trim())
@@ -23,9 +23,24 @@ void main() {
         .toList(growable: false);
   }
 
+  List<Map<String, Object?>> loadAllCorpus() => [
+    ...loadCorpusFile('url.jsonl'),
+    ...loadCorpusFile('upi.jsonl'),
+    ...loadCorpusFile('payloads.jsonl'),
+  ];
+
   test('corpus: every case matches', () {
-    final cases = loadCorpus();
-    expect(cases.length, greaterThanOrEqualTo(100));
+    final cases = loadAllCorpus();
+    final upiCases = loadCorpusFile('upi.jsonl');
+    final payloadCases = loadCorpusFile('payloads.jsonl');
+    final nonUrlNonUpi = payloadCases.where((c) {
+      final k = c['kind'] as String;
+      return k != 'url' && k != 'upi';
+    }).length;
+
+    expect(cases.length, greaterThanOrEqualTo(150));
+    expect(upiCases.length, greaterThanOrEqualTo(30));
+    expect(nonUrlNonUpi, greaterThanOrEqualTo(10));
 
     for (final c in cases) {
       final id = c['id'] as String;
@@ -58,14 +73,15 @@ void main() {
   });
 
   test('corpus: every rule id has coverage', () {
-    final cases = loadCorpus();
-    final urlRuleIds = ruleCatalog.keys
-        .where((id) => id.startsWith('URL-'))
+    final cases = loadAllCorpus();
+    // LIST-DENY / LIST-ALLOW require non-empty UserLists and are covered in lists_test.dart.
+    final ruleIds = ruleCatalog.keys
+        .where((id) => !id.startsWith('LIST-'))
         .toList();
-    expect(urlRuleIds, isNotEmpty);
+    expect(ruleIds, isNotEmpty);
 
-    final posCounts = <String, int>{for (final id in urlRuleIds) id: 0};
-    final negCounts = <String, int>{for (final id in urlRuleIds) id: 0};
+    final posCounts = <String, int>{for (final id in ruleIds) id: 0};
+    final negCounts = <String, int>{for (final id in ruleIds) id: 0};
 
     for (final c in cases) {
       final mustInclude = (c['mustInclude'] as List<Object?>).cast<String>();
@@ -82,7 +98,7 @@ void main() {
       }
     }
 
-    for (final id in urlRuleIds) {
+    for (final id in ruleIds) {
       expect(
         posCounts[id],
         greaterThanOrEqualTo(2),

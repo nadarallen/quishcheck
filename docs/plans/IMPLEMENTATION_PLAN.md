@@ -392,7 +392,7 @@ User-only tasks (never done by Antigravity):
   - `smsto without body`
 - Acceptance: `A-ENG`.
 
-### [ ] M2-04 Corpus extension and engine 1.0.0
+### [x] M2-04 Corpus extension and engine 1.0.0
 - Requirements: NF-5, EN-16.
 - Files (owned): `test/corpus/upi.jsonl`, `test/corpus/payloads.jsonl`, `packages/quish_engine/pubspec.yaml` (version), `lib/src/version.dart`, `packages/quish_engine/README.md`, `packages/quish_engine/CHANGELOG.md`.
 - Behaviour:
