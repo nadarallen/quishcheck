@@ -3,9 +3,9 @@
 _Owner: coordinator. Read this first in every session. Detail goes in linked files, so keep this one short._
 
 ## Handoff
-- **Last verified state:** M1 complete (`M1-01..M1-10` + leading-hyphen `Punycode.decode` fix). Engine checks green locally: `dart format --output=none --set-exit-if-changed .`, `dart analyze --fatal-infos`, `dart test` (108 tests including 106 URL corpus cases, 20k fuzz, 4 KB benchmark p95 0.928 ms), `coverage_gate.dart` 97.25% (min 90%), plus root `A-BAN` and `A-APP`.
-- **Next action:** coordinator review of M1 exit gate (URL corpus summary, known EN-5 false positives `party.example`, `fbi.example`, `kodak.example`) and qa-reviewer review before M2.
-- **Blockers:** None for M1 (CI push awaits coordinator/user).
+- **Last verified state:** M1 review fixes (decisions A–F) complete on `t3/quishcheck-m1`. `A-ENG` (122/122 tests, 110 URL corpus cases, 20k fuzz, 4 KB bench p95 1.069 ms), `A-ENG-COV` (97.26%, min 90%), and `A-BAN` pass locally.
+- **Next action:** coordinator/qa-reviewer verification of M1 review fixes before M2.
+- **Blockers:** None for M1 (circled-letter NFKC mapping remains outside the UTS #46 preflight subset; CI push awaits coordinator/user).
 
 ## Board
 
