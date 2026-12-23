@@ -89,7 +89,7 @@ abstract final class Punycode {
     final output = <int>[];
 
     var index = 0;
-    if (lastDelim >= 0) {
+    if (lastDelim > 0) {
       for (var j = 0; j < lastDelim; j++) {
         final c = units[j];
         if (c >= _initialN) {

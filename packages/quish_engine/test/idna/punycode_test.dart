@@ -113,5 +113,7 @@ void main() {
       () => Punycode.decode('ab\u00E9-cd'),
       throwsA(isA<PunycodeException>()),
     );
+    expect(() => Punycode.decode('-tda'), throwsA(isA<PunycodeException>()));
+    expect(() => Punycode.decode('-'), throwsA(isA<PunycodeException>()));
   });
 }
