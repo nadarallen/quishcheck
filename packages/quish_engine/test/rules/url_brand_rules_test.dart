@@ -152,6 +152,16 @@ void main() {
         isNot(contains('URL-BRAND-IN-PATH')),
       );
     });
+
+    test('explicit brand keywords catch googlepay and yonosbi subdomains', () {
+      for (final u in [
+        'https://googlepay.example.com/',
+        'https://yonosbi.example.com/',
+        'https://indiapost.example.com/',
+      ]) {
+        expect(ruleIds(u), contains('URL-BRAND-IN-SUBDOMAIN'), reason: u);
+      }
+    });
   });
 
   group('URL-BRAND-IN-PATH', () {
@@ -167,6 +177,32 @@ void main() {
         ruleIds('https://example.com/about/contact'),
         isNot(contains('URL-BRAND-IN-PATH')),
       );
+    });
+
+    test('common words are not brand keywords', () {
+      for (final u in [
+        'https://example.com/post/123',
+        'https://example.com/?post=5',
+        'https://example.com/yes',
+        'https://example.com/live',
+        'https://example.com/office',
+        'https://example.com/federal',
+        'https://example.com/bank',
+      ]) {
+        expect(ruleIds(u), isNot(contains('URL-BRAND-IN-PATH')), reason: u);
+      }
+      for (final u in [
+        'https://yes.bank.evil.example/',
+        'https://live.evil.example/',
+        'https://office.evil.example/',
+        'https://federal.evil.example/',
+      ]) {
+        expect(
+          ruleIds(u),
+          isNot(contains('URL-BRAND-IN-SUBDOMAIN')),
+          reason: u,
+        );
+      }
     });
   });
 }

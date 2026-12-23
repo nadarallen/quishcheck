@@ -34,15 +34,21 @@ void main() {
     for (final brand in brands) {
       final id = brand['id'] as String?;
       final name = brand['name'] as String?;
+      final keywords = (brand['keywords'] as List<Object?>?)?.cast<String>();
       final domains = (brand['officialDomains'] as List<Object?>?)
           ?.cast<String>();
+      final upiTokens = (brand['upiTokens'] as List<Object?>?)?.cast<String>();
       expect(id, isNotNull);
       expect(id, isNotEmpty);
       expect(seenIds.add(id!), isTrue, reason: 'Duplicate brand id: $id');
       expect(name, isNotNull);
       expect(name, isNotEmpty);
+      expect(keywords, isNotNull, reason: 'Missing keywords for $id');
+      expect(keywords, isNotEmpty, reason: 'Empty keywords for $id');
+      expect(keywords, everyElement(isNotEmpty));
       expect(domains, isNotNull);
       expect(domains, isNotEmpty, reason: 'Empty officialDomains for $id');
+      expect(upiTokens, isNotNull, reason: 'Missing upiTokens for $id');
     }
   });
 

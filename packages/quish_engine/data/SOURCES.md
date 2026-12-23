@@ -32,7 +32,7 @@ All sources were accessed on **2026-12-23**. No file contains personal data.
 - Targets are case-sensitive and include `m` to `rn`, `0` to `O`, `1` to `l` and `I` to `l`. Apply the skeleton to both the host and the brand domain, then lower-case.
 
 ## brands.json
-Every domain is a registrable domain under the bundled list. How each one was confirmed:
+Each entry carries hand-chosen `keywords` (distinctive brand name tokens only; generic words such as `post`, `pay`, `live`, `office`, `yes`, `federal`, `bank` are omitted) and `upiTokens` (empty until M2). Every domain is a registrable domain under the bundled list. How each one was confirmed:
 - **live**: the address was fetched and served the brand's own page, or redirected to it.
 - **RBI list**: the Reserve Bank of India's [list of banks](https://www.rbi.org.in/commonman/english/scripts/banksinindia.aspx) links to it.
 - **named on the brand's own page**: the brand's current site uses addresses under the old domain. The old domain itself blocked or did not answer the check.

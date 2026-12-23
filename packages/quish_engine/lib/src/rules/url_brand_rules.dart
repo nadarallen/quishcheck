@@ -35,31 +35,6 @@ final class _BrandCatalog {
   final List<({String label, String domain})> officialLabels;
   final RegExp brandKeywordRegex;
 
-  static const _genericIdParts = {
-    'bank',
-    'of',
-    'india',
-    'indian',
-    'central',
-    'overseas',
-    'first',
-    'union',
-    'income',
-    'tax',
-    'seva',
-    'blue',
-    'dart',
-    'pay',
-  };
-
-  static const _noisyDomainLabels = {
-    'live',
-    'office',
-    'yes',
-    'federal',
-    'youtu',
-  };
-
   static _BrandCatalog _build() {
     final domains = <String>{};
     final skeletons = <String, String>{};
@@ -71,14 +46,11 @@ final class _BrandCatalog {
       final trimmed = line.trim();
       if (trimmed.isEmpty) continue;
       final parts = trimmed.split('\t');
-      if (parts.length < 3) continue;
-      final id = parts[0];
+      if (parts.length < 4) continue;
       final domList = parts[2].split(',').where((d) => d.isNotEmpty);
 
-      for (final part in id.split('-')) {
-        if (part.length >= 3 && !_genericIdParts.contains(part)) {
-          keywords.add(part);
-        }
+      for (final kw in parts[3].split(',')) {
+        if (kw.isNotEmpty) keywords.add(kw);
       }
 
       for (final dom in domList) {
@@ -88,9 +60,6 @@ final class _BrandCatalog {
         final regLabel = dom.split('.').first;
         if (seenLabelPairs.add('$regLabel\t$dom')) {
           labels.add((label: regLabel, domain: dom));
-        }
-        if (regLabel.length >= 3 && !_noisyDomainLabels.contains(regLabel)) {
-          keywords.add(regLabel);
         }
       }
     }
