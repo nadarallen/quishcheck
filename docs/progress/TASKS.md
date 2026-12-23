@@ -32,6 +32,7 @@ Status values: todo · in progress · review · done · blocked · pending user 
 - D3 keep expansion in v1 (default yes)
 - D4 start timing (the owner's call)
 - D5 the user creates the repo and pushes
+- Flutter 3.47.4 → 3.47.9 (GHSA-frr6-h895-5pxp, forged TLS certs via compromised eMudhra CAs): owner approved "if necessary" (2026-12-23). Not needed for M1–M2 (engine has no network code). Upgrade locally, in `ci.yml`, the plan and AGENTS.md §5 before M4/M5 (app TLS, release APK).
 
 ## Done
 
