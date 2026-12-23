@@ -248,7 +248,7 @@ User-only tasks (never done by Antigravity):
   - `every official domain is a registrable domain per PSL`
 - Acceptance: `A-ENG`.
 
-### [ ] M1-05 URL parser
+### [x] M1-05 URL parser
 - Requirements: EN-2, EN-3.
 - Files (owned): `lib/src/url/parsed_url.dart`, `lib/src/url/ip_literal.dart`, `test/url/parsed_url_test.dart`, `test/url/ip_literal_test.dart`.
 - Behaviour:
