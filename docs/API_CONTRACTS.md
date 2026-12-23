@@ -93,6 +93,7 @@ Severity weights: `info 0`, `low 10`, `medium 25`, `high 45`, `critical 70`.
 | URL-TYPOSQUAT | url | high | yes | EN-5 distance rule against brand domains |
 | URL-BRAND-IN-SUBDOMAIN | url | high | yes | brand keyword in a label left of the registrable domain, and the domain is not official |
 | URL-BRAND-IN-PATH | url | medium | yes | brand keyword in the path or query, and the domain is not official |
+| URL-BRAND-OTHER-DOMAIN | url | low | yes | the registrable domain's first label exactly equals a brand keyword, but the domain is not one of that brand's official domains |
 | URL-DEEP-SUBDOMAINS | url | low | yes | ≥ 4 labels left of the registrable domain |
 | URL-LONG-HOST | url | low | yes | host length > 60 |
 | URL-LURE-KEYWORDS | url | medium | yes | ≥ 1 lure keyword (`kyc`, `verify`, `refund`, `reward`, `otp`, `login`, `update`, `blocked`, …) in the path or query |
