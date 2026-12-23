@@ -59,8 +59,14 @@ final class _TxtSmsPrefilledRule implements Rule {
 
   static String? _extractSmsBody(String input) {
     final trimmed = input.trim();
+    final firstColon = trimmed.indexOf(':');
+    final secondColon = firstColon == -1
+        ? -1
+        : trimmed.indexOf(':', firstColon + 1);
     final qIdx = trimmed.indexOf('?');
-    if (qIdx != -1) {
+    // `smsto:<number>:<body>` may itself contain `?`, so the shape decides.
+    final colonBody = secondColon != -1 && (qIdx == -1 || secondColon < qIdx);
+    if (!colonBody && qIdx != -1) {
       final query = trimmed.substring(qIdx + 1);
       for (final param in query.split('&')) {
         final eqIdx = param.indexOf('=');
@@ -80,11 +86,7 @@ final class _TxtSmsPrefilledRule implements Rule {
       return null;
     }
 
-    // Also handle `smsto:<number>:<body>` / `sms:<number>:<body>`.
-    final firstColon = trimmed.indexOf(':');
-    if (firstColon == -1) return null;
-    final secondColon = trimmed.indexOf(':', firstColon + 1);
-    if (secondColon == -1) return null;
+    if (!colonBody) return null;
     final body = trimmed.substring(secondColon + 1).trim();
     return body.isEmpty ? null : body;
   }

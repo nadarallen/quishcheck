@@ -202,4 +202,19 @@ void main() {
       );
     }
   });
+
+  test('smsto/sms body containing ? is kept', () {
+    for (final (input, body) in [
+      ('smsto:123:go to x.example?a=1', 'go to x.example?a=1'),
+      ('SMSTO:123:really?', 'really?'),
+      ('sms:123:really?', 'really?'),
+      ('sms:123?body=a:b', 'a:b'),
+    ]) {
+      final finding = engine
+          .analyze(input)
+          .findings
+          .singleWhere((f) => f.ruleId == 'TXT-SMS-PREFILLED');
+      expect(finding.evidence, body, reason: input);
+    }
+  });
 }
