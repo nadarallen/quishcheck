@@ -281,7 +281,7 @@ User-only tasks (never done by Antigravity):
   - `%2e` in the host
 - Acceptance: `A-ENG`.
 
-### [ ] M1-07 URL rules, group 2 (IDN, lists, typosquat, brand)
+### [x] M1-07 URL rules, group 2 (IDN, lists, typosquat, brand)
 - Requirements: EN-3..EN-6.
 - Files (owned): `lib/src/rules/url_brand_rules.dart`, `lib/src/text/damerau.dart`, `lib/src/text/scripts.dart`, `test/rules/url_brand_rules_test.dart`, `test/text/damerau_test.dart`.
 - Behaviour:

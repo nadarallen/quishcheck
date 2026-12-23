@@ -1,0 +1,172 @@
+import 'package:quish_engine/quish_engine.dart';
+import 'package:test/test.dart';
+
+void main() {
+  const engine = QuishEngine();
+
+  List<String> ruleIds(String input) =>
+      engine.analyze(input).findings.map((f) => f.ruleId).toList();
+
+  group('URL-IDN-PUNYCODE', () {
+    test('fires on xn-- label', () {
+      expect(
+        ruleIds('https://xn--bcher-kva.example/'),
+        contains('URL-IDN-PUNYCODE'),
+      );
+    });
+
+    test('does not fire on plain ASCII host', () {
+      expect(
+        ruleIds('https://example.com/'),
+        isNot(contains('URL-IDN-PUNYCODE')),
+      );
+    });
+
+    test('undecodable punycode reports undecodable evidence', () {
+      final report = engine.analyze('https://xn--999999999999.example/');
+      final finding = report.findings.firstWhere(
+        (f) => f.ruleId == 'URL-IDN-PUNYCODE',
+      );
+      expect(finding.evidence, 'undecodable');
+    });
+  });
+
+  group('URL-IDN-MIXED-SCRIPT', () {
+    test('mixed script: Cyrillic а in sbi label', () {
+      // 'sb\u0430' (Latin 's','b' + Cyrillic 'а' U+0430)
+      expect(
+        ruleIds('https://sb\u0430.example/'),
+        contains('URL-IDN-MIXED-SCRIPT'),
+      );
+    });
+
+    test('does not fire on single-script label', () {
+      expect(
+        ruleIds('https://\u0456\u0441\u0456\u0441\u0456.bank.in/'),
+        isNot(contains('URL-IDN-MIXED-SCRIPT')),
+      );
+    });
+
+    test('digits and hyphens are neutral', () {
+      expect(
+        ruleIds('https://sbi-123.example/'),
+        isNot(contains('URL-IDN-MIXED-SCRIPT')),
+      );
+      expect(
+        ruleIds('https://\u0430\u0431-123.example/'),
+        isNot(contains('URL-IDN-MIXED-SCRIPT')),
+      );
+    });
+
+    test('fires on punycoded mixed-script label', () {
+      // xn--sb-xkc.example decodes to sbа.example (Cyrillic а)
+      expect(
+        ruleIds('https://xn--sb-xkc.example/'),
+        contains('URL-IDN-MIXED-SCRIPT'),
+      );
+    });
+  });
+
+  group('URL-CONFUSABLE-BRAND', () {
+    test('confusable skeleton matches brand (rn for m)', () {
+      expect(ruleIds('https://paytrn.com/'), contains('URL-CONFUSABLE-BRAND'));
+    });
+
+    test('all-Cyrillic look-alike triggers confusable brand', () {
+      // 'ісісі' in Cyrillic (U+0456, U+0441, U+0456, U+0441, U+0456)
+      expect(
+        ruleIds('https://\u0456\u0441\u0456\u0441\u0456.bank.in/'),
+        contains('URL-CONFUSABLE-BRAND'),
+      );
+    });
+
+    test('official domain does not trigger confusable brand', () {
+      expect(
+        ruleIds('https://paytm.com/'),
+        isNot(contains('URL-CONFUSABLE-BRAND')),
+      );
+      expect(
+        ruleIds('https://icici.bank.in/'),
+        isNot(contains('URL-CONFUSABLE-BRAND')),
+      );
+    });
+  });
+
+  group('URL-SHORTENER', () {
+    test('fires on bundled shortener domain', () {
+      expect(ruleIds('https://bit.ly/3xyz'), contains('URL-SHORTENER'));
+    });
+
+    test('does not fire on non-shortener domain', () {
+      expect(
+        ruleIds('https://example.com/3xyz'),
+        isNot(contains('URL-SHORTENER')),
+      );
+    });
+  });
+
+  group('URL-TLD-RISKY', () {
+    test('fires on risky TLD', () {
+      expect(ruleIds('https://login-check.icu/'), contains('URL-TLD-RISKY'));
+    });
+
+    test('does not fire on standard TLD', () {
+      expect(ruleIds('https://example.com/'), isNot(contains('URL-TLD-RISKY')));
+    });
+  });
+
+  group('URL-TYPOSQUAT', () {
+    test('typosquat: paytrn vs paytm', () {
+      expect(ruleIds('https://paytrn.com/'), contains('URL-TYPOSQUAT'));
+    });
+
+    test('typosquat: exact official domain never fires', () {
+      expect(ruleIds('https://paytm.com/'), isNot(contains('URL-TYPOSQUAT')));
+      expect(ruleIds('https://sbi.bank.in/'), isNot(contains('URL-TYPOSQUAT')));
+    });
+
+    test('short label distance 1 only', () {
+      // 'sbx' vs 'sbi' is distance 1 -> fires
+      expect(ruleIds('https://sbx.example/'), contains('URL-TYPOSQUAT'));
+      // 'pay' vs 'paytm' has length 3 (< 5) and distance 2 -> does not fire
+      expect(ruleIds('https://pay.example/'), isNot(contains('URL-TYPOSQUAT')));
+    });
+  });
+
+  group('URL-BRAND-IN-SUBDOMAIN', () {
+    test('brand in subdomain: sbi.co.in.kyc-update.example', () {
+      expect(
+        ruleIds('https://sbi.co.in.kyc-update.example/'),
+        contains('URL-BRAND-IN-SUBDOMAIN'),
+      );
+    });
+
+    test('official domain with brand keyword is clean', () {
+      final report = engine.analyze('https://retail.onlinesbi.sbi/sbi/login');
+      expect(
+        report.findings.map((f) => f.ruleId),
+        isNot(contains('URL-BRAND-IN-SUBDOMAIN')),
+      );
+      expect(
+        report.findings.map((f) => f.ruleId),
+        isNot(contains('URL-BRAND-IN-PATH')),
+      );
+    });
+  });
+
+  group('URL-BRAND-IN-PATH', () {
+    test('brand in path: example.com/hdfc/login', () {
+      expect(
+        ruleIds('https://example.com/hdfc/login'),
+        contains('URL-BRAND-IN-PATH'),
+      );
+    });
+
+    test('does not fire on clean path without brand', () {
+      expect(
+        ruleIds('https://example.com/about/contact'),
+        isNot(contains('URL-BRAND-IN-PATH')),
+      );
+    });
+  });
+}

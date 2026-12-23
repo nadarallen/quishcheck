@@ -4,6 +4,7 @@ import 'src/pipeline/sanitize.dart';
 import 'src/rules/catalog.dart';
 import 'src/rules/rule.dart';
 import 'src/rules/url_basic_rules.dart';
+import 'src/rules/url_brand_rules.dart';
 import 'src/scoring.dart';
 import 'src/url/parsed_url.dart';
 import 'src/version.dart';
@@ -39,6 +40,9 @@ final class QuishEngine {
           url: parsedUrl,
         );
         for (final rule in urlBasicRules) {
+          findings.addAll(rule.evaluate(ctx));
+        }
+        for (final rule in urlBrandRules) {
           findings.addAll(rule.evaluate(ctx));
         }
       }
