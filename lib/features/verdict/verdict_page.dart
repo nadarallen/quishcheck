@@ -12,10 +12,16 @@ import 'confirm_open_dialog.dart';
 
 /// Displays the [CheckReport] verdict, target, findings, and safe actions.
 class VerdictPage extends ConsumerStatefulWidget {
-  const VerdictPage({required this.report, this.source = 'paste', super.key});
+  const VerdictPage({
+    required this.report,
+    this.source = 'paste',
+    this.saveToHistory = true,
+    super.key,
+  });
 
   final CheckReport report;
   final String source;
+  final bool saveToHistory;
 
   @override
   ConsumerState<VerdictPage> createState() => _VerdictPageState();
@@ -29,8 +35,10 @@ class _VerdictPageState extends ConsumerState<VerdictPage> {
   void initState() {
     super.initState();
     _report = widget.report;
-    // Save to history once per check, never on rebuild or list updates.
-    Future.microtask(_saveHistoryOnce);
+    // Save to history once per check, never on rebuild or when viewing history.
+    if (widget.saveToHistory) {
+      Future.microtask(_saveHistoryOnce);
+    }
   }
 
   Future<void> _saveHistoryOnce() async {

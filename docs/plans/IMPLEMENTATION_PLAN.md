@@ -464,7 +464,7 @@ User-only tasks (never done by Antigravity):
   - `200% text scale no overflow` (uses `tester.binding.platformDispatcher.textScaleFactorTestValue`, or the 3.47 equivalent)
 - Acceptance: `A-APP`.
 
-### [ ] M3-04 History page and export
+### [x] M3-04 History page and export
 - Requirements: AP-4, AP-7.
 - Files (owned): `lib/features/history/**`, `lib/platform/exporter.dart`, `test/features/history/**`.
 - Behaviour:
