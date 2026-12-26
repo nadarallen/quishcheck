@@ -422,7 +422,7 @@ User-only tasks (never done by Antigravity):
   - `dark theme applies`
 - Acceptance: `A-APP` + `A-BAN`.
 
-### [ ] M3-02 Drift database and repositories
+### [x] M3-02 Drift database and repositories
 - Requirements: AP-4, AP-5, EX-6, SEC-2.
 - Files (owned): `lib/data/db/**`, `lib/data/repositories/**`, `drift_schemas/**`, `build.yaml` (if needed), `test/data/**`.
 - Behaviour:
