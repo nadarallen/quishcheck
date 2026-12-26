@@ -56,7 +56,7 @@ This project follows the global delegation-first workflow in `~/.claude/CLAUDE.m
 | quish_engine | path (workspace) | app |
 | flutter_lints | ^6.0.0 | app dev |
 | drift_dev | ^2.36.0 | app dev |
-| build_runner | ^2.17.1 | app dev |
+| build_runner | ^2.16.1 (2.16.2+ needs analyzer 14, incompatible with Flutter's pinned test) | app dev |
 | mocktail | ^1.0.5 | app dev |
 | flutter_test, integration_test | sdk | app dev |
 | test, lints, coverage | latest compatible at M0-02 | engine dev only |
