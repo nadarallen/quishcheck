@@ -3,8 +3,8 @@
 _Owner: coordinator. Read this first in every session. Detail goes in linked files, so keep this one short._
 
 ## Handoff
-- **Last verified state (2026-12-23, implementation):** M2 review fixes (`reviews/m2.md`: B1, M1-M5, m1-m4) are committed on `t3/quishcheck-m1`. `dart format` check, `dart analyze --fatal-infos`, `dart test` (186/186), `A-ENG-COV` (97.88%, min 90) and `A-BAN` pass. `quality.sh .` fails only on the semgrep finding in `.github/dependabot.yml` (no `cooldown`).
-- **Next action:** re-review of the M2 fixes. M3 is not started.
+- **Last verified state (2026-12-26, implementation):** M1 and M2 merged to `main` in PR #1. M3-01 to M3-06 built on `t3/quishcheck-m3`; M3-06 tests (`no_network_test.dart`, `architecture_test.dart`, `accessibility_test.dart`) and `A-APP` / `A-APP-COV` / `A-BAN` are UNVERIFIED in this sandbox (no Flutter SDK).
+- **Next action:** M3 independent `qa-reviewer` review in `docs/progress/reviews/m3-app-core.md` after coordinator runs checks. Do not start M4.
 - **Deferred:** `gpay://`, `paytm://`, `bhim://`, `credpay://` deep links (m5) need a sourced contract entry first. A Cyrillic look-alike brand name in `pn` (second half of m2) is not detected. M1 carry-overs: circled-letter NFKC mapping, sourcing `upiTokens`.
 - **Blockers:** none. The Flutter move to 3.47.9 happens before M3/M4 app work.
 
@@ -18,9 +18,9 @@ _Owner: coordinator. Read this first in every session. Detail goes in linked fil
 | T-002 | Stack research and critique | researcher → critic | job repo docs/research/mobile-dotnet-project-ideas*.md | done | the critique is binding |
 | T-003 | Architecture, ADRs, contracts, plan | architect | docs/ARCHITECTURE.md, docs/API_CONTRACTS.md, docs/decisions/, docs/plans/, AGENTS.md | done | ADR 0001, 0002 Accepted |
 | M0 | Scaffold, workspace, tooling, CI (M0-01..04) | implementation (Antigravity) | see the plan | done | merged and pushed 984e43b, CI green |
-| M1 | Engine: model, URL rules, corpus, CLI (M1-01..10) | implementation | packages/quish_engine/** | review | M1-01..10 done locally, 108 tests, 97.25% cov |
-| M2 | Engine: UPI and payloads (M2-01..04) | implementation | packages/quish_engine/** | review | M2-00..04 and review fixes done locally, 186 tests, 97.88% cov, v1.0.0 |
-| M3 | App core (M3-01..06) | implementation | lib/**, test/**, drift_schemas/** | todo | — |
+| M1 | Engine: model, URL rules, corpus, CLI (M1-01..10) | implementation | packages/quish_engine/** | done | merged to main in PR #1 |
+| M2 | Engine: UPI and payloads (M2-01..04) | implementation | packages/quish_engine/** | done | merged to main in PR #1 |
+| M3 | App core (M3-01..06) | implementation | lib/**, test/**, drift_schemas/** | review | M3-01..06 built on `t3/quishcheck-m3` |
 | M4 | Inputs: scanner, share, hardening (M4-01..04) | implementation | android/**, lib/platform/**, lib/features/input/** | todo | — |
 | M5 | Opt-in redirect expansion (M5-01..05) | implementation | lib/net/**, lib/features/expand/** | todo | — |
 | M6 | Release, threat model, README, LEARNING (M6-01..05) | implementation | .github/**, tool/**, README.md, docs/*.md (listed) | todo | — |

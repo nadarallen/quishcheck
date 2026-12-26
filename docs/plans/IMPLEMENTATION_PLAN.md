@@ -493,7 +493,7 @@ User-only tasks (never done by Antigravity):
   - `privacy page mentions no network by default`
 - Acceptance: `A-APP` + `A-APP-COV`.
 
-### [ ] M3-06 Privacy guard, architecture test, accessibility sweep
+### [x] M3-06 Privacy guard, architecture test, accessibility sweep
 - Requirements: NF-1, SEC-3, AP-10.
 - Files (owned): `test/privacy/no_network_test.dart`, `test/architecture_test.dart`, `test/a11y/**`.
 - Behaviour:
