@@ -442,7 +442,7 @@ User-only tasks (never done by Antigravity):
   - `history disabled → save is a no-op`
 - Acceptance: `A-APP` + `A-GEN`.
 
-### [ ] M3-03 Verdict page, guarded launcher, copy
+### [x] M3-03 Verdict page, guarded launcher, copy
 - Requirements: AP-1, AP-2, AP-3, AP-6, AP-10.
 - Files (owned): `lib/features/verdict/**`, `lib/platform/guarded_launcher.dart`, `test/features/verdict/**`, `test/platform/guarded_launcher_test.dart`.
 - Behaviour:

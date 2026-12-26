@@ -1,36 +1,422 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quish_engine/quish_engine.dart';
 
-/// Minimal verdict screen for M3-01; replaced in M3-03.
-class VerdictPage extends StatelessWidget {
-  const VerdictPage({required this.report, super.key});
+import '../../data/providers.dart';
+import '../../data/repositories/lists_repository.dart';
+import '../../l10n/messages.dart';
+import '../../platform/guarded_launcher.dart';
+import '../check/check_controller.dart';
+import 'confirm_open_dialog.dart';
+
+/// Displays the [CheckReport] verdict, target, findings, and safe actions.
+class VerdictPage extends ConsumerStatefulWidget {
+  const VerdictPage({required this.report, this.source = 'paste', super.key});
 
   final CheckReport report;
+  final String source;
+
+  @override
+  ConsumerState<VerdictPage> createState() => _VerdictPageState();
+}
+
+class _VerdictPageState extends ConsumerState<VerdictPage> {
+  late CheckReport _report;
+  bool _savedHistory = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _report = widget.report;
+    // Save to history once per check, never on rebuild or list updates.
+    Future.microtask(_saveHistoryOnce);
+  }
+
+  Future<void> _saveHistoryOnce() async {
+    if (_savedHistory || !mounted) {
+      return;
+    }
+    _savedHistory = true;
+    try {
+      await ref
+          .read(historyRepositoryProvider)
+          .save(
+            report: _report,
+            source: widget.source,
+            createdAtMs: DateTime.now().millisecondsSinceEpoch,
+          );
+    } on Object {
+      if (!mounted) {
+        return;
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppMessages.textFor(AppMessages.eDb))),
+      );
+    }
+  }
+
+  Uri? get _openableUri {
+    if (_report.kind != PayloadKind.url) {
+      return null;
+    }
+    final uri = Uri.tryParse(_report.input);
+    if (uri == null) {
+      return null;
+    }
+    final scheme = uri.scheme.toLowerCase();
+    if (scheme != 'http' && scheme != 'https') {
+      return null;
+    }
+    if (!uri.hasAuthority || uri.host.isEmpty || uri.userInfo.isNotEmpty) {
+      return null;
+    }
+    return uri;
+  }
+
+  String? get _listTarget {
+    final domain = _report.registrableDomain;
+    if (domain != null && domain.isNotEmpty) {
+      return domain;
+    }
+    final vpa = _report.upi?.payeeVpa;
+    if (vpa != null && vpa.isNotEmpty) {
+      return vpa;
+    }
+    return null;
+  }
+
+  List<Finding> get _sortedFindings {
+    final copy = List<Finding>.of(_report.findings);
+    copy.sort((a, b) {
+      final sev = b.severity.index.compareTo(a.severity.index);
+      if (sev != 0) {
+        return sev;
+      }
+      return b.weight.compareTo(a.weight);
+    });
+    return copy;
+  }
+
+  Future<void> _copyInput() async {
+    await Clipboard.setData(ClipboardData(text: _report.input));
+    if (!mounted) {
+      return;
+    }
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Copied to clipboard')));
+  }
+
+  Future<void> _openInBrowser(Uri uri) async {
+    final confirmation = await ConfirmOpenDialog.show(
+      context,
+      uri: uri,
+      isDangerous: _report.verdict == Verdict.dangerous,
+      registrableDomain: _report.registrableDomain,
+    );
+    if (confirmation == null || !mounted) {
+      return;
+    }
+    final launched = await ref.read(guardedLauncherProvider).open(confirmation);
+    if (!launched && mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Could not open link.')));
+    }
+  }
+
+  Future<void> _addToList(ListKind kind, String target) async {
+    if (kind == ListKind.allow && _report.verdict == Verdict.dangerous) {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Allow dangerous target?'),
+          content: Text(
+            'This target was flagged as dangerous. Add $target to your allow list?',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: const Text('Allow'),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true || !mounted) {
+        return;
+      }
+    }
+
+    try {
+      await ref
+          .read(listsRepositoryProvider)
+          .add(
+            kind,
+            target,
+            createdAtMs: DateTime.now().millisecondsSinceEpoch,
+          );
+      final currentLists = ref.read(userListsProvider);
+      final allow = Set<String>.of(currentLists.allow);
+      final deny = Set<String>.of(currentLists.deny);
+      if (kind == ListKind.allow) {
+        deny.remove(target);
+        allow.add(target);
+      } else {
+        allow.remove(target);
+        deny.add(target);
+      }
+      final updated = QuishEngine(
+        lists: UserLists(allow: allow, deny: deny),
+      ).analyze(_report.input);
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _report = updated;
+      });
+    } on Object {
+      if (!mounted) {
+        return;
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppMessages.textFor(AppMessages.eDb))),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final openUri = _openableUri;
+    final listTarget = _listTarget;
+    final findings = _sortedFindings;
+    final displayTarget = _report.displayTarget ?? _report.input;
+
     return Scaffold(
       appBar: AppBar(title: const Text('Verdict')),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
+      body: SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 600),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+            child: ListView(
+              padding: const EdgeInsets.all(16),
               children: [
-                Text(
-                  report.verdict.name,
-                  style: Theme.of(context).textTheme.headlineMedium,
+                _VerdictBanner(verdict: _report.verdict, score: _report.score),
+                const SizedBox(height: 16),
+                Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: _HighlightedTarget(
+                    target: displayTarget,
+                    registrableDomain: _report.registrableDomain,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                 ),
-                if (report.displayTarget != null) ...[
-                  const SizedBox(height: 8),
-                  Text(report.displayTarget!),
-                ],
+                const SizedBox(height: 16),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    Semantics(
+                      button: true,
+                      label: 'Copy $displayTarget',
+                      child: OutlinedButton.icon(
+                        onPressed: _copyInput,
+                        icon: const Icon(Icons.copy),
+                        label: const Text('Copy'),
+                      ),
+                    ),
+                    if (openUri != null)
+                      Semantics(
+                        button: true,
+                        label: 'Open $displayTarget in browser',
+                        child: FilledButton.icon(
+                          onPressed: () => _openInBrowser(openUri),
+                          icon: const Icon(Icons.open_in_new),
+                          label: const Text('Open in browser'),
+                        ),
+                      ),
+                    if (listTarget != null) ...[
+                      Semantics(
+                        button: true,
+                        label: 'Add $listTarget to allow list',
+                        child: OutlinedButton.icon(
+                          onPressed: () =>
+                              _addToList(ListKind.allow, listTarget),
+                          icon: const Icon(Icons.check),
+                          label: const Text('Allow'),
+                        ),
+                      ),
+                      Semantics(
+                        button: true,
+                        label: 'Add $listTarget to deny list',
+                        child: OutlinedButton.icon(
+                          onPressed: () =>
+                              _addToList(ListKind.deny, listTarget),
+                          icon: const Icon(Icons.block),
+                          label: const Text('Deny'),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+                const SizedBox(height: 24),
+                Text(
+                  'Findings (${findings.length})',
+                  style: Theme.of(context).textTheme.titleSmall,
+                ),
+                const SizedBox(height: 8),
+                if (findings.isEmpty)
+                  const Text('No findings recorded.')
+                else
+                  for (final finding in findings)
+                    _FindingTile(finding: finding),
               ],
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _VerdictBanner extends StatelessWidget {
+  const _VerdictBanner({required this.verdict, required this.score});
+
+  final Verdict verdict;
+  final int score;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final (IconData icon, String label, Color bg, Color fg) = switch (verdict) {
+      Verdict.noFlags => (
+        Icons.check_circle_outline,
+        'No warning signs found',
+        scheme.secondaryContainer,
+        scheme.onSecondaryContainer,
+      ),
+      Verdict.caution => (
+        Icons.warning_amber_rounded,
+        'Caution',
+        scheme.tertiaryContainer,
+        scheme.onTertiaryContainer,
+      ),
+      Verdict.dangerous => (
+        Icons.dangerous_outlined,
+        'Dangerous',
+        scheme.errorContainer,
+        scheme.onErrorContainer,
+      ),
+    };
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Icon(icon, color: fg, size: 32),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: Theme.of(context).textTheme.titleLarge
+                      ?.copyWith(color: fg),
+                ),
+                Text(
+                  'Score: $score',
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: fg),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HighlightedTarget extends StatelessWidget {
+  const _HighlightedTarget({
+    required this.target,
+    this.registrableDomain,
+    this.style,
+  });
+
+  final String target;
+  final String? registrableDomain;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    final reg = registrableDomain;
+    if (reg == null || reg.isEmpty) {
+      return Text(target, style: style, softWrap: true);
+    }
+    final idx = target.toLowerCase().lastIndexOf(reg.toLowerCase());
+    if (idx < 0) {
+      return Text(target, style: style, softWrap: true);
+    }
+    final prefix = target.substring(0, idx);
+    final match = target.substring(idx, idx + reg.length);
+    final suffix = target.substring(idx + reg.length);
+
+    return Text.rich(
+      TextSpan(
+        style: style,
+        children: [
+          if (prefix.isNotEmpty) TextSpan(text: prefix),
+          TextSpan(
+            text: match,
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
+          if (suffix.isNotEmpty) TextSpan(text: suffix),
+        ],
+      ),
+      softWrap: true,
+    );
+  }
+}
+
+class _FindingTile extends StatelessWidget {
+  const _FindingTile({required this.finding});
+
+  final Finding finding;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: ExpansionTile(
+        title: Text(finding.title),
+        subtitle: Text(
+          '${finding.severity.name.toUpperCase()} (${finding.weight})',
+        ),
+        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        expandedCrossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(finding.explanation),
+          if (finding.evidence != null && finding.evidence!.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: Text(
+                'Evidence: ${finding.evidence}',
+                style: Theme.of(context).textTheme.bodySmall,
+                softWrap: true,
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }
