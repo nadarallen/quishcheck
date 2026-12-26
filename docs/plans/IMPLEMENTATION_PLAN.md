@@ -478,7 +478,7 @@ User-only tasks (never done by Antigravity):
   - `export shows warning first`
 - Acceptance: `A-APP` + `A-APP-COV`.
 
-### [ ] M3-05 Lists, settings and privacy pages
+### [x] M3-05 Lists, settings and privacy pages
 - Requirements: AP-5, AP-6, AP-8, EN-14.
 - Files (owned): `lib/features/settings/**`, `lib/features/lists/**`, `lib/features/privacy/**`, `test/features/settings/**`, `test/features/lists/**`, `test/features/privacy/**`.
 - Behaviour:

@@ -24,14 +24,17 @@ class _HomePageState extends ConsumerState<HomePage> {
     super.dispose();
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) {
       return;
     }
-    final report = ref
+    final report = await ref
         .read(checkControllerProvider.notifier)
         .check(_controller.text);
-    context.push('/verdict', extra: report);
+    if (!mounted) {
+      return;
+    }
+    await context.push('/verdict', extra: report);
   }
 
   @override
@@ -42,9 +45,19 @@ class _HomePageState extends ConsumerState<HomePage> {
         title: const Text('quishcheck'),
         actions: [
           IconButton(
+            icon: const Icon(Icons.rule),
+            tooltip: 'Allow & deny lists',
+            onPressed: () => context.push('/lists'),
+          ),
+          IconButton(
             icon: const Icon(Icons.history),
             tooltip: 'History',
             onPressed: () => context.push('/history'),
+          ),
+          IconButton(
+            icon: const Icon(Icons.settings),
+            tooltip: 'Settings',
+            onPressed: () => context.push('/settings'),
           ),
         ],
       ),

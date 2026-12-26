@@ -1,16 +1,43 @@
+import 'package:drift/drift.dart';
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quishcheck/data/db/app_database.dart';
+import 'package:quishcheck/data/providers.dart';
 import 'package:quishcheck/main.dart';
+
+Future<void> _pumpUntil(WidgetTester tester, bool Function() done) async {
+  for (var i = 0; i < 100 && !done(); i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 20)),
+    );
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+  expect(done(), isTrue, reason: 'condition not reached');
+}
 
 void main() {
   testWidgets('paste flow navigates to verdict', (WidgetTester tester) async {
-    await tester.pumpWidget(const ProviderScope(child: QuishCheckApp()));
+    final db = AppDatabase(
+      DatabaseConnection(
+        NativeDatabase.memory(),
+        closeStreamsSynchronously: true,
+      ),
+    );
+    addTearDown(db.close);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [appDatabaseProvider.overrideWithValue(db)],
+        child: const QuishCheckApp(),
+      ),
+    );
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextFormField), 'https://example.com');
     await tester.tap(find.text('Check text or link'));
-    await tester.pumpAndSettle();
+    await _pumpUntil(tester, () => find.text('Verdict').evaluate().isNotEmpty);
 
     expect(find.text('Verdict'), findsOneWidget);
     expect(find.text('example.com'), findsOneWidget);
@@ -19,7 +46,20 @@ void main() {
   testWidgets('empty paste shows validation message', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const ProviderScope(child: QuishCheckApp()));
+    final db = AppDatabase(
+      DatabaseConnection(
+        NativeDatabase.memory(),
+        closeStreamsSynchronously: true,
+      ),
+    );
+    addTearDown(db.close);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [appDatabaseProvider.overrideWithValue(db)],
+        child: const QuishCheckApp(),
+      ),
+    );
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextFormField), '   ');

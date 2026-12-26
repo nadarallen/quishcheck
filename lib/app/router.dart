@@ -7,6 +7,9 @@ import '../data/providers.dart';
 import '../data/repositories/history_repository.dart';
 import '../features/history/history_page.dart';
 import '../features/home/home_page.dart';
+import '../features/lists/lists_page.dart';
+import '../features/privacy/privacy_page.dart';
+import '../features/settings/settings_page.dart';
 import '../features/verdict/verdict_page.dart';
 
 /// Provides the single [GoRouter] instance for the app and disposes it.
@@ -18,6 +21,15 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/history',
         builder: (context, state) => const HistoryPage(),
+      ),
+      GoRoute(path: '/lists', builder: (context, state) => const ListsPage()),
+      GoRoute(
+        path: '/settings',
+        builder: (context, state) => const SettingsPage(),
+      ),
+      GoRoute(
+        path: '/privacy',
+        builder: (context, state) => const PrivacyPage(),
       ),
       GoRoute(
         path: '/verdict',
