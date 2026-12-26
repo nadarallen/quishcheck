@@ -16,4 +16,23 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('privacy page explains link expansion disclosure', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MaterialApp(home: PrivacyPage()));
+    await tester.pumpAndSettle();
+
+    final titleFinder = find.text('Link expansion');
+    await tester.scrollUntilVisible(titleFinder, 100);
+    expect(titleFinder, findsOneWidget);
+
+    final offByDefaultFinder = find.textContaining('off by default');
+    await tester.scrollUntilVisible(offByDefaultFinder, 100);
+    expect(offByDefaultFinder, findsOneWidget);
+
+    final ipAddressFinder = find.textContaining('IP address');
+    await tester.scrollUntilVisible(ipAddressFinder, 100);
+    expect(ipAddressFinder, findsOneWidget);
+  });
 }
