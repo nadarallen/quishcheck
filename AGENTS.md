@@ -72,7 +72,7 @@ GitHub Actions allowlist, each pinned by full commit SHA:
 **Banned:** `http`, `dio`, `receive_sharing_intent`, `sqlite3_flutter_libs` (EOL), `permission_handler`, any `firebase_*`, `sentry*`, analytics, crash-reporting or ads SDKs. **The engine package has zero runtime dependencies.**
 
 ## 5. Environment
-- Flutter 3.47.4 / Dart 3.13.3 at `~/Apps/flutter/bin`. Android SDK at `~/Android/Sdk`. The host is Linux only, so the target is Android only.
+- Flutter 3.47.9 / Dart 3.13.7 at `~/Apps/flutter-3.47.9/bin`. Android SDK at `~/Android/Sdk`. The host is Linux only, so the target is Android only.
 - The host has about 7 GB of RAM. If Gradle's daemon is killed, lower `org.gradle.jvmargs` (for example to `-Xmx2G`), close other apps, and try `--no-daemon`. If it still fails, mark `A-APK` UNVERIFIED and leave CI as the authority.
 - Codegen: `dart run build_runner build --delete-conflicting-outputs`. Commit the generated `*.g.dart` files.
 

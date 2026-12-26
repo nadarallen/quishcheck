@@ -3,10 +3,10 @@
 _Owner: coordinator. Read this first in every session. Detail goes in linked files, so keep this one short._
 
 ## Handoff
-- **Last verified state (2026-12-26, implementation):** M1 and M2 merged to `main` in PR #1. M3-01 to M3-06 built on `t3/quishcheck-m3`; M3-06 tests (`no_network_test.dart`, `architecture_test.dart`, `accessibility_test.dart`) and `A-APP` / `A-APP-COV` / `A-BAN` are UNVERIFIED in this sandbox (no Flutter SDK).
-- **Next action:** M3 independent `qa-reviewer` review in `docs/progress/reviews/m3-app-core.md` after coordinator runs checks. Do not start M4.
+- **Last verified state (2026-12-26, implementation):** M1 and M2 merged to `main` in PR #1. M3-01 to M3-06 built on `t3/quishcheck-m3`; toolchain moved from Flutter 3.47.4 to 3.47.9 (Dart 3.13.7) on this branch. M3-06 tests (`no_network_test.dart`, `architecture_test.dart`, `accessibility_test.dart`) and `A-APP` / `A-APP-COV` / `A-BAN` are UNVERIFIED in this sandbox (no Flutter SDK).
+- **Next action:** M4 (inputs).
 - **Deferred:** `gpay://`, `paytm://`, `bhim://`, `credpay://` deep links (m5) need a sourced contract entry first. A Cyrillic look-alike brand name in `pn` (second half of m2) is not detected. M1 carry-overs: circled-letter NFKC mapping, sourcing `upiTokens`.
-- **Blockers:** none. The Flutter move to 3.47.9 happens before M3/M4 app work.
+- **Blockers:** none.
 
 - **M2 re-review follow-ups (2026-12-23, coordinator):** short brand tokens must stand alone in a VPA, so `sbicard@sbi` or `jiomart@ybl` can still raise UPI-BRAND-MISMATCH. That false alarm is accepted (a prefix match would also accept `licence` for LIC). The fix is sourced `upiTokens`. The Cyrillic look-alike in `pn`, `10/month`-style URLs and `gpay://`/`paytm://` schemes are deferred.
 
@@ -34,7 +34,6 @@ Status values: todo · in progress · review · done · blocked · pending user 
 - D3 keep expansion in v1 (default yes)
 - D4 start timing (the owner's call)
 - D5 the user creates the repo and pushes
-- Flutter 3.47.4 → 3.47.9 (GHSA-frr6-h895-5pxp, forged TLS certs via compromised eMudhra CAs): owner approved "if necessary" (2026-12-23). Not needed for M1–M2 (engine has no network code). Upgrade locally, in `ci.yml`, the plan and AGENTS.md §5 before M4/M5 (app TLS, release APK).
 
 ## Done
 

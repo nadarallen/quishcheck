@@ -1,7 +1,7 @@
 # Architecture: quishcheck
 
 _Owner: architect. Status: **Proposed** (ADR 0001, ADR 0002), awaiting the user's approval. Keep it in step with the accepted ADRs in `docs/decisions/`._
-Toolchain: Flutter **3.47.4** stable, Dart **3.13.3**, Android only. `flutter create` on this toolchain generates Gradle 9.3.1, AGP 9.1.0 and Kotlin 2.4.0. These were verified by a scratch scaffold on 2026-12-16.
+Toolchain: Flutter **3.47.9** stable, Dart **3.13.7**, Android only. `flutter create` on this toolchain generates Gradle 9.3.1, AGP 9.1.0 and Kotlin 2.4.0 (same in 3.47.9 per the preflight research).
 
 ## 1. Overview
 
@@ -117,7 +117,7 @@ Pipeline:
 
 ## 7. Android specifics
 - `applicationId`: `io.github.nadarallen.quishcheck` (D2). Permissions: `CAMERA`, `INTERNET` (SEC-4).
-- `minSdk`: `24` (Flutter 3.47.4 default).
+- `minSdk`: `24` (same in 3.47.9 per the preflight research).
 - `MainActivity` is `singleTop`. Intent filters are `MAIN/LAUNCHER`, `SEND text/plain` and `SEND image/*` (SEC-5). `onNewIntent` forwards to the EventChannel.
 - `allowBackup=false`, `dataExtractionRules` and `fullBackupContent` exclude everything (SEC-2).
 - Release signing: `android/app/build.gradle.kts` reads `QC_KEYSTORE_PATH`, `QC_KEYSTORE_PASSWORD`, `QC_KEY_ALIAS` and `QC_KEY_PASSWORD` from the environment. If they are absent, a local release build falls back to debug signing **and** the release workflow fails (it checks the secrets exist first).
@@ -127,7 +127,7 @@ Pipeline:
 - `ci.yml` (push and PR):
   1. checkout
   2. Java 17 (Temurin)
-  3. Flutter 3.47.4 (pinned action SHA)
+  3. Flutter 3.47.9 (pinned action SHA)
   4. `flutter pub get`
   5. codegen-diff check
   6. `dart format` check
@@ -145,7 +145,7 @@ Pipeline:
   6. Delete the keystore file.
 - The tag is pushed by the user. Antigravity never pushes.
 
-## 9. Dependencies (allowlist; versions resolved on 2026-12-16 with Flutter 3.47.4)
+## 9. Dependencies (allowlist; same in 3.47.9 per the preflight research)
 
 | Dependency | Version | Kind | Why |
 |---|---|---|---|

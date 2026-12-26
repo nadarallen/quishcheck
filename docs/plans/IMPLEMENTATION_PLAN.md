@@ -11,7 +11,7 @@ Tick a task's checkbox only after its acceptance command has passed and its defi
 
 ## Conventions used by every task
 
-**Toolchain**: Flutter 3.47.4 / Dart 3.13.3 (`~/Apps/flutter/bin`). Gradle and AGP are whatever `flutter create` generates on that toolchain (Gradle 9.3.1, AGP 9.1.0, Kotlin 2.4.0).
+**Toolchain**: Flutter 3.47.9 / Dart 3.13.7 (`~/Apps/flutter-3.47.9/bin`). Gradle and AGP are whatever `flutter create` generates on that toolchain (Gradle 9.3.1, AGP 9.1.0, Kotlin 2.4.0).
 
 **Acceptance commands**
 
@@ -96,7 +96,7 @@ User-only tasks (never done by Antigravity):
   - `.gitignore`: add `key.properties`, `*.jks`, `*.keystore`, `coverage/`, `android/app/release/` and `*.apk`.
   - `AndroidManifest.xml`: `android:allowBackup="false"`, plus a `dataExtractionRules` XML and a `fullBackupContent` XML that exclude everything (SEC-2). The label is "quishcheck". No permissions yet.
   - `LICENSE` is MIT (D1), with "Copyright (c) 2026 quishcheck contributors" (no personal name unless the user supplies one).
-  - `.tool-versions` (or a README line) pins `flutter 3.47.4`.
+  - `.tool-versions` (or a README line) pins `flutter 3.47.9`.
 - Unit tests:
   - `test/app_boots_test.dart::app boots and shows title`
 - Edge cases: confirm `minSdk` is Flutter's default, and record the actual number in `docs/ARCHITECTURE.md` §7.
@@ -147,7 +147,7 @@ User-only tasks (never done by Antigravity):
   - One job, `ubuntu-latest`, with a 30-minute timeout. Its steps:
     1. `actions/checkout`
     2. `actions/setup-java` (Temurin 17)
-    3. `subosito/flutter-action` with `flutter-version: 3.47.4` and `cache: true`
+    3. `subosito/flutter-action` with `flutter-version: 3.47.9` and `cache: true`
     4. `flutter pub get`
     5. `A-BAN`
     6. the `dart format` check

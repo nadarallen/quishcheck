@@ -73,7 +73,7 @@ Priority: **M** = must (v1), **S** = should (v1 if time allows, cut before M ite
 | NF-6 | Fuzz robustness. | 20,000 seeded random and mutated inputs: no throw, deterministic output | architect |
 | NF-7 | APK size. | Release universal APK ≤ 40 MB (ML Kit is bundled) | architect, UNVERIFIED until M4 |
 | NF-8 | Platform. | Android minSdk = Flutter 3.47 default (verify at M0). Target SDK = Flutter default. | brief |
-| NF-9 | Toolchain is pinned. | Flutter 3.47.4 / Dart 3.13.3, in CI and in `.tool-versions` or the README | brief |
+| NF-9 | Toolchain is pinned. | Flutter 3.47.9 / Dart 3.13.7, in CI and in `.tool-versions` or the README | brief |
 | NF-10 | No telemetry, no analytics SDK, no crash reporter. | Dependency allowlist in `AGENTS.md` | critique |
 
 ## Security and privacy

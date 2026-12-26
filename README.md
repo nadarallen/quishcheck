@@ -4,7 +4,7 @@ Offline-first Android QR and link risk checker.
 
 ## Toolchain
 
-Pinned to Flutter `3.47.4` / Dart `3.13.3` (see `.tool-versions`).
+Pinned to Flutter `3.47.9` / Dart `3.13.7` (see `.tool-versions`).
 
 ## Status
 

@@ -18,7 +18,7 @@ _Owner: coordinator. Written by the architect on 2026-12-16 from the user-approv
   2. A Flutter Android app that takes input from scan, paste, share text and share image. It has a verdict screen with per-rule explanations, history, allow and deny lists, settings, and an opt-in redirect expansion.
   3. GitHub Actions CI (analyze, format, test, coverage gate, APK build), and a signed release APK with a SHA-256 checksum on GitHub Releases.
   4. A README with screenshots and a GIF, a threat model, a privacy statement, a LICENSE, and `docs/LEARNING.md` for interview prep.
-- **Stack:** Flutter 3.47.4 (stable), Dart 3.13.3, Android only. Riverpod 3, go_router, Drift, mobile_scanner, and a hand-written Kotlin share channel. See `docs/ARCHITECTURE.md` and ADR 0001.
+- **Stack:** Flutter 3.47.9 (stable), Dart 3.13.7, Android only. Riverpod 3, go_router, Drift, mobile_scanner, and a hand-written Kotlin share channel. See `docs/ARCHITECTURE.md` and ADR 0001.
 - **Out of scope (v1):**
   - iOS, web and desktop
   - the Play Store and F-Droid
