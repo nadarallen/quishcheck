@@ -407,7 +407,7 @@ User-only tasks (never done by Antigravity):
 
 # M3: App core
 
-### [ ] M3-01 App shell, router, theme, paste flow
+### [x] M3-01 App shell, router, theme, paste flow
 - Requirements: IN-2, AP-10.
 - Files (owned): `lib/main.dart`, `lib/app/**`, `lib/features/home/**`, `lib/features/check/**`, `lib/l10n/messages.dart`, `test/app/**`, `test/features/home/**`, `test/features/check/**`.
 - Behaviour:
