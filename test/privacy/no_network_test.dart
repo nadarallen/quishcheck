@@ -9,6 +9,10 @@ import 'package:quishcheck/data/db/app_database.dart';
 import 'package:quishcheck/data/providers.dart';
 import 'package:quishcheck/features/expand/expand_providers.dart';
 import 'package:quishcheck/main.dart';
+import 'package:quishcheck/platform/share_channel.dart';
+
+import '../support/fake_share_channel.dart';
+
 import 'package:quishcheck/net/safe_http_transport.dart';
 
 Future<void> _pumpUntil(WidgetTester tester, bool Function() done) async {
@@ -58,7 +62,10 @@ void main() {
 
           await tester.pumpWidget(
             ProviderScope(
-              overrides: [appDatabaseProvider.overrideWithValue(db)],
+              overrides: [
+                appDatabaseProvider.overrideWithValue(db),
+                shareChannelProvider.overrideWithValue(FakeShareChannel()),
+              ],
               child: const QuishCheckApp(),
             ),
           );
@@ -133,6 +140,7 @@ void main() {
         overrides: [
           appDatabaseProvider.overrideWithValue(db),
           httpTransportProvider.overrideWithValue(fakeTransport),
+          shareChannelProvider.overrideWithValue(FakeShareChannel()),
         ],
         child: const QuishCheckApp(),
       ),

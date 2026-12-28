@@ -6,6 +6,7 @@ abstract final class AppMessages {
   static const String eNoQr = 'E_NO_QR';
   static const String eShareTooLarge = 'E_SHARE_TOO_LARGE';
   static const String eShareUnreadable = 'E_SHARE_UNREADABLE';
+  static const String eShareUnsupportedMime = 'E_SHARE_UNSUPPORTED_MIME';
   static const String eDb = 'E_DB';
   static const String eExpandDisabled = 'E_EXPAND_DISABLED';
   static const String eExpandCompleted = 'E_EXPAND_COMPLETED';
@@ -25,6 +26,7 @@ abstract final class AppMessages {
     eNoQr: 'No QR code found in the image.',
     eShareTooLarge: 'Shared image is larger than 10 MB.',
     eShareUnreadable: 'Shared file could not be read.',
+    eShareUnsupportedMime: 'Shared content type is not supported.',
     eDb: 'Could not save or read local data.',
     eExpandDisabled: 'Link expansion is turned off in settings.',
     eExpandCompleted: 'Reached the final destination.',

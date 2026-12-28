@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'app/router.dart';
 import 'app/theme.dart';
 import 'data/providers.dart';
+import 'features/input/share/share_listener.dart';
 
 void main() {
   runApp(const ProviderScope(child: QuishCheckApp()));
@@ -18,6 +19,8 @@ class QuishCheckApp extends ConsumerStatefulWidget {
 }
 
 class _QuishCheckAppState extends ConsumerState<QuishCheckApp> {
+  final _scaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
+
   @override
   void initState() {
     super.initState();
@@ -42,12 +45,16 @@ class _QuishCheckAppState extends ConsumerState<QuishCheckApp> {
   @override
   Widget build(BuildContext context) {
     final router = ref.watch(routerProvider);
-    return MaterialApp.router(
-      title: 'quishcheck',
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
-      routerConfig: router,
+    return ShareListener(
+      scaffoldMessengerKey: _scaffoldMessengerKey,
+      child: MaterialApp.router(
+        title: 'quishcheck',
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        themeMode: ThemeMode.system,
+        scaffoldMessengerKey: _scaffoldMessengerKey,
+        routerConfig: router,
+      ),
     );
   }
 }

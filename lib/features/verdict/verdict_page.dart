@@ -18,10 +18,15 @@ import 'confirm_open_dialog.dart';
 
 /// Route arguments for `/verdict` carrying the report and input source.
 class VerdictRouteArgs {
-  const VerdictRouteArgs({required this.report, this.source = 'paste'});
+  const VerdictRouteArgs({
+    required this.report,
+    this.source = 'paste',
+    this.truncated = false,
+  });
 
   final CheckReport report;
   final String source;
+  final bool truncated;
 }
 
 /// Displays the [CheckReport] verdict, target, findings, and safe actions.
@@ -30,12 +35,14 @@ class VerdictPage extends ConsumerStatefulWidget {
     required this.report,
     this.source = 'paste',
     this.saveToHistory = true,
+    this.truncated = false,
     super.key,
   });
 
   final CheckReport report;
   final String source;
   final bool saveToHistory;
+  final bool truncated;
 
   @override
   ConsumerState<VerdictPage> createState() => _VerdictPageState();
@@ -358,6 +365,13 @@ class _VerdictPageState extends ConsumerState<VerdictPage> {
               padding: const EdgeInsets.all(16),
               children: [
                 _VerdictBanner(verdict: _report.verdict, score: _report.score),
+                if (widget.truncated) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    'Shared text was truncated at 4,096 characters; the end of a link may be missing.',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
                 const SizedBox(height: 16),
                 Directionality(
                   textDirection: TextDirection.ltr,

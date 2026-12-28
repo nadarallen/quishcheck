@@ -42,7 +42,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) {
           final extra = state.extra;
           if (extra is VerdictRouteArgs) {
-            return VerdictPage(report: extra.report, source: extra.source);
+            return VerdictPage(
+              report: extra.report,
+              source: extra.source,
+              truncated: extra.truncated,
+            );
           }
           return VerdictPage(report: extra! as CheckReport);
         },

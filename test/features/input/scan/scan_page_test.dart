@@ -10,6 +10,9 @@ import 'package:quishcheck/data/providers.dart';
 import 'package:quishcheck/l10n/messages.dart';
 import 'package:quishcheck/main.dart';
 import 'package:quishcheck/platform/qr_decoder.dart';
+import 'package:quishcheck/platform/share_channel.dart';
+
+import '../../../support/fake_share_channel.dart';
 
 class FakeQrDecoder implements QrDecoder {
   FakeQrDecoder({this.startError, this.startCompleter});
@@ -102,6 +105,7 @@ Future<void> _openScan(
       overrides: [
         appDatabaseProvider.overrideWithValue(db),
         qrDecoderProvider.overrideWithValue(decoder),
+        shareChannelProvider.overrideWithValue(FakeShareChannel()),
       ],
       child: const QuishCheckApp(),
     ),

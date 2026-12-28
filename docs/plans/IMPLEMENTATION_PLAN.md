@@ -527,7 +527,7 @@ User-only tasks (never done by Antigravity):
 - Manual (record it in the commit): scan 3 printed or test QRs on a real device. Write UNVERIFIED if no device is available.
 - Acceptance: `A-APP` + `A-APK`.
 
-### [ ] M4-02 Share channel (text)
+### [x] M4-02 Share channel (text)
 - Requirements: IN-3, SEC-5.
 - Files (owned):
   - `android/app/src/main/kotlin/**` (`MainActivity.kt`, `ShareIntentHandler.kt`)
@@ -544,7 +544,7 @@ User-only tasks (never done by Antigravity):
 - Unit tests:
   - Kotlin `ShareIntentHandlerTest`: `text plain extracts EXTRA_TEXT`, `falls back to subject`, `truncates and flags`, `unsupported mime yields error`.
   - Dart: `initial share routes to verdict`, `stream share while running routes to verdict` (using `TestDefaultBinaryMessengerBinding` mock handlers), `null initial share does nothing`.
-- Manual: share a link from Chrome and from WhatsApp, and record the result.
+- Manual: sharing from Chrome and WhatsApp: UNVERIFIED (no device).
 - Acceptance: `A-APP` + `A-KT` + `A-APK`, and add `A-KT` to `ci.yml` in this commit.
 
 ### [ ] M4-03 Share channel (image) and multi-QR picker

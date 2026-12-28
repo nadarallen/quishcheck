@@ -6,6 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quishcheck/data/db/app_database.dart';
 import 'package:quishcheck/data/providers.dart';
 import 'package:quishcheck/main.dart';
+import 'package:quishcheck/platform/share_channel.dart';
+
+import '../../support/fake_share_channel.dart';
 
 Future<void> _pumpUntil(WidgetTester tester, bool Function() done) async {
   for (var i = 0; i < 100 && !done(); i++) {
@@ -29,7 +32,10 @@ void main() {
 
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [appDatabaseProvider.overrideWithValue(db)],
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          shareChannelProvider.overrideWithValue(FakeShareChannel()),
+        ],
         child: const QuishCheckApp(),
       ),
     );
@@ -56,7 +62,10 @@ void main() {
 
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [appDatabaseProvider.overrideWithValue(db)],
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          shareChannelProvider.overrideWithValue(FakeShareChannel()),
+        ],
         child: const QuishCheckApp(),
       ),
     );
