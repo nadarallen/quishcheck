@@ -579,7 +579,7 @@ User-only tasks (never done by Antigravity):
 
 # M5: Opt-in redirect expansion (ADR 0002)
 
-### [ ] M5-01 Spike: IP pinning with SNI on dart:io
+### [x] M5-01 Spike: IP pinning with SNI on dart:io
 - Requirements: EX-3.
 - Files (owned): `docs/research/expansion-pinning-spike.md`, `test/net/pinning_spike_test.dart` (kept as a regression test), `test/net/fixtures/` (a self-signed test cert and key generated **for tests only**, with CN=`pin.test`, and a README saying it's a test fixture).
 - Behaviour:
