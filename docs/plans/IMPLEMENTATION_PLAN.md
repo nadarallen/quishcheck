@@ -510,7 +510,7 @@ User-only tasks (never done by Antigravity):
 
 # M4: Inputs
 
-### [ ] M4-01 QR decoder, scan page, camera rationale
+### [x] M4-01 QR decoder, scan page, camera rationale (device scan: UNVERIFIED (no device))
 - Requirements: IN-1, AP-9, SEC-4.
 - Files (owned): `lib/features/input/scan/**`, `lib/platform/qr_decoder.dart`, `android/app/src/main/AndroidManifest.xml` (the `CAMERA` permission only), `test/features/input/scan/**`.
 - Behaviour:

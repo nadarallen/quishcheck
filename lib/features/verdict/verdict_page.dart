@@ -16,6 +16,14 @@ import '../expand/expand_result_view.dart';
 import '../expand/models.dart';
 import 'confirm_open_dialog.dart';
 
+/// Route arguments for `/verdict` carrying the report and input source.
+class VerdictRouteArgs {
+  const VerdictRouteArgs({required this.report, this.source = 'paste'});
+
+  final CheckReport report;
+  final String source;
+}
+
 /// Displays the [CheckReport] verdict, target, findings, and safe actions.
 class VerdictPage extends ConsumerStatefulWidget {
   const VerdictPage({

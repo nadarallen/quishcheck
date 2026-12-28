@@ -16,6 +16,7 @@ dependencies:
     sdk: flutter
   flutter_riverpod: ^3.5.0
   go_router: ^18.2.1
+  mobile_scanner: ^7.5.1
   path_provider: ^2.1.6
   quish_engine:
     path: packages/quish_engine

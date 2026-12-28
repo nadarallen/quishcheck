@@ -7,6 +7,7 @@ import '../data/providers.dart';
 import '../data/repositories/history_repository.dart';
 import '../features/history/history_page.dart';
 import '../features/home/home_page.dart';
+import '../features/input/scan/scan_page.dart';
 import '../features/lists/lists_page.dart';
 import '../features/privacy/privacy_page.dart';
 import '../features/settings/settings_page.dart';
@@ -31,12 +32,19 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/privacy',
         builder: (context, state) => const PrivacyPage(),
       ),
+      GoRoute(path: '/scan', builder: (context, state) => const ScanPage()),
       GoRoute(
         path: '/verdict',
-        redirect: (context, state) => state.extra is CheckReport ? null : '/',
+        redirect: (context, state) =>
+            state.extra is VerdictRouteArgs || state.extra is CheckReport
+            ? null
+            : '/',
         builder: (context, state) {
-          final report = state.extra! as CheckReport;
-          return VerdictPage(report: report);
+          final extra = state.extra;
+          if (extra is VerdictRouteArgs) {
+            return VerdictPage(report: extra.report, source: extra.source);
+          }
+          return VerdictPage(report: extra! as CheckReport);
         },
       ),
       GoRoute(

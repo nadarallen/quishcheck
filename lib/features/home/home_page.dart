@@ -3,8 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../check/check_controller.dart';
+import '../verdict/verdict_page.dart';
 
-/// Home screen with QR scan (disabled until M4) and paste-to-check flow.
+/// Home screen with QR scan and paste-to-check flow.
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
 
@@ -34,7 +35,10 @@ class _HomePageState extends ConsumerState<HomePage> {
     if (!mounted) {
       return;
     }
-    await context.push('/verdict', extra: report);
+    await context.push(
+      '/verdict',
+      extra: VerdictRouteArgs(report: report, source: 'paste'),
+    );
   }
 
   @override
@@ -78,20 +82,12 @@ class _HomePageState extends ConsumerState<HomePage> {
                     ),
                     const SizedBox(height: 16),
                     FilledButton.tonalIcon(
-                      onPressed: null,
+                      onPressed: () => context.push('/scan'),
                       icon: const Icon(Icons.qr_code_scanner),
                       label: const Text('Scan QR'),
                       style: FilledButton.styleFrom(
                         minimumSize: const Size.fromHeight(48),
                       ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      'Scanning arrives in a later version',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                      textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 24),
                     TextFormField(

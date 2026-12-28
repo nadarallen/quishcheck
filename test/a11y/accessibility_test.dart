@@ -9,7 +9,9 @@ import 'package:quishcheck/data/db/app_database.dart';
 import 'package:quishcheck/data/providers.dart';
 import 'package:quishcheck/features/history/history_page.dart';
 import 'package:quishcheck/features/home/home_page.dart';
+import 'package:quishcheck/features/input/scan/scan_page.dart';
 import 'package:quishcheck/features/verdict/verdict_page.dart';
+import 'package:quishcheck/platform/qr_decoder.dart';
 
 AppDatabase _inMemoryDb() {
   return AppDatabase(
@@ -44,12 +46,16 @@ Future<void> _checkGuidelines(
   required ThemeData theme,
   required Widget home,
   required AppDatabase db,
+  QrDecoder? qrDecoder,
 }) async {
   final handle = tester.ensureSemantics();
   try {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [appDatabaseProvider.overrideWithValue(db)],
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          if (qrDecoder != null) qrDecoderProvider.overrideWithValue(qrDecoder),
+        ],
         child: MaterialApp(theme: theme, home: home),
       ),
     );
@@ -111,5 +117,71 @@ void main() {
         db: db,
       );
     });
+
+    testWidgets('scan rationale meets a11y guidelines ($themeName)', (
+      tester,
+    ) async {
+      final db = _inMemoryDb();
+      addTearDown(db.close);
+      await _checkGuidelines(
+        tester,
+        theme: theme,
+        home: const ScanPage(),
+        db: db,
+        qrDecoder: _A11yFakeQrDecoder(),
+      );
+    });
+
+    testWidgets('scan denied meets a11y guidelines ($themeName)', (
+      tester,
+    ) async {
+      final db = _inMemoryDb();
+      addTearDown(db.close);
+      await tester.runAsync(() async {
+        await db
+            .into(db.settings)
+            .insertOnConflictUpdate(
+              SettingsCompanion.insert(
+                key: 'camera_rationale_seen',
+                value: 'true',
+              ),
+            );
+      });
+      await _checkGuidelines(
+        tester,
+        theme: theme,
+        home: const ScanPage(),
+        db: db,
+        qrDecoder: _A11yFakeQrDecoder(denied: true),
+      );
+    });
   }
+}
+
+class _A11yFakeQrDecoder implements QrDecoder {
+  _A11yFakeQrDecoder({this.denied = false});
+
+  final bool denied;
+
+  @override
+  Stream<String> get detections => const Stream.empty();
+
+  @override
+  Future<List<String>> analyzeImage(String path) async => const [];
+
+  @override
+  Future<void> start() async {
+    if (denied) {
+      throw const QrDecoderException(QrDecoderErrorKind.permissionDenied);
+    }
+  }
+
+  @override
+  Future<void> stop() async {}
+
+  @override
+  Future<void> dispose() async {}
+
+  @override
+  Widget buildPreview({Key? key}) => SizedBox(key: key);
 }
