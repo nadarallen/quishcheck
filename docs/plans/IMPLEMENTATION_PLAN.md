@@ -590,7 +590,7 @@ User-only tasks (never done by Antigravity):
   - **Timebox: 1 day.** If it fails, record it and use the fallback.
 - Acceptance: `A-APP`. The spike document has an explicit "Chosen approach" line.
 
-### [ ] M5-02 Address policy
+### [x] M5-02 Address policy
 - Requirements: EX-3.
 - Files (owned): `lib/net/address_policy.dart`, `test/net/address_policy_test.dart`.
 - Behaviour:
