@@ -112,6 +112,22 @@ class HistoryRepository {
     return _tryDecodeRow(row);
   }
 
+  /// Updates [expansionJson] for an existing entry [id] if history is enabled.
+  Future<void> updateExpansionJson(int id, String expansionJson) async {
+    await _db.transaction(() async {
+      final setting =
+          await (_db.select(_db.settings)
+                ..where((t) => t.key.equals(SettingKeys.historyEnabled)))
+              .getSingleOrNull();
+      if (setting?.value == 'false') {
+        return;
+      }
+      await (_db.update(_db.checks)..where((t) => t.id.equals(id))).write(
+        ChecksCompanion(expansionJson: Value(expansionJson)),
+      );
+    });
+  }
+
   /// Deletes a single entry by [id].
   Future<int> delete(int id) {
     return (_db.delete(_db.checks)..where((t) => t.id.equals(id))).go();

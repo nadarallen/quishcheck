@@ -295,6 +295,55 @@ void main() {
     expect(json['entries'], isEmpty);
   });
 
+  test('buildHistoryExportJson decodes valid expansionJson', () {
+    final report = QuishEngine().analyze('https://example.com');
+    final entry = HistoryEntry(
+      id: 1,
+      createdAtMs: DateTime.utc(2026, 1, 1, 12, 0).millisecondsSinceEpoch,
+      source: 'paste',
+      report: report,
+      expansionJson: '{"stop":"completed","hops":[]}',
+    );
+
+    final json = buildHistoryExportJson(
+      entries: [entry],
+      exportedAtUtc: DateTime.utc(2026, 12, 16, 10, 0),
+    );
+
+    final entries = json['entries'] as List<Object?>;
+    final exported = entries.first as Map<String, Object?>;
+    expect(exported['expansion'], {'stop': 'completed', 'hops': <Object?>[]});
+  });
+
+  test(
+    'buildHistoryExportJson writes null for missing or invalid expansionJson',
+    () {
+      final report = QuishEngine().analyze('https://example.com');
+      final missing = HistoryEntry(
+        id: 1,
+        createdAtMs: DateTime.utc(2026, 1, 1, 12, 0).millisecondsSinceEpoch,
+        source: 'paste',
+        report: report,
+      );
+      final invalid = HistoryEntry(
+        id: 2,
+        createdAtMs: DateTime.utc(2026, 1, 1, 12, 0).millisecondsSinceEpoch,
+        source: 'paste',
+        report: report,
+        expansionJson: '{not-valid-json',
+      );
+
+      final json = buildHistoryExportJson(
+        entries: [missing, invalid],
+        exportedAtUtc: DateTime.utc(2026, 12, 16, 10, 0),
+      );
+
+      final entries = json['entries'] as List<Object?>;
+      expect((entries[0] as Map<String, Object?>)['expansion'], isNull);
+      expect((entries[1] as Map<String, Object?>)['expansion'], isNull);
+    },
+  );
+
   testWidgets('delete with undo restores the same time and content', (
     WidgetTester tester,
   ) async {

@@ -22,11 +22,10 @@ class PrivacyPage extends StatelessWidget {
             _PrivacySection(
               title: 'Link expansion',
               body:
-                  'Link expansion is not available in this version. When it '
-                  'is added, it will be off by default. If you turn it on and '
-                  'confirm for a link, the app will contact the sites that '
-                  'link leads through, so they can see your IP address and '
-                  'that the link was opened.',
+                  'Link expansion is off by default. If you turn it on in '
+                  'Settings and confirm for a link, the app will contact the '
+                  'sites that link leads through, so they can see your IP '
+                  'address and that the link was opened.',
             ),
             _PrivacySection(
               title: 'What is stored',

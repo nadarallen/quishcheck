@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,6 +10,10 @@ import '../../data/repositories/lists_repository.dart';
 import '../../l10n/messages.dart';
 import '../../platform/guarded_launcher.dart';
 import '../check/check_controller.dart';
+import '../expand/confirm_expand_dialog.dart';
+import '../expand/expand_providers.dart';
+import '../expand/expand_result_view.dart';
+import '../expand/models.dart';
 import 'confirm_open_dialog.dart';
 
 /// Displays the [CheckReport] verdict, target, findings, and safe actions.
@@ -30,6 +36,11 @@ class VerdictPage extends ConsumerStatefulWidget {
 class _VerdictPageState extends ConsumerState<VerdictPage> {
   late CheckReport _report;
   bool _savedHistory = false;
+  int? _savedHistoryId;
+  bool _expansionEnabled = false;
+  bool _expanding = false;
+  CancelToken? _cancelToken;
+  ExpansionResult? _expansionResult;
 
   @override
   void initState() {
@@ -39,6 +50,25 @@ class _VerdictPageState extends ConsumerState<VerdictPage> {
     if (widget.saveToHistory) {
       Future.microtask(_saveHistoryOnce);
     }
+    Future.microtask(_loadExpansionSetting);
+  }
+
+  @override
+  void dispose() {
+    _cancelToken?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _loadExpansionSetting() async {
+    final enabled = await ref
+        .read(settingsRepositoryProvider)
+        .getExpansionEnabled();
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _expansionEnabled = enabled;
+    });
   }
 
   Future<void> _saveHistoryOnce() async {
@@ -47,13 +77,16 @@ class _VerdictPageState extends ConsumerState<VerdictPage> {
     }
     _savedHistory = true;
     try {
-      await ref
+      final id = await ref
           .read(historyRepositoryProvider)
           .save(
             report: _report,
             source: widget.source,
             createdAtMs: DateTime.now().millisecondsSinceEpoch,
           );
+      if (mounted) {
+        _savedHistoryId = id;
+      }
     } on Object {
       if (!mounted) {
         return;
@@ -113,6 +146,111 @@ class _VerdictPageState extends ConsumerState<VerdictPage> {
     }
     ScaffoldMessenger.of(context)
         .showSnackBar(const SnackBar(content: Text('Copied to clipboard')));
+  }
+
+  Future<void> _expandRedirects(Uri uri) async {
+    if (_expanding) {
+      return;
+    }
+    final token = await ConfirmExpandDialog.show(
+      context,
+      uri: uri,
+      readableHost: _report.displayTarget,
+    );
+    if (token == null || !mounted || _expanding) {
+      return;
+    }
+
+    setState(() {
+      _expanding = true;
+    });
+
+    final bool enabled;
+    try {
+      enabled = await ref
+          .read(settingsRepositoryProvider)
+          .getExpansionEnabled();
+    } on Object {
+      if (mounted) {
+        setState(() {
+          _expanding = false;
+        });
+      }
+      return;
+    }
+    if (!mounted) {
+      return;
+    }
+    if (!enabled) {
+      setState(() {
+        _expanding = false;
+        _expansionEnabled = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppMessages.textFor(AppMessages.eExpandDisabled)),
+        ),
+      );
+      return;
+    }
+
+    final cancelToken = CancelToken();
+    setState(() {
+      _cancelToken = cancelToken;
+    });
+
+    ExpansionResult? result;
+    try {
+      final service = ref.read(expansionServiceFactoryProvider)(() => enabled);
+      result = await service.expand(uri, token, cancel: cancelToken);
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _expansionResult = result;
+      });
+    } on ExpansionDisabled {
+      if (!mounted) {
+        return;
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppMessages.textFor(AppMessages.eExpandDisabled)),
+        ),
+      );
+    } on Object {
+      if (!mounted) {
+        return;
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppMessages.textFor(AppMessages.eExpandHttpError)),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _expanding = false;
+          _cancelToken = null;
+        });
+      }
+    }
+
+    final historyId = _savedHistoryId;
+    if (result != null && historyId != null && mounted) {
+      try {
+        await ref
+            .read(historyRepositoryProvider)
+            .updateExpansionJson(historyId, jsonEncode(result.toJson()));
+      } on Object {
+        if (!mounted) {
+          return;
+        }
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(AppMessages.textFor(AppMessages.eDb))),
+        );
+      }
+    }
   }
 
   Future<void> _openInBrowser(Uri uri) async {
@@ -245,6 +383,18 @@ class _VerdictPageState extends ConsumerState<VerdictPage> {
                           label: const Text('Open in browser'),
                         ),
                       ),
+                    if (openUri != null && _expansionEnabled)
+                      Semantics(
+                        button: true,
+                        label: 'Expand redirects for $displayTarget',
+                        child: OutlinedButton.icon(
+                          onPressed: _expanding
+                              ? null
+                              : () => _expandRedirects(openUri),
+                          icon: const Icon(Icons.alt_route),
+                          label: const Text('Expand redirects'),
+                        ),
+                      ),
                     if (listTarget != null) ...[
                       Semantics(
                         button: true,
@@ -269,6 +419,31 @@ class _VerdictPageState extends ConsumerState<VerdictPage> {
                     ],
                   ],
                 ),
+                if (_expanding) ...[
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      ),
+                      const SizedBox(width: 12),
+                      const Expanded(child: Text('Expanding redirects…')),
+                      TextButton(
+                        onPressed: () => _cancelToken?.cancel(),
+                        child: const Text('Cancel'),
+                      ),
+                    ],
+                  ),
+                ],
+                if (_expansionResult != null) ...[
+                  const SizedBox(height: 16),
+                  ExpandResultView(
+                    result: _expansionResult!,
+                    initialVerdict: _report.verdict,
+                  ),
+                ],
                 const SizedBox(height: 24),
                 Text(
                   'Findings (${findings.length})',

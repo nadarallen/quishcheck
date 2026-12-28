@@ -626,7 +626,7 @@ User-only tasks (never done by Antigravity):
   - `every hop has an engine report`
 - Acceptance: `A-APP` + `A-APP-COV` + `A-BAN`.
 
-### [ ] M5-04 Consent, settings toggle, result UI, persistence
+### [x] M5-04 Consent, settings toggle, result UI, persistence
 - Requirements: EX-1, EX-5, EX-6, NF-1.
 - Files (owned): `lib/features/expand/**` (UI), `lib/features/settings/**` (flip `kExpansionAvailable` to true), `lib/features/verdict/**` (the expand button only), `android/app/src/main/AndroidManifest.xml` (add `INTERNET`), and the matching tests.
 - Behaviour:

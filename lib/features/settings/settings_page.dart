@@ -5,8 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/settings_repository.dart';
 
-/// Expansion is hidden until M5 implements the network expander.
-const bool kExpansionAvailable = false;
+/// Expansion is available in M5.
+const bool kExpansionAvailable = true;
 
 /// App settings for history, retention, and privacy.
 class SettingsPage extends ConsumerStatefulWidget {

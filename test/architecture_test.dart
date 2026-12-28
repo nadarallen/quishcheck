@@ -86,6 +86,15 @@ List<String> scanDartSource(String relativePath, String source) {
         '$normalized: network socket/client symbol outside lib/net/',
       );
     }
+
+    final isConsentAllowed =
+        normalized == 'lib/features/expand/confirm_expand_dialog.dart' ||
+        normalized == 'lib/features/expand/models.dart';
+    if (!isConsentAllowed && RegExp(r'\bConsentToken\s*\(').hasMatch(clean)) {
+      violations.add(
+        '$normalized: ConsentToken( only allowed in ConfirmExpandDialog',
+      );
+    }
   }
 
   if ((isAppLib || isEngineLib) &&

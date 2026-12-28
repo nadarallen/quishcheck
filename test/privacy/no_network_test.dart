@@ -7,7 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quishcheck/data/db/app_database.dart';
 import 'package:quishcheck/data/providers.dart';
+import 'package:quishcheck/features/expand/expand_providers.dart';
 import 'package:quishcheck/main.dart';
+import 'package:quishcheck/net/safe_http_transport.dart';
 
 Future<void> _pumpUntil(WidgetTester tester, bool Function() done) async {
   for (var i = 0; i < 100 && !done(); i++) {
@@ -100,4 +102,85 @@ void main() {
       expect(attempts, 0);
     },
   );
+
+  testWidgets('setting on but no consent -> 0 transport calls', (
+    WidgetTester tester,
+  ) async {
+    var transportCalls = 0;
+    final fakeTransport = _CountingTransport(() => transportCalls++);
+
+    final db = AppDatabase(
+      DatabaseConnection(
+        NativeDatabase.memory(),
+        closeStreamsSynchronously: true,
+      ),
+    );
+    addTearDown(db.close);
+
+    await tester.runAsync(
+      () => db
+          .into(db.settings)
+          .insertOnConflictUpdate(
+            const SettingsCompanion(
+              key: Value('expansion_enabled'),
+              value: Value('true'),
+            ),
+          ),
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          httpTransportProvider.overrideWithValue(fakeTransport),
+        ],
+        child: const QuishCheckApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextFormField), 'https://example.com');
+    await tester.tap(find.text('Check text or link'));
+    await _pumpUntil(tester, () => find.text('Verdict').evaluate().isNotEmpty);
+
+    await _pumpUntil(
+      tester,
+      () => find.text('Expand redirects').evaluate().isNotEmpty,
+    );
+
+    await tester.tap(find.text('Expand redirects'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+
+    expect(transportCalls, 0);
+  });
+}
+
+final class _CountingTransport implements HttpTransport {
+  _CountingTransport(this._onCall);
+
+  final void Function() _onCall;
+
+  @override
+  Future<HopResponse> head(
+    Uri url,
+    InternetAddress pinned, {
+    required Duration timeout,
+    Future<void>? cancelSignal,
+  }) async {
+    _onCall();
+    return const HopResponse(statusCode: 200);
+  }
+
+  @override
+  Future<HopResponse> getFirstByte(
+    Uri url,
+    InternetAddress pinned, {
+    required Duration timeout,
+    Future<void>? cancelSignal,
+  }) async {
+    _onCall();
+    return const HopResponse(statusCode: 200);
+  }
 }

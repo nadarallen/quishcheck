@@ -36,7 +36,7 @@ Map<String, Object?> buildHistoryExportJson({
           ).toIso8601String(),
           'source': entry.source,
           'report': entry.report.toJson(),
-          'expansion': null,
+          'expansion': _decodeExpansion(entry.expansionJson),
         },
     ],
   };
@@ -52,4 +52,13 @@ Uint8List encodeHistoryExportBytes({
     exportedAtUtc: exportedAtUtc,
   );
   return Uint8List.fromList(utf8.encode(jsonEncode(map)));
+}
+
+Object? _decodeExpansion(String? raw) {
+  if (raw == null) return null;
+  try {
+    return jsonDecode(raw);
+  } on FormatException {
+    return null;
+  }
 }

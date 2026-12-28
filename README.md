@@ -1,6 +1,6 @@
 # quishcheck
 
-Offline-first Android QR and link risk checker.
+Offline-first Android QR and link risk checker. Nothing is sent over the network by default. If you opt in under Settings and confirm the per-link dialog, the app follows HTTP/HTTPS redirects (HEAD only, without loading page bodies) to inspect the destination; the Android `INTERNET` permission exists solely for this optional check.
 
 ## Toolchain
 
