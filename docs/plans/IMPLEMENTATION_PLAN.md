@@ -560,7 +560,7 @@ User-only tasks (never done by Antigravity):
   - Dart: `zero codes shows E_NO_QR`, `two codes show picker`, `file discarded after decode`
 - Acceptance: `A-APP` + `A-KT` + `A-APK`.
 
-### [ ] M4-04 Android hardening review, ML Kit telemetry check, smoke test
+### [x] M4-04 Android hardening review, ML Kit telemetry check, smoke test
 - Requirements: SEC-2, SEC-4, SEC-5, NF-7, NF-10.
 - Files (owned): `docs/research/android-hardening-m4.md`, `integration_test/app_smoke_test.dart`, `.github/workflows/ci.yml` (the manual-only `emulator` job), and `android/app/src/main/AndroidManifest.xml` (hardening fixes only).
 - Behaviour:
