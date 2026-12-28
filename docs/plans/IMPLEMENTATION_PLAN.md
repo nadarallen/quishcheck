@@ -642,7 +642,7 @@ User-only tasks (never done by Antigravity):
   - Extend `no_network_test` with `setting on but no consent → 0 transport calls`.
 - Acceptance: `A-ALL`.
 
-### [ ] M5-05 Expansion hardening pass
+### [x] M5-05 Expansion hardening pass
 - Requirements: EX-2, EX-3, SEC-9.
 - Files (owned): `docs/research/expansion-review-m5.md`, plus fixes in `lib/net/**` and `lib/features/expand/**`.
 - Behaviour: check yourself against critique §4 (rebinding, IPv6 and mapped ranges, `0.0.0.0/8`, the metadata IP, leaks in logs) and ADR 0002. Fix any gaps, and list the residual risks for the threat model.

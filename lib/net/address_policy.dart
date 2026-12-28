@@ -77,6 +77,22 @@ class AddressPolicy {
     return false;
   }
 
+  static bool arePrefixTablesValid() {
+    for (final p in [
+      _v4Loopback,
+      _v6Loopback,
+      _v6Mapped,
+      _v6Nat64,
+      _v6To4,
+      _v6GlobalUnicast,
+      ..._v4Blocked,
+      ..._v6Blocked,
+    ]) {
+      if (p.bytes.length * 8 < p.bits) return false;
+    }
+    return true;
+  }
+
   static bool _matchesPrefix(List<int> addr, _Prefix prefix) {
     final fullBytes = prefix.bits ~/ 8;
     for (var i = 0; i < fullBytes; i++) {
@@ -163,7 +179,7 @@ class AddressPolicy {
 
   static const List<_Prefix> _v6Blocked = [
     _Prefix([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 96), // ::/96 (stricter)
-    _Prefix([0x01, 0x00], 64), // 100::/64
+    _Prefix([0x01, 0x00, 0, 0, 0, 0, 0, 0], 64), // 100::/64
     _Prefix([
       0x00,
       0x64,

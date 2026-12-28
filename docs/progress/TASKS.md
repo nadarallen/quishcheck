@@ -3,8 +3,8 @@
 _Owner: coordinator. Read this first in every session. Detail goes in linked files, so keep this one short._
 
 ## Handoff
-- **Last verified state (2026-12-26, implementation):** M1 and M2 merged to `main` in PR #1. M3-01 to M3-06 built on `t3/quishcheck-m3`; toolchain moved from Flutter 3.47.4 to 3.47.9 (Dart 3.13.7) on this branch. M3-06 tests (`no_network_test.dart`, `architecture_test.dart`, `accessibility_test.dart`) and `A-APP` / `A-APP-COV` / `A-BAN` are UNVERIFIED in this sandbox (no Flutter SDK).
-- **Next action:** M4 (inputs).
+- **Last verified state (2026-12-28, implementation):** M1 and M2 merged to `main` in PR #1. M3-01 to M3-06 built on `t3/quishcheck-m3`; toolchain moved from Flutter 3.47.4 to 3.47.9 (Dart 3.13.7) on this branch. M5-05 hardening pass completed (`lib/net/address_policy.dart`, `test/net/ssrf_matrix_test.dart`, `docs/research/expansion-review-m5.md`); `A-ALL` is UNVERIFIED in this sandbox (no Flutter SDK).
+- **Next action:** QA security review in `docs/progress/reviews/m5-expansion.md` (M5 exit gate), then M4 (inputs).
 - **Deferred:** `gpay://`, `paytm://`, `bhim://`, `credpay://` deep links (m5) need a sourced contract entry first. A Cyrillic look-alike brand name in `pn` (second half of m2) is not detected. M1 carry-overs: circled-letter NFKC mapping, sourcing `upiTokens`.
 - **Blockers:** none.
 
@@ -22,7 +22,7 @@ _Owner: coordinator. Read this first in every session. Detail goes in linked fil
 | M2 | Engine: UPI and payloads (M2-01..04) | implementation | packages/quish_engine/** | done | merged to main in PR #1 |
 | M3 | App core (M3-01..06) | implementation | lib/**, test/**, drift_schemas/** | review | M3-01..06 built on `t3/quishcheck-m3` |
 | M4 | Inputs: scanner, share, hardening (M4-01..04) | implementation | android/**, lib/platform/**, lib/features/input/** | todo | — |
-| M5 | Opt-in redirect expansion (M5-01..05) | implementation | lib/net/**, lib/features/expand/** | todo | — |
+| M5 | Opt-in redirect expansion (M5-01..05) | implementation | lib/net/**, lib/features/expand/** | review | M5-05 hardening pass done |
 | M6 | Release, threat model, README, LEARNING (M6-01..05) | implementation | .github/**, tool/**, README.md, docs/*.md (listed) | todo | — |
 | U-1..U-4 | Keystore, secrets, push and tag, the exercise rule | **user** | — | todo | see the plan "User-only tasks" |
 
