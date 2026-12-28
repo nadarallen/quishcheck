@@ -57,7 +57,7 @@ jobs:
         run: flutter test
 
       - name: Android unit tests
-        run: (cd android && ./gradlew testDebugUnitTest -q --console=plain)
+        run: (cd android && ./gradlew :app:testDebugUnitTest -q --console=plain)
 
       - name: Build release APK
         run: flutter build apk --release

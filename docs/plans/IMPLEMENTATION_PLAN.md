@@ -547,7 +547,7 @@ User-only tasks (never done by Antigravity):
 - Manual: sharing from Chrome and WhatsApp: UNVERIFIED (no device).
 - Acceptance: `A-APP` + `A-KT` + `A-APK`, and add `A-KT` to `ci.yml` in this commit.
 
-### [ ] M4-03 Share channel (image) and multi-QR picker
+### [x] M4-03 Share channel (image) and multi-QR picker
 - Requirements: IN-4, IN-5, SEC-4.
 - Files (owned): the same Kotlin files as M4-02 (image branch), `lib/features/input/share/**`, `lib/features/input/picker/**`, matching tests.
 - Behaviour:

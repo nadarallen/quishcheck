@@ -16,8 +16,8 @@ class QrDecoderException implements Exception {
 
 /// Platform abstraction for live QR scanning and static image QR decoding.
 abstract interface class QrDecoder {
-  /// Stream of non-empty raw QR values detected by the camera.
-  Stream<String> get detections;
+  /// Stream of non-empty raw QR value batches detected in a single frame.
+  Stream<List<String>> get detectionBatches;
 
   /// Decodes any QR codes found in the image at [path].
   Future<List<String>> analyzeImage(String path);
@@ -50,16 +50,17 @@ class MobileScannerQrDecoder implements QrDecoder {
   final MobileScannerController _controller;
 
   @override
-  Stream<String> get detections {
+  Stream<List<String>> get detectionBatches {
     return _controller.barcodes.transform(
-      StreamTransformer<BarcodeCapture, String>.fromHandlers(
+      StreamTransformer<BarcodeCapture, List<String>>.fromHandlers(
         handleData: (capture, sink) {
-          for (final barcode in capture.barcodes) {
-            final value = barcode.rawValue;
-            if (value != null && value.isNotEmpty) {
-              sink.add(value);
-              return;
-            }
+          final values = [
+            for (final barcode in capture.barcodes)
+              if (barcode.rawValue != null && barcode.rawValue!.isNotEmpty)
+                barcode.rawValue!,
+          ];
+          if (values.isNotEmpty) {
+            sink.add(values);
           }
         },
         handleError: (error, stackTrace, sink) {

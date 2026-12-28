@@ -17,6 +17,14 @@ final class ShareText extends SharePayload {
   final bool truncated;
 }
 
+/// Shared image payload (copied to app share cache by Android).
+final class ShareImage extends SharePayload {
+  const ShareImage({required this.path, required this.mime});
+
+  final String path;
+  final String mime;
+}
+
 /// Error payload from the share channel or untrusted-map parsing.
 final class ShareError extends SharePayload {
   const ShareError(this.code);
@@ -35,6 +43,14 @@ SharePayload parseSharePayload(Object? raw) {
     final truncated = raw['truncated'];
     if (text is String && truncated is bool) {
       return ShareText(text: text, truncated: truncated);
+    }
+    return const ShareError(ShareErrorCode.unreadable);
+  }
+  if (kind == 'image') {
+    final path = raw['path'];
+    final mime = raw['mime'];
+    if (path is String && path.isNotEmpty && mime is String) {
+      return ShareImage(path: path, mime: mime);
     }
     return const ShareError(ShareErrorCode.unreadable);
   }
@@ -83,6 +99,20 @@ class ShareChannel {
       }
     } on PlatformException {
       yield const ShareError(ShareErrorCode.unreadable);
+    }
+  }
+
+  /// Deletes a cached shared image file under `cacheDir/share/`.
+  Future<bool> discardFile(String path) async {
+    try {
+      final result = await _methodChannel.invokeMethod<bool>('discardFile', {
+        'path': path,
+      });
+      return result ?? false;
+    } on MissingPluginException {
+      return false;
+    } on PlatformException {
+      return false;
     }
   }
 }

@@ -19,13 +19,13 @@ class FakeQrDecoder implements QrDecoder {
 
   final QrDecoderException? startError;
   Completer<void>? startCompleter;
-  final _controller = StreamController<String>.broadcast();
+  final _batchController = StreamController<List<String>>.broadcast();
   int startCalls = 0;
   int stopCalls = 0;
   bool disposed = false;
 
   @override
-  Stream<String> get detections => _controller.stream;
+  Stream<List<String>> get detectionBatches => _batchController.stream;
 
   @override
   Future<List<String>> analyzeImage(String path) async => const [];
@@ -49,7 +49,7 @@ class FakeQrDecoder implements QrDecoder {
   @override
   Future<void> dispose() async {
     disposed = true;
-    await _controller.close();
+    await _batchController.close();
   }
 
   @override
@@ -58,11 +58,15 @@ class FakeQrDecoder implements QrDecoder {
   }
 
   void emit(String value) {
-    _controller.add(value);
+    _batchController.add([value]);
+  }
+
+  void emitBatch(List<String> values) {
+    _batchController.add(values);
   }
 
   void emitError(Object error) {
-    _controller.addError(error);
+    _batchController.addError(error);
   }
 }
 
@@ -460,5 +464,66 @@ void main() {
     );
     expect(decoder.startCalls, 1);
     expect(find.text('Camera permission needed'), findsOneWidget);
+  });
+
+  testWidgets(
+    'two different codes open picker and choosing one opens verdict',
+    (tester) async {
+      final db = _inMemoryDb();
+      addTearDown(db.close);
+      final decoder = FakeQrDecoder();
+
+      await _openScan(tester, db, decoder);
+      await tester.tap(find.text('Continue'));
+      await _pumpUntil(tester, () => decoder.startCalls == 1);
+
+      decoder.emitBatch(const [
+        'https://example.com/first',
+        'https://example.com/second',
+      ]);
+      await _pumpUntil(
+        tester,
+        () => find.text('https://example.com/second').evaluate().isNotEmpty,
+      );
+
+      await tester.tap(find.text('https://example.com/second'));
+      await _pumpUntil(
+        tester,
+        () => find.text('Verdict').evaluate().isNotEmpty,
+      );
+
+      final entries = await tester.runAsync(() => db.select(db.checks).get());
+      expect(entries, hasLength(1));
+      expect(entries!.single.rawInput, 'https://example.com/second');
+      expect(entries.single.source, 'scan');
+    },
+  );
+
+  testWidgets('leaving picker with Back checks nothing and restarts camera', (
+    tester,
+  ) async {
+    final db = _inMemoryDb();
+    addTearDown(db.close);
+    final decoder = FakeQrDecoder();
+
+    await _openScan(tester, db, decoder);
+    await tester.tap(find.text('Continue'));
+    await _pumpUntil(tester, () => decoder.startCalls == 1);
+
+    decoder.emitBatch(const [
+      'https://example.com/first',
+      'https://example.com/second',
+    ]);
+    await _pumpUntil(
+      tester,
+      () => find.text('https://example.com/first').evaluate().isNotEmpty,
+    );
+
+    await tester.binding.handlePopRoute();
+    await _pumpUntil(tester, () => decoder.startCalls == 2);
+
+    expect(decoder.startCalls, 2);
+    final entries = await tester.runAsync(() => db.select(db.checks).get());
+    expect(entries, isEmpty);
   });
 }

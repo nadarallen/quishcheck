@@ -7,6 +7,7 @@ import '../data/providers.dart';
 import '../data/repositories/history_repository.dart';
 import '../features/history/history_page.dart';
 import '../features/home/home_page.dart';
+import '../features/input/picker/qr_picker_page.dart';
 import '../features/input/scan/scan_page.dart';
 import '../features/lists/lists_page.dart';
 import '../features/privacy/privacy_page.dart';
@@ -33,6 +34,15 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const PrivacyPage(),
       ),
       GoRoute(path: '/scan', builder: (context, state) => const ScanPage()),
+      GoRoute(
+        path: '/picker',
+        redirect: (context, state) =>
+            state.extra is QrPickerRouteArgs ? null : '/',
+        builder: (context, state) {
+          final args = state.extra! as QrPickerRouteArgs;
+          return QrPickerPage(candidates: args.candidates);
+        },
+      ),
       GoRoute(
         path: '/verdict',
         redirect: (context, state) =>

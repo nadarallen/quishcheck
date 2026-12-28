@@ -9,6 +9,7 @@ import 'package:quishcheck/data/db/app_database.dart';
 import 'package:quishcheck/data/providers.dart';
 import 'package:quishcheck/features/history/history_page.dart';
 import 'package:quishcheck/features/home/home_page.dart';
+import 'package:quishcheck/features/input/picker/qr_picker_page.dart';
 import 'package:quishcheck/features/input/scan/scan_page.dart';
 import 'package:quishcheck/features/verdict/verdict_page.dart';
 import 'package:quishcheck/platform/qr_decoder.dart';
@@ -164,7 +165,7 @@ class _A11yFakeQrDecoder implements QrDecoder {
   final bool denied;
 
   @override
-  Stream<String> get detections => const Stream.empty();
+  Stream<List<String>> get detectionBatches => const Stream.empty();
 
   @override
   Future<List<String>> analyzeImage(String path) async => const [];
@@ -184,4 +185,20 @@ class _A11yFakeQrDecoder implements QrDecoder {
 
   @override
   Widget buildPreview({Key? key}) => SizedBox(key: key);
+}
+
+void mainPickerA11y() {
+  testWidgets('picker meets tap target and contrast guidelines', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: QrPickerPage(
+          candidates: ['https://example.test/one', 'https://example.test/two'],
+        ),
+      ),
+    );
+    await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(textContrastGuideline));
+  });
 }

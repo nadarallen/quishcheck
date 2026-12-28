@@ -9,6 +9,7 @@ import '../../../l10n/messages.dart';
 import '../../../platform/qr_decoder.dart';
 import '../../check/check_controller.dart';
 import '../../verdict/verdict_page.dart';
+import '../picker/qr_picker_page.dart';
 
 enum _ScanStage { loading, rationale, scanning, error }
 
@@ -31,7 +32,7 @@ class _ScanPageState extends ConsumerState<ScanPage>
   bool _cameraStarted = false;
   bool _startPending = false;
   bool _stopAfterStart = false;
-  StreamSubscription<String>? _subscription;
+  StreamSubscription<List<String>>? _subscription;
 
   @override
   void initState() {
@@ -103,8 +104,8 @@ class _ScanPageState extends ConsumerState<ScanPage>
     _startPending = true;
     _stopAfterStart = false;
     final decoder = ref.read(qrDecoderProvider);
-    _subscription ??= decoder.detections.listen(
-      _onDetection,
+    _subscription ??= decoder.detectionBatches.listen(
+      _onDetectionBatch,
       onError: _onStreamError,
     );
     setState(() {
@@ -171,19 +172,41 @@ class _ScanPageState extends ConsumerState<ScanPage>
     });
   }
 
-  Future<void> _onDetection(String raw) async {
+  Future<void> _onDetectionBatch(List<String> rawBatch) async {
     if (_handlingDetection || !mounted) {
       return;
     }
-    if (raw.isEmpty) {
+    final codes = dedupeQrCandidates(rawBatch);
+    if (codes.isEmpty) {
       return;
     }
     _handlingDetection = true;
-    final truncated = raw.length > _maxInputLength
-        ? raw.substring(0, _maxInputLength)
-        : raw;
-
     await _stopCamera();
+    if (!mounted) {
+      return;
+    }
+
+    final String? chosen;
+    if (codes.length == 1) {
+      chosen = codes.first;
+    } else {
+      chosen = await context.push<String>(
+        '/picker',
+        extra: QrPickerRouteArgs(candidates: codes),
+      );
+      if (chosen == null) {
+        _handlingDetection = false;
+        if (mounted) {
+          await _startScanner();
+        }
+        return;
+      }
+    }
+
+    final truncated = chosen.length > _maxInputLength
+        ? chosen.substring(0, _maxInputLength)
+        : chosen;
+
     try {
       final report = await ref
           .read(checkControllerProvider.notifier)
