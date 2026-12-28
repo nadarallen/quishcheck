@@ -604,7 +604,7 @@ User-only tasks (never done by Antigravity):
   - `metadata ip blocked`
 - Acceptance: `A-APP` + `A-BAN`.
 
-### [ ] M5-03 Safe transport and hop loop
+### [x] M5-03 Safe transport and hop loop
 - Requirements: EX-2..EX-5.
 - Files (owned): `lib/net/safe_http_transport.dart`, `lib/net/resolver.dart`, `lib/features/expand/expansion_service.dart`, `lib/features/expand/models.dart`, `test/net/**`, `test/features/expand/expansion_service_test.dart`.
 - Behaviour:
