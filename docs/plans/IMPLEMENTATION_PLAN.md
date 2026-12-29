@@ -713,7 +713,7 @@ User-only tasks (never done by Antigravity):
   - The exercise: a spec plus **skipped** tests (`skip: 'U-4 exercise for the user'`) for `URL-HYPHEN-HEAVY` (a host label with ≥ 3 hyphens, low, suppressible). The stub returns no findings, and the rule is not registered in the catalogue until the user does it. Antigravity must **not** implement it.
 - Acceptance: `A-ENG` (the skipped tests are allowed) + `A-APP`.
 
-### [ ] M6-05 v1.0.0 release preparation
+### [x] M6-05 v1.0.0 release preparation
 - Requirements: DL-1..DL-3.
 - Files (owned): `pubspec.yaml` (version `1.0.0+1`), `CHANGELOG.md`, `docs/progress/TASKS.md`.
 - Behaviour: run the full `A-ALL` with coverage, make sure every M-priority requirement is ticked or cut with the user's OK, and write the changelog. **Do not tag or push**: the user does U-3.
