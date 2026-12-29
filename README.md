@@ -14,6 +14,23 @@ Offline-first Android QR and link risk checker. Scan a QR code, paste a link, or
 |---|---|---|
 | ![History screen listing checked items](docs/media/history.png) | ![Settings screen with history and link expansion toggles](docs/media/settings.png) | ![Verdict screen showing the redirect expansion chain](docs/media/expansion.png) |
 
+| Allow and deny lists | Before the first scan | Home, dark | Verdict, dark |
+|---|---|---|---|
+| ![Lists screen with an allow list and a deny list](docs/media/lists.png) | ![Scan screen that explains the camera use before it asks for access](docs/media/scanner.png) | ![Home screen in the dark theme with recent checks](docs/media/home-dark.png) | ![Dangerous UPI payment request in the dark theme](docs/media/verdict-dark.png) |
+
+*Taken from the release build on an Android 14 emulator. All links and payment IDs are made up, except github.com in the redirect picture.*
+
+## Features
+
+- **Three ways in:** scan a QR code, paste text, or share it from another app.
+- **A clear verdict** with every finding, how serious it is, and why it matters.
+- **UPI payment requests:** finds pre-filled amounts, lure wording, and names that don't match the payment ID.
+- **Links:** finds lookalike and misspelled names, hidden targets, risky endings, app downloads, and shorteners.
+- **Redirects on request:** follow a short link step by step, only after you turn it on and confirm it for that link.
+- **Your own lists:** always allow or always flag a site or payment ID.
+- **History** you can search, share, and delete, with a time limit you choose, or turn off.
+- **Light and dark theme**, large text, and screen reader labels.
+
 ## Download
 
 The first release (`v1.0.0`) is being prepared. APKs and SHA-256 checksums will be published on the [Releases](https://github.com/nadarallen/quishcheck/releases) page.
