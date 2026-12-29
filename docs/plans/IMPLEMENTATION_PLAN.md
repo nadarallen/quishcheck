@@ -675,7 +675,7 @@ User-only tasks (never done by Antigravity):
 - Tests: `bash -n` on the scripts, and `actionlint` if available.
 - Acceptance: `A-ALL`. A local signed build with a **throwaway** keystore created in `$TMPDIR` (never committed) is verified with `apksigner verify`.
 
-### [ ] M6-02 Threat model, security policy, notices
+### [x] M6-02 Threat model, security policy, notices
 - Requirements: SEC-9, DL-4, AP-8.
 - Files (owned): `docs/THREAT_MODEL.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`.
 - Behaviour:
