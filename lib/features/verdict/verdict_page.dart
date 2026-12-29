@@ -429,7 +429,7 @@ class _VerdictPageState extends ConsumerState<VerdictPage> {
                       icon: const Icon(Icons.open_in_new),
                       label: Text(
                         'Open in browser',
-                        semanticsLabel: 'Open $displayTarget in browser',
+                        semanticsLabel: 'Open in browser: $displayTarget',
                       ),
                     )
                   : FilledButton.icon(
@@ -437,7 +437,7 @@ class _VerdictPageState extends ConsumerState<VerdictPage> {
                       icon: const Icon(Icons.open_in_new),
                       label: Text(
                         'Open in browser',
-                        semanticsLabel: 'Open $displayTarget in browser',
+                        semanticsLabel: 'Open in browser: $displayTarget',
                       ),
                     ),
             if (openUri != null && _expansionEnabled)
@@ -780,13 +780,13 @@ class _RememberSection extends StatelessWidget {
       style: buttonStyle,
       onPressed: onAllow,
       icon: const Icon(Icons.check),
-      label: Text('Always allow', semanticsLabel: 'Add $target to allow list'),
+      label: Text('Always allow', semanticsLabel: 'Always allow $target'),
     );
     final denyButton = OutlinedButton.icon(
       style: buttonStyle,
       onPressed: onDeny,
       icon: const Icon(Icons.block),
-      label: Text('Always flag', semanticsLabel: 'Add $target to deny list'),
+      label: Text('Always flag', semanticsLabel: 'Always flag $target'),
     );
 
     return Column(

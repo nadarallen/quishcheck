@@ -3,8 +3,8 @@
 _Owner: coordinator. Read this first in every session. Detail goes in linked files, so keep this one short._
 
 ## Handoff
-- **Last verified state (2026-12-29):** M0–M5 are built and reviewed. M6 (M6-01..05) is built on `t3/quishcheck-m3`. `pubspec.yaml` is `1.0.0+1`, `CHANGELOG.md` is written. **Emulator media (M6-03):** screenshots and `demo.gif` in `docs/media/` captured on Android 14 (API 34) x86_64 emulator. **UNVERIFIED:** physical phone run (camera, first permission prompt, real share sheet, TalkBack), GitHub CI, and release workflow.
-- **Next action:** M6 exit gate (`qa-reviewer` review in `docs/progress/reviews/m6-release.md`), then owner steps U-1 to U-4 and the two open decisions below.
+- **Last verified state (2026-12-29):** M0–M6 are built and reviewed (`docs/progress/reviews/m6-release.md`: PASS) on `t3/quishcheck-m3`. `pubspec.yaml` is `1.0.0+1`, `CHANGELOG.md` is written. **Emulator media (M6-03):** screenshots and `demo.gif` in `docs/media/` captured on Android 14 (API 34) x86_64 emulator. **UNVERIFIED:** physical phone run (camera, first permission prompt, real share sheet, TalkBack), GitHub CI, and release workflow.
+- **Next action:** owner steps U-1 to U-4 and the two open decisions below.
 - **Open decisions (owner):**
   - **M4-04 telemetry (NF-10):** merged release manifest includes `ACCESS_NETWORK_STATE` and `com.google.android.datatransport` / ML Kit components from `mobile_scanner`. Proposed fix: `tools:node="remove"` for `ACCESS_NETWORK_STATE` and the three `datatransport` components in `AndroidManifest.xml`, then verify on device.
   - **APK size (NF-7):** universal release APK is 78.1 MB vs 40 MB target. Options: `--split-per-abi` or record an exception to NF-7.
@@ -28,7 +28,7 @@ _Owner: coordinator. Read this first in every session. Detail goes in linked fil
 | M3 | App core (M3-01..06) | implementation | lib/**, test/**, drift_schemas/** | done | built on `t3/quishcheck-m3` |
 | M4 | Inputs: scanner, share, hardening (M4-01..04) | implementation | android/**, lib/platform/**, lib/features/input/** | done | PASS WITH FIXES (2 owner decisions open) |
 | M5 | Opt-in redirect expansion (M5-01..05) | implementation | lib/net/**, lib/features/expand/** | done | security review PASS |
-| M6 | Release, threat model, README, LEARNING (M6-01..05) | implementation | .github/**, tool/**, README.md, docs/*.md | review | built; awaiting `m6-release.md` review |
+| M6 | Release, threat model, README, LEARNING (M6-01..05) | implementation | .github/**, tool/**, README.md, docs/*.md | done | review PASS, on `t3/quishcheck-m3` |
 | U-1..U-4 | Keystore, secrets, push and tag, exercise rule | **user** | — | todo | see plan "User-only tasks" |
 
 Status values: todo · in progress · review · done · blocked · pending user approval

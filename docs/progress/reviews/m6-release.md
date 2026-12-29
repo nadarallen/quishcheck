@@ -1,6 +1,6 @@
 # M6 Release & Documentation Review
 
-First look result: passed with fixes (the current verdict is under "Second look").
+First look result: passed with fixes (the current verdict is under "Third look").
 
 ## Findings
 
@@ -25,7 +25,7 @@ First look result: passed with fixes (the current verdict is under "Second look"
 
 ## Second look
 
-Verdict: PASS WITH FIXES
+Second look result: passed with fixes (the current verdict is under "Third look").
 
 Reviewed c658ac0 and a6b7b4e. SUMMARY: approve with fixes.
 
@@ -62,3 +62,35 @@ Nit
 ### Open for the owner
 - APK size; ML Kit `datatransport` (the "nothing is sent" wording in `README.md` and the privacy screen depends on it); `ACCESS_NETWORK_STATE`.
 - Physical phone check, GitHub signing secrets, release tag.
+
+## Third look
+
+Verdict: PASS WITH FIXES (two nits, closed below)
+
+Reviewed bf71ee8. No blocker, major or minor is left; two nits.
+
+### Second-look findings
+1. List wording: closed, `lib/features/verdict/verdict_page.dart:798`; the pictures show the new text.
+2. `INPUT-TOO-LONG` and bidi findings after a list change: closed by `QuishEngine.recheck` (`packages/quish_engine/lib/quish_engine.dart:32`).
+3. One labelled, tappable node per button, both dialogs included: closed (tests and a temporary dialog check).
+4. Test gaps: closed; both list buttons, the cut input and "Only minor points" are tested.
+5. App coverage gate 60%: in `ci.yml` and `release.yml`.
+6-9. History wording, picture note, capture script sentence and both threat model corrections: closed.
+
+### Left to fix (nit)
+- `docs/API_CONTRACTS.md` section 1.1 lists only `analyze`; add the new public `recheck`.
+- `verdict_page.dart` (`_RememberSection`, "Open in browser", "Expand redirects"): the spoken label replaces the visible one and, for the list and open buttons, does not contain it ("Always allow" is read as "Add X to allow list"), so voice control by the visible words may fail (WCAG 2.5.3; not tried on a device). Start each label with the visible words.
+
+### Verification
+- Run here: `verdict_page_test.dart`, `home_page_test.dart` (14 passed), engine `lists_test.dart` (9 passed), a temporary semantics test of both dialogs (passed).
+- All 10 PNGs opened, GIF frames sampled: right screens, no personal data.
+- UNVERIFIED by me: full suite, coverage and emulator (commit check); the README count of 353 app tests (308 was reported at c658ac0 and this commit adds 4: compare with the test log); the new dialog labels on a device.
+
+### Open for the owner
+- ML Kit telemetry and `ACCESS_NETWORK_STATE` (the "nothing is sent" wording depends on it); APK size; U-1 to U-4 (includes phone check, signing secrets, release tag).
+
+## After the third look
+
+Verdict: PASS
+
+The coordinator closed both nits in the commit that adds this text: `docs/API_CONTRACTS.md` lists `recheck`, and the spoken labels start with the visible words ("Always allow example.com"). Checked by the widget tests, the analysis and the full test suite, not by another reviewer. The README count of 353 app tests matches the test log.

@@ -17,6 +17,8 @@ final class QuishEngine {
   const QuishEngine({UserLists lists = UserLists.empty});
   /// Never throws. Deterministic. Input is truncated to 4096 UTF-16 code units.
   CheckReport analyze(String input);
+  /// Applies this engine's lists to an earlier report and keeps its findings about the raw input.
+  CheckReport recheck(CheckReport report);
 }
 final class UserLists {            // values already normalised by the caller
   const UserLists({Set<String> allow = const {}, Set<String> deny = const {}});

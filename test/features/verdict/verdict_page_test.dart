@@ -186,17 +186,11 @@ void main() {
 
     expect(find.bySemanticsLabel('Copy login.example.com'), findsOneWidget);
     expect(
-      find.bySemanticsLabel('Open login.example.com in browser'),
+      find.bySemanticsLabel('Open in browser: login.example.com'),
       findsOneWidget,
     );
-    expect(
-      find.bySemanticsLabel('Add example.com to allow list'),
-      findsOneWidget,
-    );
-    expect(
-      find.bySemanticsLabel('Add example.com to deny list'),
-      findsOneWidget,
-    );
+    expect(find.bySemanticsLabel('Always allow example.com'), findsOneWidget);
+    expect(find.bySemanticsLabel('Always flag example.com'), findsOneWidget);
   });
 
   testWidgets('200% text scale no overflow', (tester) async {
@@ -242,14 +236,8 @@ void main() {
     final flagFinder = find.text('Always flag');
     expect(allowFinder, findsOneWidget);
     expect(flagFinder, findsOneWidget);
-    expect(
-      find.bySemanticsLabel('Add example.com to allow list'),
-      findsOneWidget,
-    );
-    expect(
-      find.bySemanticsLabel('Add example.com to deny list'),
-      findsOneWidget,
-    );
+    expect(find.bySemanticsLabel('Always allow example.com'), findsOneWidget);
+    expect(find.bySemanticsLabel('Always flag example.com'), findsOneWidget);
     final allowButton = find.ancestor(
       of: allowFinder,
       matching: find.byType(OutlinedButton),
@@ -272,9 +260,9 @@ void main() {
 
     for (final label in [
       'Copy login.example.com',
-      'Open login.example.com in browser',
-      'Add example.com to allow list',
-      'Add example.com to deny list',
+      'Open in browser: login.example.com',
+      'Always allow example.com',
+      'Always flag example.com',
     ]) {
       expect(
         tester.getSemantics(find.bySemanticsLabel(label)),
