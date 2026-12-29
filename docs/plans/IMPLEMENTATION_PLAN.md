@@ -700,7 +700,7 @@ User-only tasks (never done by Antigravity):
   - If no emulator or AVD exists, create one with `sdkmanager`/`avdmanager` (free) or ask the user to run the script on their phone. Mark that as user-assisted in TASKS.md.
 - Acceptance: the images render on GitHub (relative paths), and the GIF is ≤ 5 MB.
 
-### [ ] M6-04 docs/LEARNING.md (interview readiness) and the user exercise
+### [x] M6-04 docs/LEARNING.md (interview readiness) and the user exercise
 - Requirements: DL-5.
 - Files (owned): `docs/LEARNING.md`, `packages/quish_engine/lib/src/rules/exercise_rule.dart`, `packages/quish_engine/test/rules/exercise_rule_test.dart`.
 - Behaviour:
