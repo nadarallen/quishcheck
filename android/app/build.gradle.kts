@@ -15,7 +15,6 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "io.github.nadarallen.quishcheck"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
@@ -29,11 +28,42 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        val keystorePath = System.getenv("QC_KEYSTORE_PATH")
+        if (!keystorePath.isNullOrEmpty()) {
+            val keystorePassword = System.getenv("QC_KEYSTORE_PASSWORD")
+            if (keystorePassword.isNullOrEmpty()) {
+                throw GradleException("Missing required signing environment variable: QC_KEYSTORE_PASSWORD")
+            }
+            val keyAlias = System.getenv("QC_KEY_ALIAS")
+            if (keyAlias.isNullOrEmpty()) {
+                throw GradleException("Missing required signing environment variable: QC_KEY_ALIAS")
+            }
+            val keyPassword = System.getenv("QC_KEY_PASSWORD")
+            if (keyPassword.isNullOrEmpty()) {
+                throw GradleException("Missing required signing environment variable: QC_KEY_PASSWORD")
+            }
+            val keystoreFile = file(keystorePath)
+            if (!keystoreFile.exists()) {
+                throw GradleException("Keystore file not found at QC_KEYSTORE_PATH")
+            }
+            create("release") {
+                storeFile = keystoreFile
+                storePassword = keystorePassword
+                this.keyAlias = keyAlias
+                this.keyPassword = keyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            val hasReleaseSigning = signingConfigs.findByName("release") != null
+            signingConfig = if (hasReleaseSigning) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
     }
 }

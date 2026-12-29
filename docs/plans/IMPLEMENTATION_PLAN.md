@@ -653,7 +653,7 @@ User-only tasks (never done by Antigravity):
 
 # M6: Release, documentation, interview readiness
 
-### [ ] M6-01 Release signing and release workflow
+### [x] M6-01 Release signing and release workflow
 - Requirements: DL-2, SEC-1, SEC-6, SEC-7.
 - Files (owned): `android/app/build.gradle.kts` (signingConfigs only), `.github/workflows/release.yml`, `tool/verify_release.sh`, `docs/RELEASING.md`.
 - Behaviour:
