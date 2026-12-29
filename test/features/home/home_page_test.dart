@@ -49,6 +49,53 @@ void main() {
     expect(find.text('example.com'), findsOneWidget);
   });
 
+  testWidgets('a result with a low finding reads as minor points', (
+    WidgetTester tester,
+  ) async {
+    final db = AppDatabase(
+      DatabaseConnection(
+        NativeDatabase.memory(),
+        closeStreamsSynchronously: true,
+      ),
+    );
+    addTearDown(db.close);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          appDatabaseProvider.overrideWithValue(db),
+          shareChannelProvider.overrideWithValue(FakeShareChannel()),
+        ],
+        child: const QuishCheckApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    for (final (input, line) in [
+      ('http://example.com/', 'Only minor points found'),
+      ('https://example.org/', 'No warning signs found'),
+    ]) {
+      await tester.enterText(find.byType(TextFormField), input);
+      await tester.tap(find.text('Check text or link'));
+      await _pumpUntil(
+        tester,
+        () => find.text('Verdict').evaluate().isNotEmpty,
+      );
+      await tester.pumpAndSettle();
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.text('Verdict'), findsNothing);
+      await _pumpUntil(tester, () => find.text(line).evaluate().isNotEmpty);
+    }
+
+    await tester.ensureVisible(find.text('History'));
+    await tester.tap(find.text('History'));
+    await _pumpUntil(
+      tester,
+      () => find.textContaining('Only minor points ·').evaluate().isNotEmpty,
+    );
+    expect(find.textContaining('No warning signs ·'), findsOneWidget);
+  });
+
   testWidgets('empty paste shows validation message', (
     WidgetTester tester,
   ) async {

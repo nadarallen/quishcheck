@@ -407,7 +407,7 @@ class _HistoryPageState extends ConsumerState<HistoryPage> {
         final target = entry.report.displayTarget ?? entry.report.input;
         final dt = DateTime.fromMillisecondsSinceEpoch(entry.createdAtMs);
         final (IconData icon, String verdictLabel, Color color) = _verdictInfo(
-          entry.report.verdict,
+          entry.report,
           scheme,
         );
         final sourceLabel = _formatSource(entry.source);
@@ -457,24 +457,24 @@ class _HistoryPageState extends ConsumerState<HistoryPage> {
     );
   }
 
-  (IconData, String, Color) _verdictInfo(Verdict verdict, ColorScheme scheme) =>
-      switch (verdict) {
-        Verdict.noFlags => (
-          Icons.check_circle_outline,
-          'No warning signs',
-          scheme.primary,
-        ),
-        Verdict.caution => (
-          Icons.warning_amber_rounded,
-          'Caution',
-          scheme.tertiary,
-        ),
-        Verdict.dangerous => (
-          Icons.dangerous_outlined,
-          'Dangerous',
-          scheme.error,
-        ),
-      };
+  (IconData, String, Color) _verdictInfo(
+    CheckReport report,
+    ColorScheme scheme,
+  ) => switch (report.verdict) {
+    Verdict.noFlags => (
+      Icons.check_circle_outline,
+      report.findings.any((f) => f.severity != Severity.info)
+          ? 'Only minor points'
+          : 'No warning signs',
+      scheme.primary,
+    ),
+    Verdict.caution => (
+      Icons.warning_amber_rounded,
+      'Caution',
+      scheme.tertiary,
+    ),
+    Verdict.dangerous => (Icons.dangerous_outlined, 'Dangerous', scheme.error),
+  };
 
   String _formatSource(String source) => switch (source) {
     'paste' => 'Pasted',

@@ -25,8 +25,27 @@ final class QuishEngine {
   final UserLists lists;
 
   /// Never throws. Deterministic. Input is truncated to 4096 UTF-16 code units.
-  CheckReport analyze(String input) {
-    final sanitized = sanitizeInput(input);
+  CheckReport analyze(String input) => _analyze(sanitizeInput(input));
+
+  /// Applies this engine's [lists] to an earlier [report]. Its input is already
+  /// cut and trimmed, so the findings about the raw input are taken over.
+  CheckReport recheck(CheckReport report) {
+    final again = sanitizeInput(report.input);
+    final known = {for (final f in again.findings) f.ruleId};
+    return _analyze(
+      SanitizeResult(
+        text: again.text,
+        findings: [
+          for (final f in report.findings)
+            if (sanitizeRuleIds.contains(f.ruleId) && !known.contains(f.ruleId))
+              f,
+          ...again.findings,
+        ],
+      ),
+    );
+  }
+
+  CheckReport _analyze(SanitizeResult sanitized) {
     final kind = classifyPayload(sanitized.text);
     final findings = <Finding>[...sanitized.findings];
 

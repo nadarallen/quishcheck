@@ -67,4 +67,33 @@ void main() {
     expect(normalizeListValue('javascript:alert(1)'), isNull);
     expect(normalizeListValue('https://sbi.co.in@evil.example/'), isNull);
   });
+
+  test('recheck applies new lists and keeps findings about the raw input', () {
+    const plain = QuishEngine();
+    const allowing = QuishEngine(lists: UserLists(allow: {'example.com'}));
+    for (final input in [
+      'https://example.com/${'a' * 5000}',
+      '\u202Ehttps://example.com/',
+      'https://example.com/',
+    ]) {
+      final before = plain.analyze(input);
+      final direct = allowing.analyze(input);
+      final after = allowing.recheck(before);
+      expect(
+        after.findings.map((f) => '${f.ruleId} ${f.evidence}'),
+        direct.findings.map((f) => '${f.ruleId} ${f.evidence}'),
+      );
+      expect(after.verdict, direct.verdict);
+      expect(after.score, direct.score);
+      expect(after.input, direct.input);
+    }
+  });
+
+  test('every finding of the sanitizer is known to recheck', () {
+    final ids = [
+      for (final input in ['a' * 5000, 'a\u202Eb'])
+        ...const QuishEngine().analyze(input).findings.map((f) => f.ruleId),
+    ].where((id) => id.startsWith('INPUT-'));
+    expect(ids.toSet(), {'INPUT-TOO-LONG', 'INPUT-BIDI-CONTROL'});
+  });
 }

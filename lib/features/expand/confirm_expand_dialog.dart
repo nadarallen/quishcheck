@@ -65,22 +65,14 @@ class ConfirmExpandDialog extends StatelessWidget {
         ),
       ),
       actions: [
-        Semantics(
-          button: true,
-          label: 'Cancel expanding $host',
-          child: TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Cancel'),
-          ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text('Cancel', semanticsLabel: 'Cancel expanding $host'),
         ),
-        Semantics(
-          button: true,
-          label: 'Expand redirects for $host',
-          child: FilledButton(
-            onPressed: () =>
-                Navigator.of(context).pop(ConsentToken(uri, DateTime.now())),
-            child: const Text('Expand'),
-          ),
+        FilledButton(
+          onPressed: () =>
+              Navigator.of(context).pop(ConsentToken(uri, DateTime.now())),
+          child: Text('Expand', semanticsLabel: 'Expand redirects for $host'),
         ),
       ],
     );

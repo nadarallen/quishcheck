@@ -3,6 +3,9 @@ import '../rules/catalog.dart';
 
 const int maxInputLength = 4096;
 
+/// The rules that look at the raw input, before it is cut and trimmed.
+const Set<String> sanitizeRuleIds = {'INPUT-TOO-LONG', 'INPUT-BIDI-CONTROL'};
+
 final class SanitizeResult {
   const SanitizeResult({required this.text, required this.findings});
 

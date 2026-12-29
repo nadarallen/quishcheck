@@ -250,7 +250,6 @@ void main() {
       find.bySemanticsLabel('Add example.com to deny list'),
       findsOneWidget,
     );
-    expect(tester.getSize(allowFinder).height, greaterThanOrEqualTo(16));
     final allowButton = find.ancestor(
       of: allowFinder,
       matching: find.byType(OutlinedButton),
@@ -261,6 +260,97 @@ void main() {
     );
     expect(tester.getSize(allowButton).height, greaterThanOrEqualTo(48));
     expect(tester.getSize(flagButton).height, greaterThanOrEqualTo(48));
+  });
+
+  testWidgets('each action is one button for screen readers', (tester) async {
+    final handle = tester.ensureSemantics();
+    final db = _inMemoryDb();
+    addTearDown(db.close);
+
+    await tester.pumpWidget(_wrapVerdict(_urlReport(), db: db));
+    await tester.pumpAndSettle();
+
+    for (final label in [
+      'Copy login.example.com',
+      'Open login.example.com in browser',
+      'Add example.com to allow list',
+      'Add example.com to deny list',
+    ]) {
+      expect(
+        tester.getSemantics(find.bySemanticsLabel(label)),
+        isSemantics(label: label, isButton: true, hasTapAction: true),
+      );
+    }
+    for (final label in ['Copy', 'Always allow', 'Always flag']) {
+      expect(find.bySemanticsLabel(label), findsNothing);
+    }
+    handle.dispose();
+  });
+
+  testWidgets('Always allow and Always flag save to their own list', (
+    tester,
+  ) async {
+    final db = _inMemoryDb();
+    addTearDown(db.close);
+    final report = const QuishEngine().analyze(
+      'upi://pay?pa=abc@ybl&pn=Amazon',
+    );
+    expect(report.verdict, Verdict.caution);
+
+    await tester.pumpWidget(_wrapVerdict(report, db: db));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('drops minor'), findsNothing);
+    expect(
+      find.textContaining('hides most warnings for it, including some serious'),
+      findsOneWidget,
+    );
+
+    Future<void> tapAndCheck(String button, String kind, String result) async {
+      await tester.ensureVisible(find.text(button));
+      await tester.tap(find.text(button));
+      for (var i = 0; i < 20; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      final rows = await tester.runAsync(() => db.select(db.listEntries).get());
+      expect(
+        [for (final r in rows!) '${r.kind} ${r.value}'],
+        ['$kind abc@ybl'],
+      );
+      expect(find.text(result), findsOneWidget);
+    }
+
+    await tapAndCheck('Always allow', 'allow', 'No warning signs found');
+    await tapAndCheck('Always flag', 'deny', 'Dangerous');
+  });
+
+  testWidgets('a cut input stays marked after Always allow', (tester) async {
+    final db = _inMemoryDb();
+    addTearDown(db.close);
+    final report = const QuishEngine().analyze(
+      'https://example.com/${'a' * 5000}',
+    );
+    final title = report.findings
+        .firstWhere((f) => f.ruleId == 'INPUT-TOO-LONG')
+        .title;
+
+    await tester.pumpWidget(_wrapVerdict(report, db: db));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Always allow'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Always allow'));
+    for (var i = 0; i < 20; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 10)),
+      );
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(find.text(title, skipOffstage: false), findsOneWidget);
   });
 
   testWidgets('noFlags banner subtitle differs with and without low finding', (

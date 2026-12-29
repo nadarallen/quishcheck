@@ -80,25 +80,17 @@ class _ConfirmOpenDialogState extends State<ConfirmOpenDialog> {
         ),
       ),
       actions: [
-        Semantics(
-          button: true,
-          label: 'Cancel opening $host',
-          child: TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Cancel'),
-          ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text('Cancel', semanticsLabel: 'Cancel opening $host'),
         ),
-        Semantics(
-          button: true,
-          label: 'Open $host in browser',
-          child: FilledButton(
-            onPressed: canOpen
-                ? () =>
-                      Navigator.of(context)
-                          .pop(OpenConfirmation.confirmed(widget.uri))
-                : null,
-            child: const Text('Open'),
-          ),
+        FilledButton(
+          onPressed: canOpen
+              ? () =>
+                    Navigator.of(context)
+                        .pop(OpenConfirmation.confirmed(widget.uri))
+              : null,
+          child: Text('Open', semanticsLabel: 'Open $host in browser'),
         ),
       ],
     );

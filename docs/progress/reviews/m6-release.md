@@ -1,6 +1,6 @@
 # M6 Release & Documentation Review
 
-Verdict: PASS WITH FIXES
+First look result: passed with fixes (the current verdict is under "Second look").
 
 ## Findings
 
@@ -22,3 +22,43 @@ Verdict: PASS WITH FIXES
   - `git diff 5dc2e33..HEAD` (`.git` gitfile points outside the sandbox).
   - Running `flutter analyze`, `flutter test`, `dart test`, `flutter build apk --release`, `verify_release.sh`, and `capture_media.sh` (no Flutter, Gradle, Android SDK, or device in sandbox).
   - Full line-by-line cross-check of `docs/LEARNING.md` (227 lines) against every referenced module.
+
+## Second look
+
+Verdict: PASS WITH FIXES
+
+Reviewed c658ac0 and a6b7b4e. SUMMARY: approve with fixes.
+
+### First-look findings
+- Partial `QC_*` variables signing with the debug key: fixed in code, `android/app/build.gradle.kts:37-41` (by inspection, Gradle not run).
+- Missing rule table (DL-3): fixed, `README.md:54-60`; IDs match `packages/quish_engine/lib/src/rules/catalog.dart`.
+
+### New findings
+Major
+1. `lib/features/verdict/verdict_page.dart:802` says "Always allow drops minor findings". It drops every suppressible finding, including high ones (`lists.dart` `applyUserLists`; `URL-TYPOSQUAT`, `URL-BRAND-IN-SUBDOMAIN`, `UPI-BRAND-MISMATCH`). Run: `upi://pay?pa=abc@ybl&pn=Amazon` is Caution with a high finding; after allow it is No flags. Fix the wording (also in the pictures) or the rule. Test: the text must not call these findings minor.
+
+Minor
+2. `lib/features/verdict/verdict_page.dart:337` re-analyses the already truncated `_report.input`, so `INPUT-TOO-LONG` (not suppressible) vanishes after Always allow or Always flag. Run: a 5,000-character URL is Caution, re-analysed it is No flags with no findings. Older than these commits. Test: tap Always allow on a truncated report and expect the finding to stay.
+3. `lib/features/verdict/verdict_page.dart:773-792` (same pattern at 420-450): semantics dump shows two button nodes. "Add example.com to allow list" has no tap action; the tappable child says only "Always allow". Fix with one node (`excludeSemantics` plus `onTap`, or a label on the button child). Test: the labelled node has `SemanticsAction.tap`.
+4. `test/features/verdict/verdict_page_test.dart:221-264`: no test taps Always allow or Always flag, so swapped or dead callbacks pass. The height check `>= 16` (line 253) proves nothing. The home line "Only minor points found" (`lib/features/home/home_page.dart:354-360`) has no test.
+5. `README.md` Testing says the app has a 60% coverage gate. `.github/workflows/ci.yml:57` and `release.yml:79` run plain `flutter test`; no app gate runs. Add it or drop the claim.
+
+Nit
+6. `lib/features/history/history_page.dart` (`_verdictInfo`) shows "No warning signs" for a check that home calls "Only minor points found".
+7. `README.md` picture note: github.com also appears in `docs/media/home-dark.png`, not only the redirect picture.
+8. `README.md` says `tool/capture_media.sh` re-captures the screenshots; it makes only `home.png`, two verdict pictures and the GIF.
+9. `docs/THREAT_MODEL.md`: "CAMERA and INTERNET only" omits the merged `ACCESS_NETWORK_STATE` (its section 6 lists it); the Drift schema is in `lib/data/db/app_database.dart`, not `lib/data/providers.dart`.
+
+### Checked without findings
+- Features list: the other lines match the code.
+- All 10 PNGs show the screen their alt text names, with no personal data; the only clipping is normal scroll. The GIF (sampled frames) shows a URL verdict, home and history.
+- System bar icons: readable in both themes in the pictures; no text drawn under the bars there.
+- `CHANGELOG.md` and `SECURITY.md`: no mismatch found.
+
+### Verification
+- Run here, on a scratch copy: temporary tests for the semantics dump, allow-list result and re-analysis (Flutter 3.47.9, passed).
+- UNVERIFIED by me: full suite, analysis, release build, emulator (coordinator's runs at c658ac0); screens with no picture for system bar contrast.
+
+### Open for the owner
+- APK size; ML Kit `datatransport` (the "nothing is sent" wording in `README.md` and the privacy screen depends on it); `ACCESS_NETWORK_STATE`.
+- Physical phone check, GitHub signing secrets, release tag.

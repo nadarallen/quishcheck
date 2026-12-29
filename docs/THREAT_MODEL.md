@@ -43,7 +43,7 @@ flowchart LR
 |---|---|---|
 | **Spoofing**: Intent hijacking or becoming a default browser | `MainActivity` only accepts `MAIN/LAUNCHER` and `SEND` (`text/plain`, `image/*`); no `VIEW` filter for `http`/`https` (`android/app/src/main/AndroidManifest.xml`) | Live device share-sheet intents are **UNVERIFIED** on physical device/emulator |
 | **Tampering**: Oversized or malformed shared images | Shared images are copied to app cache, capped at 10 MB, and deleted after decode (`lib/platform/qr_decoder.dart`) | Live camera & image decode on device are **UNVERIFIED** |
-| **Information Disclosure**: Broad storage access or logging raw inputs | No storage permissions (`CAMERA` and `INTERNET` only); `print` and `debugPrint` are banned in `lib/` | — |
+| **Information Disclosure**: Broad storage access or logging raw inputs | No storage permissions (only `CAMERA`, `INTERNET` and, through ML Kit, `ACCESS_NETWORK_STATE`); `print` and `debugPrint` are banned in `lib/` | — |
 | **Elevation of Privilege**: Auto-opening scanned or shared links | `lib/platform/guarded_launcher.dart` blocks `upi:`, `tel:`, `sms:`, and `intent:` schemes (copy-only) | — |
 
 ### Local storage (`lib/data/`, `android/app/src/main/res/xml/`)
@@ -52,7 +52,7 @@ flowchart LR
 |---|---|---|
 | **Information Disclosure**: Scan history leaked to cloud backup | `android:allowBackup="false"`, `android/app/src/main/res/xml/backup_rules.xml`, and `android/app/src/main/res/xml/data_extraction_rules.xml` exclude the database | Local SQLite database is not encrypted at rest on a rooted/compromised device |
 | **Information Disclosure**: Raw URLs or VPAs written to logs | `print` and `debugPrint` banned in `lib/`; errors carry rule IDs only | — |
-| **Tampering**: History corruption or invalid state | Typed Drift schema (`lib/data/providers.dart`) verified by `test/features/history/history_page_test.dart` | — |
+| **Tampering**: History corruption or invalid state | Typed Drift schema (`lib/data/db/app_database.dart`) verified by `test/features/history/history_page_test.dart` | — |
 
 ### Expansion (`lib/features/expand/`, `lib/net/`)
 

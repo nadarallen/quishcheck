@@ -18,7 +18,7 @@ Offline-first Android QR and link risk checker. Scan a QR code, paste a link, or
 |---|---|---|---|
 | ![Lists screen with an allow list and a deny list](docs/media/lists.png) | ![Scan screen that explains the camera use before it asks for access](docs/media/scanner.png) | ![Home screen in the dark theme with recent checks](docs/media/home-dark.png) | ![Dangerous UPI payment request in the dark theme](docs/media/verdict-dark.png) |
 
-*Taken from the release build on an Android 14 emulator. All links and payment IDs are made up, except github.com in the redirect picture.*
+*Taken from the release build on an Android 14 emulator. All links and payment IDs are made up, except github.com in the redirect picture and in the dark home page.*
 
 ## Features
 
@@ -96,7 +96,7 @@ dart run build_runner build --delete-conflicting-outputs
 flutter build apk --release
 ```
 
-To re-capture screenshots and the demo GIF on a running emulator or phone with `adb` and `ffmpeg`:
+To take the home and verdict screenshots and the demo GIF again on a running emulator or phone with `adb` and `ffmpeg`:
 
 ```sh
 ./tool/capture_media.sh
@@ -105,7 +105,7 @@ To re-capture screenshots and the demo GIF on a running emulator or phone with `
 ## Testing
 
 - **Engine:** `cd packages/quish_engine && dart test` (coverage gate: 90% lines)
-- **App:** `flutter test` (308 app tests, 19 Android unit tests; coverage gate: 60% lines)
+- **App:** `flutter test` (353 app tests, 19 Android unit tests; coverage gate: 60% lines)
 
 ## Limitations
 

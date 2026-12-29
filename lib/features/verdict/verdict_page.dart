@@ -332,7 +332,7 @@ class _VerdictPageState extends ConsumerState<VerdictPage> {
       }
       final updated = QuishEngine(
         lists: UserLists(allow: allow, deny: deny),
-      ).analyze(_report.input);
+      ).recheck(_report);
       if (!mounted) {
         return;
       }
@@ -411,47 +411,42 @@ class _VerdictPageState extends ConsumerState<VerdictPage> {
                 icon: const Icon(Icons.arrow_back),
                 label: const Text('Go back'),
               ),
-            Semantics(
-              button: true,
-              label: 'Copy $displayTarget',
-              child: isDangerous
-                  ? OutlinedButton.icon(
-                      onPressed: _copyInput,
-                      icon: const Icon(Icons.copy),
-                      label: const Text('Copy'),
-                    )
-                  : FilledButton.tonalIcon(
-                      onPressed: _copyInput,
-                      icon: const Icon(Icons.copy),
-                      label: const Text('Copy'),
-                    ),
-            ),
+            isDangerous
+                ? OutlinedButton.icon(
+                    onPressed: _copyInput,
+                    icon: const Icon(Icons.copy),
+                    label: Text('Copy', semanticsLabel: 'Copy $displayTarget'),
+                  )
+                : FilledButton.tonalIcon(
+                    onPressed: _copyInput,
+                    icon: const Icon(Icons.copy),
+                    label: Text('Copy', semanticsLabel: 'Copy $displayTarget'),
+                  ),
             if (openUri != null)
-              Semantics(
-                button: true,
-                label: 'Open $displayTarget in browser',
-                child: isDangerous
-                    ? OutlinedButton.icon(
-                        onPressed: () => _openInBrowser(openUri),
-                        icon: const Icon(Icons.open_in_new),
-                        label: const Text('Open in browser'),
-                      )
-                    : FilledButton.icon(
-                        onPressed: () => _openInBrowser(openUri),
-                        icon: const Icon(Icons.open_in_new),
-                        label: const Text('Open in browser'),
+              isDangerous
+                  ? OutlinedButton.icon(
+                      onPressed: () => _openInBrowser(openUri),
+                      icon: const Icon(Icons.open_in_new),
+                      label: Text(
+                        'Open in browser',
+                        semanticsLabel: 'Open $displayTarget in browser',
                       ),
-              ),
+                    )
+                  : FilledButton.icon(
+                      onPressed: () => _openInBrowser(openUri),
+                      icon: const Icon(Icons.open_in_new),
+                      label: Text(
+                        'Open in browser',
+                        semanticsLabel: 'Open $displayTarget in browser',
+                      ),
+                    ),
             if (openUri != null && _expansionEnabled)
-              Semantics(
-                button: true,
-                label: 'Expand redirects for $displayTarget',
-                child: OutlinedButton.icon(
-                  onPressed: _expanding
-                      ? null
-                      : () => _expandRedirects(openUri),
-                  icon: const Icon(Icons.alt_route),
-                  label: const Text('Expand redirects'),
+              OutlinedButton.icon(
+                onPressed: _expanding ? null : () => _expandRedirects(openUri),
+                icon: const Icon(Icons.alt_route),
+                label: Text(
+                  'Expand redirects',
+                  semanticsLabel: 'Expand redirects for $displayTarget',
                 ),
               ),
           ],
@@ -781,25 +776,17 @@ class _RememberSection extends StatelessWidget {
     final buttonStyle = OutlinedButton.styleFrom(
       minimumSize: const Size(0, 48),
     );
-    final allowButton = Semantics(
-      button: true,
-      label: 'Add $target to allow list',
-      child: OutlinedButton.icon(
-        style: buttonStyle,
-        onPressed: onAllow,
-        icon: const Icon(Icons.check),
-        label: const Text('Always allow'),
-      ),
+    final allowButton = OutlinedButton.icon(
+      style: buttonStyle,
+      onPressed: onAllow,
+      icon: const Icon(Icons.check),
+      label: Text('Always allow', semanticsLabel: 'Add $target to allow list'),
     );
-    final denyButton = Semantics(
-      button: true,
-      label: 'Add $target to deny list',
-      child: OutlinedButton.icon(
-        style: buttonStyle,
-        onPressed: onDeny,
-        icon: const Icon(Icons.block),
-        label: const Text('Always flag'),
-      ),
+    final denyButton = OutlinedButton.icon(
+      style: buttonStyle,
+      onPressed: onDeny,
+      icon: const Icon(Icons.block),
+      label: Text('Always flag', semanticsLabel: 'Add $target to deny list'),
     );
 
     return Column(
@@ -808,7 +795,7 @@ class _RememberSection extends StatelessWidget {
         Text('Remember $target', style: theme.textTheme.titleSmall),
         const SizedBox(height: AppSpacing.xs),
         Text(
-          'Always allow drops minor findings for it. Always flag marks it as dangerous.',
+          'Always allow hides most warnings for it, including some serious ones. Always flag marks it as dangerous.',
           style: theme.textTheme.bodySmall,
         ),
         const SizedBox(height: AppSpacing.sm),

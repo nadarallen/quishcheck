@@ -75,8 +75,10 @@ jobs:
           dart run coverage:test_with_coverage
           dart run ../../tool/coverage_gate.dart coverage/lcov.info 90
 
-      - name: App tests
-        run: flutter test
+      - name: App tests and coverage gate
+        run: |
+          flutter test --coverage
+          dart run tool/coverage_gate.dart coverage/lcov.info 60 --exclude '.g.dart'
 
       - name: Android unit tests
         run: (cd android && ./gradlew :app:testDebugUnitTest -q --console=plain)
