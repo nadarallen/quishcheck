@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quish_engine/quish_engine.dart';
 
+import '../../app/theme.dart';
 import '../../data/providers.dart';
 import '../../data/repositories/lists_repository.dart';
 import '../../l10n/messages.dart';
@@ -354,25 +355,33 @@ class _VerdictPageState extends ConsumerState<VerdictPage> {
     final listTarget = _listTarget;
     final findings = _sortedFindings;
     final displayTarget = _report.displayTarget ?? _report.input;
+    final isDangerous = _report.verdict == Verdict.dangerous;
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Verdict')),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 600),
-            child: ListView(
-              padding: const EdgeInsets.all(16),
+    final summaryColumn = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _VerdictBanner(verdict: _report.verdict, score: _report.score),
+        if (widget.truncated) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            'Shared text was truncated at 4,096 characters; the end of a link may be missing.',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ],
+        const SizedBox(height: AppSpacing.lg),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _VerdictBanner(verdict: _report.verdict, score: _report.score),
-                if (widget.truncated) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    'Shared text was truncated at 4,096 characters; the end of a link may be missing.',
-                    style: Theme.of(context).textTheme.bodySmall,
+                Text(
+                  'Checked target',
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
-                ],
-                const SizedBox(height: 16),
+                ),
+                const SizedBox(height: AppSpacing.xs),
                 Directionality(
                   textDirection: TextDirection.ltr,
                   child: _HighlightedTarget(
@@ -381,105 +390,194 @@ class _VerdictPageState extends ConsumerState<VerdictPage> {
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
-                const SizedBox(height: 16),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    Semantics(
-                      button: true,
-                      label: 'Copy $displayTarget',
-                      child: OutlinedButton.icon(
-                        onPressed: _copyInput,
-                        icon: const Icon(Icons.copy),
-                        label: const Text('Copy'),
-                      ),
-                    ),
-                    if (openUri != null)
-                      Semantics(
-                        button: true,
-                        label: 'Open $displayTarget in browser',
-                        child: FilledButton.icon(
-                          onPressed: () => _openInBrowser(openUri),
-                          icon: const Icon(Icons.open_in_new),
-                          label: const Text('Open in browser'),
-                        ),
-                      ),
-                    if (openUri != null && _expansionEnabled)
-                      Semantics(
-                        button: true,
-                        label: 'Expand redirects for $displayTarget',
-                        child: OutlinedButton.icon(
-                          onPressed: _expanding
-                              ? null
-                              : () => _expandRedirects(openUri),
-                          icon: const Icon(Icons.alt_route),
-                          label: const Text('Expand redirects'),
-                        ),
-                      ),
-                    if (listTarget != null) ...[
-                      Semantics(
-                        button: true,
-                        label: 'Add $listTarget to allow list',
-                        child: OutlinedButton.icon(
-                          onPressed: () =>
-                              _addToList(ListKind.allow, listTarget),
-                          icon: const Icon(Icons.check),
-                          label: const Text('Allow'),
-                        ),
-                      ),
-                      Semantics(
-                        button: true,
-                        label: 'Add $listTarget to deny list',
-                        child: OutlinedButton.icon(
-                          onPressed: () =>
-                              _addToList(ListKind.deny, listTarget),
-                          icon: const Icon(Icons.block),
-                          label: const Text('Deny'),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-                if (_expanding) ...[
-                  const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      const SizedBox(
-                        width: 20,
-                        height: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      ),
-                      const SizedBox(width: 12),
-                      const Expanded(child: Text('Expanding redirects…')),
-                      TextButton(
-                        onPressed: () => _cancelToken?.cancel(),
-                        child: const Text('Cancel'),
-                      ),
-                    ],
-                  ),
-                ],
-                if (_expansionResult != null) ...[
-                  const SizedBox(height: 16),
-                  ExpandResultView(
-                    result: _expansionResult!,
-                    initialVerdict: _report.verdict,
-                  ),
-                ],
-                const SizedBox(height: 24),
-                Text(
-                  'Findings (${findings.length})',
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
-                const SizedBox(height: 8),
-                if (findings.isEmpty)
-                  const Text('No findings recorded.')
-                else
-                  for (final finding in findings)
-                    _FindingTile(finding: finding),
               ],
             ),
           ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        Wrap(
+          spacing: AppSpacing.sm,
+          runSpacing: AppSpacing.sm,
+          children: [
+            if (isDangerous)
+              FilledButton.icon(
+                onPressed: () => Navigator.of(context).maybePop(),
+                icon: const Icon(Icons.arrow_back),
+                label: const Text('Go back'),
+              ),
+            Semantics(
+              button: true,
+              label: 'Copy $displayTarget',
+              child: isDangerous
+                  ? OutlinedButton.icon(
+                      onPressed: _copyInput,
+                      icon: const Icon(Icons.copy),
+                      label: const Text('Copy'),
+                    )
+                  : FilledButton.tonalIcon(
+                      onPressed: _copyInput,
+                      icon: const Icon(Icons.copy),
+                      label: const Text('Copy'),
+                    ),
+            ),
+            if (openUri != null)
+              Semantics(
+                button: true,
+                label: 'Open $displayTarget in browser',
+                child: isDangerous
+                    ? OutlinedButton.icon(
+                        onPressed: () => _openInBrowser(openUri),
+                        icon: const Icon(Icons.open_in_new),
+                        label: const Text('Open in browser'),
+                      )
+                    : FilledButton.icon(
+                        onPressed: () => _openInBrowser(openUri),
+                        icon: const Icon(Icons.open_in_new),
+                        label: const Text('Open in browser'),
+                      ),
+              ),
+            if (openUri != null && _expansionEnabled)
+              Semantics(
+                button: true,
+                label: 'Expand redirects for $displayTarget',
+                child: OutlinedButton.icon(
+                  onPressed: _expanding
+                      ? null
+                      : () => _expandRedirects(openUri),
+                  icon: const Icon(Icons.alt_route),
+                  label: const Text('Expand redirects'),
+                ),
+              ),
+            if (listTarget != null) ...[
+              Semantics(
+                button: true,
+                label: 'Add $listTarget to allow list',
+                child: OutlinedButton.icon(
+                  onPressed: () => _addToList(ListKind.allow, listTarget),
+                  icon: const Icon(Icons.check),
+                  label: const Text('Allow'),
+                ),
+              ),
+              Semantics(
+                button: true,
+                label: 'Add $listTarget to deny list',
+                child: OutlinedButton.icon(
+                  onPressed: () => _addToList(ListKind.deny, listTarget),
+                  icon: const Icon(Icons.block),
+                  label: const Text('Deny'),
+                ),
+              ),
+            ],
+          ],
+        ),
+        if (_expanding) ...[
+          const SizedBox(height: AppSpacing.lg),
+          Row(
+            children: [
+              const SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              ),
+              const SizedBox(width: AppSpacing.md),
+              const Expanded(child: Text('Expanding redirects…')),
+              TextButton(
+                onPressed: () => _cancelToken?.cancel(),
+                child: const Text('Cancel'),
+              ),
+            ],
+          ),
+        ],
+        if (_expansionResult != null) ...[
+          const SizedBox(height: AppSpacing.lg),
+          ExpandResultView(
+            result: _expansionResult!,
+            initialVerdict: _report.verdict,
+          ),
+        ],
+      ],
+    );
+
+    final findingsColumn = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          'Findings (${findings.length})',
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        if (findings.isEmpty)
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(
+                    Icons.info_outline,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  const Expanded(
+                    child: Text(
+                      'No specific warning signs were found. This does not '
+                      'guarantee the link or message is safe.',
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          )
+        else
+          for (final finding in findings) ...[
+            _FindingTile(finding: finding),
+            const SizedBox(height: AppSpacing.sm),
+          ],
+      ],
+    );
+
+    return Scaffold(
+      appBar: AppBar(title: const Text('Verdict')),
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            if (constraints.maxWidth >= 840) {
+              return SingleChildScrollView(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1040),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(child: summaryColumn),
+                        const SizedBox(width: AppSpacing.xl),
+                        Expanded(child: findingsColumn),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            }
+            return SingleChildScrollView(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: AppTheme.maxContentWidth,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      summaryColumn,
+                      const SizedBox(height: AppSpacing.xl),
+                      findingsColumn,
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
         ),
       ),
     );
@@ -495,38 +593,47 @@ class _VerdictBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final (IconData icon, String label, Color bg, Color fg) = switch (verdict) {
+    final (
+      IconData icon,
+      String label,
+      String guidance,
+      Color bg,
+      Color fg,
+    ) = switch (verdict) {
       Verdict.noFlags => (
         Icons.check_circle_outline,
         'No warning signs found',
+        'Still verify who sent this before trusting it.',
         scheme.secondaryContainer,
         scheme.onSecondaryContainer,
       ),
       Verdict.caution => (
         Icons.warning_amber_rounded,
         'Caution',
+        'Review the reasons below carefully before opening or paying.',
         scheme.tertiaryContainer,
         scheme.onTertiaryContainer,
       ),
       Verdict.dangerous => (
         Icons.dangerous_outlined,
         'Dangerous',
+        'Do not open this link or pay unless you are certain it is safe.',
         scheme.errorContainer,
         scheme.onErrorContainer,
       ),
     };
 
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.md),
       ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(icon, color: fg, size: 32),
-          const SizedBox(width: 12),
+          const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -534,10 +641,11 @@ class _VerdictBanner extends StatelessWidget {
                 Text(
                   label,
                   style: Theme.of(context).textTheme.titleLarge
-                      ?.copyWith(color: fg),
+                      ?.copyWith(color: fg, fontWeight: FontWeight.bold),
                 ),
+                const SizedBox(height: AppSpacing.xs),
                 Text(
-                  'Score: $score',
+                  guidance,
                   style: Theme.of(context).textTheme.bodyMedium
                       ?.copyWith(color: fg),
                 ),
@@ -599,24 +707,52 @@ class _FindingTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final (
+      IconData icon,
+      String label,
+      Color color,
+    ) = switch (finding.severity) {
+      Severity.critical => (Icons.dangerous, 'Critical risk', scheme.error),
+      Severity.high => (Icons.error_outline, 'High risk', scheme.error),
+      Severity.medium => (
+        Icons.warning_amber_rounded,
+        'Medium risk',
+        scheme.tertiary,
+      ),
+      Severity.low => (Icons.info_outline, 'Low risk', scheme.primary),
+      Severity.info => (Icons.info_outline, 'Info', scheme.primary),
+    };
+
     return Card(
-      margin: const EdgeInsets.only(bottom: 8),
       child: ExpansionTile(
+        leading: Icon(icon, color: color),
         title: Text(finding.title),
-        subtitle: Text(
-          '${finding.severity.name.toUpperCase()} (${finding.weight})',
+        subtitle: Text(label),
+        childrenPadding: const EdgeInsets.fromLTRB(
+          AppSpacing.lg,
+          0,
+          AppSpacing.lg,
+          AppSpacing.lg,
         ),
-        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(finding.explanation),
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            'Weight: ${finding.weight}',
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
           if (finding.evidence != null && finding.evidence!.isNotEmpty) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.xs),
             Directionality(
               textDirection: TextDirection.ltr,
               child: Text(
                 'Evidence: ${finding.evidence}',
-                style: Theme.of(context).textTheme.bodySmall,
+                style: theme.textTheme.bodySmall,
                 softWrap: true,
               ),
             ),

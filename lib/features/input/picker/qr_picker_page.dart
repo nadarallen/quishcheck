@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../app/theme.dart';
+
 /// Maximum number of distinct QR entries shown in [QrPickerPage].
 const int maxQrPickerEntries = 20;
 
@@ -59,25 +61,34 @@ class QrPickerPage extends StatelessWidget {
     final items = dedupeQrCandidates(candidates);
     return Scaffold(
       appBar: AppBar(title: const Text('Choose a QR code')),
-      body: ListView.separated(
-        padding: const EdgeInsets.all(16),
-        itemCount: items.length,
-        separatorBuilder: (_, _) => const SizedBox(height: 8),
-        itemBuilder: (context, index) {
-          final raw = items[index];
-          final display = sanitizeQrPreviewText(raw);
-          return Card(
-            child: ListTile(
-              title: Text(
-                display,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-              ),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => context.pop(raw),
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              maxWidth: AppTheme.maxContentWidth,
             ),
-          );
-        },
+            child: ListView.separated(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              itemCount: items.length,
+              separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.sm),
+              itemBuilder: (context, index) {
+                final raw = items[index];
+                final display = sanitizeQrPreviewText(raw);
+                return Card(
+                  child: ListTile(
+                    title: Text(
+                      display,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.pop(raw),
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
       ),
     );
   }
