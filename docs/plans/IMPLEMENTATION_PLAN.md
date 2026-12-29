@@ -685,7 +685,7 @@ User-only tasks (never done by Antigravity):
   - `SECURITY.md` explains how to report a vulnerability (GitHub private advisories) and the supported version.
 - Acceptance: the docs are written and `A-APP` still passes.
 
-### [ ] M6-03 README with screenshots and GIF
+### [x] M6-03 README with screenshots and GIF
 - Requirements: DL-3, SEC-7.
 - Files (owned): `README.md`, `docs/media/**`, `tool/capture_media.sh`.
 - Behaviour:

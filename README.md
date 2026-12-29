@@ -1,14 +1,93 @@
 # quishcheck
 
-Offline-first Android QR and link risk checker. Nothing is sent over the network by default. If you opt in under Settings and confirm the per-link dialog, the app follows HTTP/HTTPS redirects (HEAD only, without loading page bodies) to inspect the destination; the Android `INTERNET` permission exists solely for this optional check.
+Offline-first Android QR and link risk checker. Scan a QR code, paste a link, or share text from another app to inspect URLs and UPI payment requests before you open or pay.
 
-## Toolchain
+![quishcheck demo](docs/media/demo.gif)
+
+## Screenshots
+
+| Home | Dangerous URL verdict | UPI amount-prefill verdict |
+|---|---|---|
+| ![Home screen showing Scan QR button and text input](docs/media/home.png) | ![Verdict screen showing a Dangerous URL with findings](docs/media/verdict-url.png) | ![Verdict screen showing a Dangerous UPI payment request with pre-filled amount](docs/media/verdict-upi.png) |
+
+| History | Settings | Redirect expansion |
+|---|---|---|
+| ![History screen listing checked items](docs/media/history.png) | ![Settings screen with history and link expansion toggles](docs/media/settings.png) | ![Verdict screen showing the redirect expansion chain](docs/media/expansion.png) |
+
+## Download
+
+The first release (`v1.0.0`) is being prepared. APKs and SHA-256 checksums will be published on the [Releases](https://github.com/nadarallen/quishcheck/releases) page.
+
+## Verify the APK
+
+Sideloaded APKs trigger an Android **Play Protect** warning because the app is not distributed through the Play Store. Before installing, verify both the SHA-256 checksum and the signing certificate:
+
+```sh
+sha256sum -c quishcheck-v1.0.0.apk.sha256
+apksigner verify --print-certs quishcheck-v1.0.0.apk
+```
+
+You can also run the helper script in this repository:
+
+```sh
+./tool/verify_release.sh quishcheck-v1.0.0.apk quishcheck-v1.0.0.apk.sha256
+```
+
+## Privacy
+
+- **Offline by default:** Nothing is sent over the network unless you turn on link expansion in Settings **and** confirm the dialog for that specific link.
+- **Link expansion:** When enabled and confirmed, the app contacts the link's server (`HEAD`, or `GET` for one byte if the server refuses `HEAD`) to follow redirects without loading page bodies. That server sees your IP address.
+- **ML Kit barcode scanner:** The bundled `mobile_scanner` library includes Google ML Kit / `datatransport` components that may send usage data to Google when network is available. Whether to remove those components is under review.
+
+## How it works
+
+```mermaid
+flowchart LR
+  Input["QR scan / Share sheet / Paste"] --> Engine["quish_engine (offline)"]
+  Engine --> Verdict["Verdict + Findings"]
+  Verdict -->|"User opts in + confirms"| Expand["HEAD / 1-byte GET redirect check"]
+  Expand --> Verdict
+```
+
+All risk rules live in `packages/quish_engine`. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [packages/quish_engine/README.md](packages/quish_engine/README.md), and [packages/quish_engine/data/SOURCES.md](packages/quish_engine/data/SOURCES.md) for the rule details and data sources.
+
+## Why not url.vet / generic scanners?
+
+- **Offline-first:** Generic link scanners send every URL to a remote server. `quishcheck` runs its checks locally on the phone with zero network calls by default.
+- **UPI & QR focused:** Generic scanners rarely inspect Indian UPI payment parameters (`am`, `pn`, `pa` handle mismatches) or enforce copy-only handling for payment deep links.
+- **No automatic opening:** `quishcheck` never opens a link or launches a payment app by itself.
+
+## Build from source
+
+### Toolchain
 
 Pinned to Flutter `3.47.9` / Dart `3.13.7` (see `.tool-versions`).
 
-## Status
+### Commands
 
-Milestone M0 scaffold. See `docs/plans/IMPLEMENTATION_PLAN.md` for roadmap and `docs/ARCHITECTURE.md` for design.
+```sh
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs
+flutter build apk --release
+```
+
+To re-capture screenshots and the demo GIF on a running emulator or phone with `adb` and `ffmpeg`:
+
+```sh
+./tool/capture_media.sh
+```
+
+## Testing
+
+- **Engine:** `cd packages/quish_engine && dart test` (coverage gate: 90% lines)
+- **App:** `flutter test` (308 app tests, 19 Android unit tests; coverage gate: 60% lines)
+
+## Limitations
+
+- **APK size:** The universal release APK is 78.1 MB (above the 40 MB target in NF-7; under review).
+- **Hardware testing:** Verified on an Android 14 emulator; not yet tried on a physical phone.
+- **Heuristic rules:** Rules are heuristics, so a clean verdict is not a guarantee of safety.
+- **What is not detected:** See [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) for out-of-scope threats and residual risks.
 
 ## Developer
 
@@ -17,3 +96,7 @@ Export the Drift database schema:
 ```sh
 dart run drift_dev schema dump lib/data/db/app_database.dart drift_schemas/drift_schema_v1.json
 ```
+
+## License
+
+Licensed under the MIT License. See [LICENSE](LICENSE), [SECURITY.md](SECURITY.md), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
