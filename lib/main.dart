@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app/router.dart';
@@ -54,6 +55,21 @@ class _QuishCheckAppState extends ConsumerState<QuishCheckApp> {
         themeMode: ThemeMode.system,
         scaffoldMessengerKey: _scaffoldMessengerKey,
         routerConfig: router,
+        builder: (context, child) {
+          final theme = Theme.of(context);
+          final isDark = theme.brightness == Brightness.dark;
+          final iconBrightness = isDark ? Brightness.light : Brightness.dark;
+          return AnnotatedRegion<SystemUiOverlayStyle>(
+            value: SystemUiOverlayStyle(
+              statusBarColor: Colors.transparent,
+              statusBarIconBrightness: iconBrightness,
+              systemNavigationBarColor: theme.colorScheme.surface,
+              systemNavigationBarIconBrightness: iconBrightness,
+              systemNavigationBarContrastEnforced: false,
+            ),
+            child: child ?? const SizedBox.shrink(),
+          );
+        },
       ),
     );
   }

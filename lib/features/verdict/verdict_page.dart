@@ -360,7 +360,13 @@ class _VerdictPageState extends ConsumerState<VerdictPage> {
     final summaryColumn = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _VerdictBanner(verdict: _report.verdict, score: _report.score),
+        _VerdictBanner(
+          verdict: _report.verdict,
+          score: _report.score,
+          hasRiskFindings: _report.findings.any(
+            (f) => f.severity != Severity.info,
+          ),
+        ),
         if (widget.truncated) ...[
           const SizedBox(height: AppSpacing.sm),
           Text(
@@ -448,28 +454,16 @@ class _VerdictPageState extends ConsumerState<VerdictPage> {
                   label: const Text('Expand redirects'),
                 ),
               ),
-            if (listTarget != null) ...[
-              Semantics(
-                button: true,
-                label: 'Add $listTarget to allow list',
-                child: OutlinedButton.icon(
-                  onPressed: () => _addToList(ListKind.allow, listTarget),
-                  icon: const Icon(Icons.check),
-                  label: const Text('Allow'),
-                ),
-              ),
-              Semantics(
-                button: true,
-                label: 'Add $listTarget to deny list',
-                child: OutlinedButton.icon(
-                  onPressed: () => _addToList(ListKind.deny, listTarget),
-                  icon: const Icon(Icons.block),
-                  label: const Text('Deny'),
-                ),
-              ),
-            ],
           ],
         ),
+        if (listTarget != null) ...[
+          const SizedBox(height: AppSpacing.lg),
+          _RememberSection(
+            target: listTarget,
+            onAllow: () => _addToList(ListKind.allow, listTarget),
+            onDeny: () => _addToList(ListKind.deny, listTarget),
+          ),
+        ],
         if (_expanding) ...[
           const SizedBox(height: AppSpacing.lg),
           Row(
@@ -585,10 +579,15 @@ class _VerdictPageState extends ConsumerState<VerdictPage> {
 }
 
 class _VerdictBanner extends StatelessWidget {
-  const _VerdictBanner({required this.verdict, required this.score});
+  const _VerdictBanner({
+    required this.verdict,
+    required this.score,
+    required this.hasRiskFindings,
+  });
 
   final Verdict verdict;
   final int score;
+  final bool hasRiskFindings;
 
   @override
   Widget build(BuildContext context) {
@@ -603,7 +602,9 @@ class _VerdictBanner extends StatelessWidget {
       Verdict.noFlags => (
         Icons.check_circle_outline,
         'No warning signs found',
-        'Still verify who sent this before trusting it.',
+        hasRiskFindings
+            ? 'Only minor points, listed below. Still verify who sent this before trusting it.'
+            : 'Still verify who sent this before trusting it.',
         scheme.secondaryContainer,
         scheme.onSecondaryContainer,
       ),
@@ -759,6 +760,82 @@ class _FindingTile extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+class _RememberSection extends StatelessWidget {
+  const _RememberSection({
+    required this.target,
+    required this.onAllow,
+    required this.onDeny,
+  });
+
+  final String target;
+  final VoidCallback onAllow;
+  final VoidCallback onDeny;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final buttonStyle = OutlinedButton.styleFrom(
+      minimumSize: const Size(0, 48),
+    );
+    final allowButton = Semantics(
+      button: true,
+      label: 'Add $target to allow list',
+      child: OutlinedButton.icon(
+        style: buttonStyle,
+        onPressed: onAllow,
+        icon: const Icon(Icons.check),
+        label: const Text('Always allow'),
+      ),
+    );
+    final denyButton = Semantics(
+      button: true,
+      label: 'Add $target to deny list',
+      child: OutlinedButton.icon(
+        style: buttonStyle,
+        onPressed: onDeny,
+        icon: const Icon(Icons.block),
+        label: const Text('Always flag'),
+      ),
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text('Remember $target', style: theme.textTheme.titleSmall),
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          'Always allow drops minor findings for it. Always flag marks it as dangerous.',
+          style: theme.textTheme.bodySmall,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final textScale = MediaQuery.textScalerOf(context).scale(1);
+            final sideBySide = constraints.maxWidth >= 360 && textScale <= 1.2;
+            if (sideBySide) {
+              return Row(
+                children: [
+                  Expanded(child: allowButton),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(child: denyButton),
+                ],
+              );
+            }
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                allowButton,
+                const SizedBox(height: AppSpacing.sm),
+                denyButton,
+              ],
+            );
+          },
+        ),
+      ],
     );
   }
 }

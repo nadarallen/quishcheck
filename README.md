@@ -49,7 +49,15 @@ flowchart LR
   Expand --> Verdict
 ```
 
-All risk rules live in `packages/quish_engine`. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [packages/quish_engine/README.md](packages/quish_engine/README.md), and [packages/quish_engine/data/SOURCES.md](packages/quish_engine/data/SOURCES.md) for the rule details and data sources.
+All risk rules live in `packages/quish_engine`. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [packages/quish_engine/README.md](packages/quish_engine/README.md), and [packages/quish_engine/data/SOURCES.md](packages/quish_engine/data/SOURCES.md) for the full rule catalogue and data sources.
+
+| Category | Rule IDs | What it checks |
+|---|---|---|
+| Input | `INPUT-TOO-LONG`, `INPUT-BIDI-CONTROL` | Oversized payloads and hidden bidi override/control characters |
+| URL & Host | `URL-SCHEME-DANGEROUS`, `URL-SCHEME-HTTP`, `URL-HOST-IP`, `URL-USERINFO`, `URL-NONSTD-PORT`, `URL-ENCODED-HOST`, `URL-IDN-PUNYCODE`, `URL-IDN-MIXED-SCRIPT`, `URL-CONFUSABLE-BRAND`, `URL-SHORTENER`, `URL-TLD-RISKY`, `URL-TYPOSQUAT`, `URL-BRAND-*`, `URL-DEEP-SUBDOMAINS`, `URL-LONG-HOST`, `URL-LURE-KEYWORDS`, `URL-APK-DOWNLOAD`, `URL-UNPARSABLE` | Dangerous schemes, IP/encoded hosts, IDN/confusable spoofing, brand typosquatting, shorteners, risky TLDs, lure paths, and APK downloads |
+| UPI | `UPI-MALFORMED`, `UPI-DUPLICATE-PARAM`, `UPI-AMOUNT-PREFILLED`, `UPI-LURE-NOTE`, `UPI-BRAND-MISMATCH`, `UPI-UNKNOWN-HANDLE`, `UPI-PERSONAL-VPA`, `UPI-NON-INR` | Malformed VPAs, duplicate params, pre-filled amounts, lure notes, brand mismatches, unknown handles, and non-INR currencies |
+| Deep Links & Text | `PAY-DEEPLINK`, `TXT-SMS-PREFILLED`, `TXT-TEL`, `TXT-WIFI-OPEN`, `TXT-EMAIL`, `TXT-PLAIN` | Payment deep links, pre-filled SMS, telephone, open Wi-Fi, email, and plain text |
+| User Lists | `LIST-DENY`, `LIST-ALLOW` | User deny list (critical) and allow list (drops suppressible findings) |
 
 ## Why not url.vet / generic scanners?
 

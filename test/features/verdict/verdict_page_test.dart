@@ -217,4 +217,94 @@ void main() {
 
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('Remember section at 320 dp with 200% text has no overflow', (
+    tester,
+  ) async {
+    final db = _inMemoryDb();
+    addTearDown(db.close);
+
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    tester.binding.platformDispatcher.textScaleFactorTestValue = 2.0;
+    addTearDown(
+      tester.binding.platformDispatcher.clearTextScaleFactorTestValue,
+    );
+
+    await tester.pumpWidget(_wrapVerdict(_urlReport(), db: db));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Remember example.com'), findsOneWidget);
+    final allowFinder = find.text('Always allow');
+    final flagFinder = find.text('Always flag');
+    expect(allowFinder, findsOneWidget);
+    expect(flagFinder, findsOneWidget);
+    expect(
+      find.bySemanticsLabel('Add example.com to allow list'),
+      findsOneWidget,
+    );
+    expect(
+      find.bySemanticsLabel('Add example.com to deny list'),
+      findsOneWidget,
+    );
+    expect(tester.getSize(allowFinder).height, greaterThanOrEqualTo(16));
+    final allowButton = find.ancestor(
+      of: allowFinder,
+      matching: find.byType(OutlinedButton),
+    );
+    final flagButton = find.ancestor(
+      of: flagFinder,
+      matching: find.byType(OutlinedButton),
+    );
+    expect(tester.getSize(allowButton).height, greaterThanOrEqualTo(48));
+    expect(tester.getSize(flagButton).height, greaterThanOrEqualTo(48));
+  });
+
+  testWidgets('noFlags banner subtitle differs with and without low finding', (
+    tester,
+  ) async {
+    final db = _inMemoryDb();
+    addTearDown(db.close);
+
+    await tester.pumpWidget(
+      _wrapVerdict(_urlReport(verdict: Verdict.noFlags, score: 0), db: db),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('No warning signs found'), findsOneWidget);
+    expect(
+      find.text('Still verify who sent this before trusting it.'),
+      findsOneWidget,
+    );
+
+    final lowReport = _urlReport(
+      verdict: Verdict.noFlags,
+      score: 10,
+      findings: const [
+        Finding(
+          ruleId: 'URL-LONG-HOST',
+          severity: Severity.low,
+          weight: 10,
+          title: 'Long host',
+          explanation: 'Host is long.',
+          suppressible: true,
+        ),
+      ],
+    );
+
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(_wrapVerdict(lowReport, db: db));
+    await tester.pumpAndSettle();
+
+    expect(find.text('No warning signs found'), findsOneWidget);
+    expect(
+      find.text(
+        'Only minor points, listed below. Still verify who sent this before trusting it.',
+      ),
+      findsOneWidget,
+    );
+  });
 }

@@ -30,16 +30,21 @@ android {
 
     signingConfigs {
         val keystorePath = System.getenv("QC_KEYSTORE_PATH")
+        val keystorePassword = System.getenv("QC_KEYSTORE_PASSWORD")
+        val keyAlias = System.getenv("QC_KEY_ALIAS")
+        val keyPassword = System.getenv("QC_KEY_PASSWORD")
+        if (keystorePath.isNullOrEmpty() &&
+            (!keystorePassword.isNullOrEmpty() || !keyAlias.isNullOrEmpty() || !keyPassword.isNullOrEmpty())
+        ) {
+            throw GradleException("Missing required signing environment variable: QC_KEYSTORE_PATH")
+        }
         if (!keystorePath.isNullOrEmpty()) {
-            val keystorePassword = System.getenv("QC_KEYSTORE_PASSWORD")
             if (keystorePassword.isNullOrEmpty()) {
                 throw GradleException("Missing required signing environment variable: QC_KEYSTORE_PASSWORD")
             }
-            val keyAlias = System.getenv("QC_KEY_ALIAS")
             if (keyAlias.isNullOrEmpty()) {
                 throw GradleException("Missing required signing environment variable: QC_KEY_ALIAS")
             }
-            val keyPassword = System.getenv("QC_KEY_PASSWORD")
             if (keyPassword.isNullOrEmpty()) {
                 throw GradleException("Missing required signing environment variable: QC_KEY_PASSWORD")
             }

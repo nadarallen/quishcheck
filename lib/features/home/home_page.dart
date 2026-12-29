@@ -328,7 +328,7 @@ class _RecentChecksSection extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-              subtitle: Text(_verdictLabel(entry.report.verdict)),
+              subtitle: Text(_verdictSubtitle(entry.report)),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push('/verdict/${entry.id}'),
             ),
@@ -350,6 +350,14 @@ class _RecentChecksSection extends StatelessWidget {
     Verdict.caution => scheme.tertiary,
     Verdict.dangerous => scheme.error,
   };
+
+  String _verdictSubtitle(CheckReport report) {
+    if (report.verdict == Verdict.noFlags &&
+        report.findings.any((f) => f.severity != Severity.info)) {
+      return 'Only minor points found';
+    }
+    return _verdictLabel(report.verdict);
+  }
 
   String _verdictLabel(Verdict verdict) => switch (verdict) {
     Verdict.noFlags => 'No warning signs found',
